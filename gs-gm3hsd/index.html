@@ -207,7 +207,7 @@ window.dash = (() => {
       <div class="gs-kpi" id="kpi-sites"><span class="gs-kpi-label">Sites within 30 mi of a store</span>
         <span class="gs-kpi-value" data-draw="k_sites" data-source="selected" data-field="site_coverage" data-row="0">—</span>
         <span class="gs-kpi-sub" data-draw="k_sites_vs" data-source="selected" data-field="vs_round_sites" data-row="0">—</span></div>
-      <div class="gs-kpi" id="kpi-losers"><span class="gs-kpi-label">Closures losing money</span>
+      <div class="gs-kpi" id="kpi-losers"><span class="gs-kpi-label">Closed stores losing money</span>
         <span class="gs-kpi-value" data-draw="k_losers" data-source="selected" data-field="losers_share" data-row="0">—</span>
         <span class="gs-kpi-sub" data-draw="k_losers_vs" data-source="selected" data-field="losers" data-row="0">—</span></div>
       <div class="gs-kpi" id="kpi-saved"><span class="gs-kpi-label">Saved a year</span>
@@ -472,7 +472,7 @@ window.dash = (() => {
     const metrics = [
       { title: 'Stores closed', val: (r) => +r.stores_closed, fmt: GS_FMT.int },
       { title: 'People left 30+ miles from a store', val: (r) => +r.people_far, fmt: GS_FMT.people },
-      { title: 'Closures losing money (cost case)', val: (r) => +r['losers_' + c] / +r.stores_closed, fmt: GS_FMT.pct },
+      { title: 'Closed stores that were losing money (cost case)', val: (r) => +r['losers_' + c] / +r.stores_closed, fmt: GS_FMT.pct },
     ];
     const blockH = H / metrics.length, headH = 24, blockGap = 10;
     const slot = (blockH - headH - blockGap) / rows.length;
