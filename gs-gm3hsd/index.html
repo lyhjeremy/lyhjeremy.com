@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>GameStop store closures: five plans on a map</title>
+<style>
+  :root { color-scheme: light; --color-fg: #111111; --color-bg: #FFFFFF; --color-panel: #F4F4F4; --color-border-line: #D0D0D0;
+          --font-anthropic-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+          --cds-surface-popover: #FFFFFF; --cds-border: #C8C8C8; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.16); }
+  html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
+  [hidden] { display: none !important; }
+  #dash-root { box-sizing: border-box; max-width: 1680px; margin: 0 auto; padding: 14px var(--dash-gutter, 12px) 24px; }
+  .dash-select { font: inherit; font-size: .88rem; padding: 5px 10px; border: 2px solid var(--color-fg); border-radius: 8px;
+                 background: var(--color-bg); color: var(--color-fg); }
+</style>
+<script src="d3.v7.min.js"></script>
+<script>
+// stand-in for the dashboard runtime: data files, computed tables, parameters and drawings
+window.dash = (() => {
+  const FILES = { plans: 'data/plans.json', stores: 'data/stores.json', far_zips: 'data/far_zips.json',
+                  next_round: 'data/next_round.json', us_states: 'data/us_states.json' };
+  const store = {}, calcs = {}, draws = {}, listeners = [];
+  let params = { plan: "GameStop's round", cost_case: 'mid', tier: '', state: '', q: '' };
+  for (const id of Object.keys(FILES)) store[id] = { status: 'loading', data: null };
+  const data = (id) => {
+    if (calcs[id]) {
+      const ins = calcs[id].inputs.map((i) => data(i));
+      if (ins.some((d) => d.status === 'error')) return { status: 'error', data: null };
+      if (ins.some((d) => d.status !== 'ok')) return { status: 'loading', data: null };
+      try { return { status: 'ok', data: calcs[id].fn(...ins.map((d) => d.data)) || [] }; }
+      catch (e) { console.error(id, e); return { status: 'error', data: null }; }
+    }
+    return store[id] || { status: 'error', data: null };
+  };
+  const render = () => {
+    document.querySelectorAll('[data-draw]').forEach((el) => {
+      const d = draws[el.dataset.draw]; if (!d) return;
+      try {
+        if (typeof d === 'function') d(el);
+        else { if (!el.__gsState) el.__gsState = d.mount ? d.mount(el) : {}; d.update(el, el.__gsState); }
+      } catch (e) { console.error(el.dataset.draw, e); }
+    });
+    listeners.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+  };
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 120); });
+  const start = () => {
+    render();
+    Object.entries(FILES).forEach(([id, url]) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); })
+      .then((j) => { store[id] = { status: 'ok', data: j }; render(); })
+      .catch(() => { store[id] = { status: 'error', data: null }; render(); }));
+  };
+  return {
+    data, start,
+    params: () => ({ ...params }),
+    setParams: (p) => { params = { ...params, ...p }; render(); },
+    calc: (id, spec) => { calcs[id] = spec; },
+    draw: (name, spec) => { draws[name] = spec; },
+    onData: (f) => { listeners.push(f); },
+    setLink: (tab) => { history.replaceState(null, '', '#' + tab); },
+  };
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+  /* presentation layout: header, controls and KPI strip on top, map and plan bars fill the rest of the screen */
+  #dash-root { --dash-gutter: 12px }
+  .gs { --gs-red: #D7001A; --gs-ink: var(--color-fg);
+        display: flex; flex-direction: column; gap: 10px; font-family: var(--font-anthropic-sans); color: var(--gs-ink); }
+  .gs-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; border-bottom: 2px solid var(--gs-ink); }
+  .gs-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 520px; padding-bottom: 8px; }
+  .gs-title { font-size: 1.55rem; line-height: 1.1; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .gs-title::before { content: ""; width: 10px; height: 26px; background: var(--gs-red); flex: none; }
+  .gs-lead { font-size: .98rem; line-height: 1.4; margin: 0; }
+  .gs-lead b { font-variant-numeric: tabular-nums; font-weight: 800; }
+  .gs-lead .gs-hl { color: var(--gs-red); }
+  .gs-tabs { display: flex; gap: 2px; }
+  .gs-tab { appearance: none; border: 0; background: none; padding: 8px 14px; font: inherit; font-size: .95rem; font-weight: 700; color: var(--gs-ink);
+            opacity: .55; cursor: pointer; border-bottom: 4px solid transparent; margin-bottom: -2px; }
+  .gs-tab[aria-selected="true"] { opacity: 1; border-bottom-color: var(--gs-red); }
+  .gs-tab:focus-visible, .gs-seg button:focus-visible, .gs-input:focus-visible { outline: 3px solid var(--gs-red); outline-offset: 2px; }
+  .gs-section { display: flex; flex-direction: column; gap: 10px; }
+  .gs-controls { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+  .gs-control { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+  .gs-label { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .gs-seg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .gs-seg button { appearance: none; font: inherit; font-size: .86rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+                   border: 2px solid var(--gs-ink); background: var(--color-bg); color: var(--gs-ink); cursor: pointer; white-space: nowrap; }
+  .gs-seg button:hover { background: var(--color-panel); }
+  .gs-seg button[aria-pressed="true"] { background: var(--gs-ink); color: var(--color-bg); }
+  .gs-seg button[data-plan="Our plan"] { border-color: var(--gs-red); color: var(--gs-red); }
+  .gs-seg button[data-plan="Our plan"][aria-pressed="true"] { background: var(--gs-red); color: #fff; }
+  .gs-check { display: inline-flex; gap: 6px; align-items: center; font-size: .86rem; font-weight: 600; cursor: pointer; }
+  .gs-check input { width: 16px; height: 16px; accent-color: var(--gs-red); }
+  .gs-hint { font-size: .8rem; opacity: .8; }
+  .gs-seg .gs-n { display: inline-block; min-width: 1.15em; margin-right: 5px; font-weight: 800; }
+  .gs-adds { margin: 0; font-size: 1.02rem; line-height: 1.35; padding: 6px 12px; border-left: 5px solid var(--gs-red); background: var(--color-panel);
+             border-radius: 0 8px 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs-adds b { font-weight: 800; }
+  .gs-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 1100px) { .gs-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .gs-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .gs-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 7px 12px 8px;
+            display: flex; flex-direction: column; gap: 1px; min-width: 0; border-left: 5px solid var(--gs-ink); }
+  .gs-kpi.is-key { border-left-color: var(--gs-red); }
+  .gs-kpi-label { font-size: .78rem; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs-kpi-value { font-weight: 800; font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .gs-kpi.is-key .gs-kpi-value { color: var(--gs-red); }
+  .gs-kpi-sub { font-size: .76rem; line-height: 1.25; font-variant-numeric: tabular-nums; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 10px; height: max(380px, calc(100vh - 370px)); }
+  @media (max-width: 960px) { .gs-grid { grid-template-columns: minmax(0, 1fr); height: auto; } .gs-map, .gs-bars { height: 420px; } }
+  .gs-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 10px 14px;
+             display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+  .gs-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+  .gs-card h2 { font-size: 1.05rem; margin: 0; font-weight: 800; }
+  .gs-card-head.is-stacked { flex-direction: column; align-items: flex-start; justify-content: flex-start; flex-wrap: nowrap; }
+  .gs-card-head.is-stacked h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .gs-sub { font-size: .84rem; margin: 0; line-height: 1.35; }
+  .gs-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .82rem; font-weight: 600; }
+  .gs-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .gs-legend svg { flex: none; }
+  .gs-map { position: relative; flex: 1; min-height: 0; }
+  .gs-map canvas { display: block; width: 100%; }
+  .gs-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover);
+            border-radius: 8px; padding: 8px 11px; font-size: .86rem; line-height: 1.45; max-width: 250px; z-index: 2; color: var(--gs-ink); }
+  .gs-tip b { display: block; font-size: .92rem; }
+  .gs-tip .gs-tag { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+  .gs-tip .gs-tag.closed { background: var(--gs-red); color: #fff; } .gs-tip .gs-tag.kept { border: 1.5px solid var(--gs-ink); }
+  .gs-bars { flex: 1; min-height: 0; }
+  .gs-bars svg { display: block; width: 100%; overflow: visible; }
+  .gs-bars text { fill: var(--gs-ink); font-family: var(--font-anthropic-sans); }
+  .gs-bars .gs-bar { cursor: pointer; }
+  .gs-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 800px) { .gs-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .gs-table-wrap { overflow: auto; height: max(320px, calc(100vh - 300px)); border: 1px solid var(--color-border-line); border-radius: 8px; background: var(--color-bg); }
+  .gs-table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .gs-table th { position: sticky; top: 0; background: var(--gs-ink); color: var(--color-bg); text-align: left; padding: 8px 10px; font-weight: 700; white-space: nowrap; }
+  .gs-table td { padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .gs-table tbody tr:nth-child(even) td { background: var(--color-panel); }
+  .gs-table td.num, .gs-table th.num { text-align: right; }
+  .gs-table td.neg { color: var(--gs-red); font-weight: 700; }
+  .gs-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+  .gs-pill.close { background: var(--gs-red); color: #fff; }
+  .gs-pill.review { border: 2px solid var(--gs-red); color: var(--gs-red); }
+  .gs-pill.keep { border: 1.5px solid var(--gs-ink); color: var(--gs-ink); }
+  .gs-input { font: inherit; font-size: .88rem; padding: 5px 10px; border: 2px solid var(--gs-ink); border-radius: 8px; background: var(--color-bg); color: var(--gs-ink); min-width: 0; width: 200px; }
+  .gs-count { font-size: .88rem; font-weight: 700; }
+  .gs-foot summary { cursor: pointer; font-weight: 700; font-size: .95rem; }
+  .gs-foot ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.5; max-width: 64rem; font-size: .9rem; }
+  @media print { .gs-section[hidden] { display: flex !important; } .gs-tabs { display: none; } .gs-table-wrap, .gs-grid { height: auto; } .gs-map, .gs-bars { height: 520px; } }
+</style>
+
+<div class="gs" id="top">
+  <div class="gs-top">
+    <header class="gs-head">
+      <h1 class="gs-title">GameStop store closures</h1>
+      <p class="gs-lead" data-read lang="en">For the same <b data-draw="lead_budget" data-source="plans" data-field="sales_lost" data-where="name=GameStop's round">—</b> of lost Feb to Jul sales,
+        our plan closes <b class="gs-hl" data-draw="lead_ours" data-source="plans" data-field="stores_closed" data-where="name=Our plan">—</b> stores instead of GameStop's
+        <b data-draw="lead_round" data-source="plans" data-field="stores_closed" data-where="name=GameStop's round">—</b> and leaves
+        <b class="gs-hl" data-draw="lead_people" data-source="plans" data-field="people_far" data-where="name=Our plan">—</b> people 30+ miles from a store, no more than GameStop's round
+        (<b data-draw="lead_people_round" data-source="plans" data-field="people_far" data-where="name=GameStop's round">—</b>).</p>
+    </header>
+    <nav class="gs-tabs" role="tablist" aria-label="Views">
+      <button class="gs-tab" role="tab" id="tab-compare" data-tab="compare" aria-selected="true">Compare plans</button>
+      <button class="gs-tab" role="tab" id="tab-next" data-tab="next-round" aria-selected="false">Next round</button>
+    </nav>
+  </div>
+
+  <section class="gs-section" id="compare" role="tabpanel" aria-labelledby="tab-compare">
+    <div class="gs-controls" id="controls">
+      <div class="gs-control">
+        <span class="gs-label" id="plan-label">Plan</span>
+        <div class="gs-seg" role="group" aria-labelledby="plan-label">
+          <button type="button" data-plan="GameStop's round" aria-pressed="false"><span class="gs-n">1</span>GameStop's round</button>
+          <button type="button" data-plan="Smallest first" aria-pressed="false"><span class="gs-n">2</span>Smallest first</button>
+          <button type="button" data-plan="Sales + distance" aria-pressed="false"><span class="gs-n">3</span>Sales + distance</button>
+          <button type="button" data-plan="Cost-aware" aria-pressed="false"><span class="gs-n">4</span>Cost-aware</button>
+          <button type="button" data-plan="Our plan" aria-pressed="true"><span class="gs-n">5</span>Our plan</button>
+        </div>
+      </div>
+      <div class="gs-control">
+        <span class="gs-label" id="case-label">Cost case</span>
+        <div class="gs-seg" role="group" aria-labelledby="case-label">
+          <button type="button" data-case="best" aria-pressed="false">Low</button>
+          <button type="button" data-case="mid" aria-pressed="true">Middle</button>
+          <button type="button" data-case="worst" aria-pressed="false">High</button>
+        </div>
+      </div>
+      <span class="gs-hint">Every plan loses the same sales. Cost case: peripherals share of store sales, 3% / 4.3% / 6%.</span>
+    </div>
+    <p class="gs-adds" data-draw="plan_adds" data-source="selected">—</p>
+
+    <div class="gs-kpis" id="kpis">
+      <div class="gs-kpi is-key" id="kpi-stores"><span class="gs-kpi-label">Stores closed</span>
+        <span class="gs-kpi-value" data-draw="k_stores" data-source="selected" data-field="stores_closed" data-row="0">—</span>
+        <span class="gs-kpi-sub" data-draw="k_stores_vs" data-source="selected" data-field="vs_round_stores" data-row="0">—</span></div>
+      <div class="gs-kpi is-key" id="kpi-people"><span class="gs-kpi-label">People 30+ mi from a store</span>
+        <span class="gs-kpi-value" data-draw="k_people" data-source="selected" data-field="people_far" data-row="0">—</span>
+        <span class="gs-kpi-sub" data-draw="k_people_vs" data-source="selected" data-field="vs_round_people" data-row="0">—</span></div>
+      <div class="gs-kpi" id="kpi-lost"><span class="gs-kpi-label">Sales lost, Feb to Jul 2026</span>
+        <span class="gs-kpi-value" data-draw="k_lost" data-source="selected" data-field="sales_lost" data-row="0">—</span>
+        <span class="gs-kpi-sub">same for every plan</span></div>
+      <div class="gs-kpi" id="kpi-sites"><span class="gs-kpi-label">Sites within 30 mi of a store</span>
+        <span class="gs-kpi-value" data-draw="k_sites" data-source="selected" data-field="site_coverage" data-row="0">—</span>
+        <span class="gs-kpi-sub" data-draw="k_sites_vs" data-source="selected" data-field="vs_round_sites" data-row="0">—</span></div>
+      <div class="gs-kpi" id="kpi-losers"><span class="gs-kpi-label">Closures losing money</span>
+        <span class="gs-kpi-value" data-draw="k_losers" data-source="selected" data-field="losers_share" data-row="0">—</span>
+        <span class="gs-kpi-sub" data-draw="k_losers_vs" data-source="selected" data-field="losers" data-row="0">—</span></div>
+      <div class="gs-kpi" id="kpi-saved"><span class="gs-kpi-label">Saved a year</span>
+        <span class="gs-kpi-value" data-draw="k_saved" data-source="selected" data-field="saved" data-row="0">—</span>
+        <span class="gs-kpi-sub" data-draw="k_saved_vs" data-source="selected" data-field="round_saved" data-row="0">—</span></div>
+    </div>
+
+    <div class="gs-grid">
+      <div class="gs-card" id="map-card">
+        <div class="gs-card-head is-stacked">
+          <h2 data-draw="map_caption" data-source="selected">—</h2>
+          <div class="gs-legend">
+          <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#D7001A" stroke="#fff" stroke-width="1.5"></circle></svg>Store closed</span>
+          <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg>Store kept</span>
+          <span><svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="#F2A100"></rect></svg>ZIP left 30+ mi away</span>
+          </div>
+        </div>
+        <div class="gs-map" data-draw="map" data-source="stores far_zips us_states"></div>
+      </div>
+      <div class="gs-card" id="bars-card">
+        <div class="gs-card-head">
+          <h2>All plans, same sales loss</h2>
+          <p class="gs-sub">Click a row to pick a plan</p>
+        </div>
+        <div class="gs-bars" data-draw="bars" data-source="plans"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gs-section" id="next-round" role="tabpanel" aria-labelledby="tab-next" hidden>
+    <p class="gs-lead">The 1,518 stores still selling: actual Feb to Jul 2026 sales (incl. what they picked up from closed neighbors) vs what each needs to cover its own costs.</p>
+    <div class="gs-tiers" id="tiers">
+      <div class="gs-kpi is-key" id="tier-close"><span class="gs-kpi-label">Close now</span>
+        <span class="gs-kpi-value" data-draw="t_close" data-source="tiers" data-field="close_now" data-row="0">—</span>
+        <span class="gs-kpi-sub">short under every case, GameStop within 10 mi</span></div>
+      <div class="gs-kpi" id="tier-review"><span class="gs-kpi-label">Review at lease end</span>
+        <span class="gs-kpi-value" data-draw="t_review" data-source="tiers" data-field="review" data-row="0">—</span>
+        <span class="gs-kpi-sub">short of costs in the middle case</span></div>
+      <div class="gs-kpi" id="tier-keep"><span class="gs-kpi-label">Keep</span>
+        <span class="gs-kpi-value" data-draw="t_keep" data-source="tiers" data-field="keep" data-row="0">—</span>
+        <span class="gs-kpi-sub">cover their costs in the middle case</span></div>
+      <div class="gs-kpi" id="tier-pick"><span class="gs-kpi-label">Same-rules picks</span>
+        <span class="gs-kpi-value" data-draw="t_pick" data-source="tiers" data-field="same_rules" data-row="0">—</span>
+        <span class="gs-kpi-sub">same sales budget as the two tiers</span></div>
+    </div>
+    <div class="gs-controls" id="filters">
+      <div class="gs-control"><label class="gs-label" for="f-tier">Tier</label>
+        <select class="dash-select" id="f-tier">
+          <option value="">All tiers</option><option value="Close now">Close now</option>
+          <option value="Review at lease end">Review at lease end</option><option value="Keep">Keep</option>
+        </select></div>
+      <div class="gs-control"><label class="gs-label" for="f-state">State</label>
+        <select class="dash-select" id="f-state" data-draw="state_opts" data-source="next_round" aria-label="State"></select></div>
+      <div class="gs-control"><label class="gs-label" for="f-q">City or store number</label>
+        <input class="gs-input" id="f-q" type="search" placeholder="e.g. Dubuque or 0006"></div>
+      <span class="gs-count" data-draw="row_count">—</span>
+    </div>
+    <div class="gs-table-wrap" id="next-table">
+      <table class="gs-table" data-source="next_round" data-row-key="store">
+        <thead><tr>
+          <th data-field="store">Store</th><th data-field="city">City</th><th data-field="state">State</th>
+          <th data-field="tier">Tier</th>
+          <th class="num" data-field="sales_feb_jul_2026">Sales, Feb to Jul 2026</th><th class="num" data-field="needed_mid">Needed to cover costs</th>
+          <th class="num" data-field="gap">Gap</th><th data-field="store_within_10mi">GameStop within 10 mi</th>
+          <th class="num" data-field="yearly_saving">Saving a year if closed</th><th data-field="same_rules_pick">Same-rules pick</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="gs-foot" id="how">
+    <summary>How the numbers are made (MGMTMSA 440 class study by the GameStop group, not affiliated with GameStop)</summary>
+    <ul>
+      <li>Stores: the 2,062 stores that sold peripherals in November 2025. GameStop's round is the 494 that stopped selling from November 2025 to January 2026.</li>
+      <li>Sales lost: each store's forecast for February to July 2026 (average of its last 8 weeks with sales), minus the part that moves to an open GameStop within 10 miles (16.1%) or 10 to 20 miles (2.4%).</li>
+      <li>Five plans, each adding one idea: 1 GameStop's round (what it closed); 2 Smallest first (close the lowest-selling stores until GameStop's sales loss is reached); 3 Sales + distance (an integer program that prefers stores with another GameStop nearby); 4 Cost-aware (same count, the stores that save the most money); 5 Our plan (sales + distance, leaving no more people 30+ miles from a store than GameStop's round).</li>
+      <li>Cost case: store costs with the peripherals share of a store's sales at 3% (low), 4.3% (middle) or 6% (high).</li>
+      <li>Costs: rent, staff, electricity and other store costs from public sources (HUD, BLS, EIA, the 10-K), about $260,600 a year for a typical store. People and income: US Census, ACS 2020 to 2024 and the 2020 urban and rural count. State outlines: US Census cartographic boundaries.</li>
+      <li>Every number comes from the group's notebook (analysis/gamestop_closures.ipynb), which also builds the slides.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  // plan names on the page -> column suffix in the store and ZIP files, and each plan's fixed color
+  // plans are numbered 1 to 5 in the order the talk builds them up; each adds one idea to the one before
+  window.GS_COL = {"GameStop's round": 'actual', 'Smallest first': 'smallest', 'Sales + distance': 'sales_distance',
+                   'Cost-aware': 'cost_aware', 'Our plan': 'ours'};
+  window.GS_NUM = {"GameStop's round": 1, 'Smallest first': 2, 'Sales + distance': 3, 'Cost-aware': 4, 'Our plan': 5};
+  window.GS_PLAN_COLOR = {"GameStop's round": 'var(--color-fg)', 'Smallest first': '#8C8C8C', 'Sales + distance': '#E8798A',
+                          'Cost-aware': '#5A5A5A', 'Our plan': '#D7001A'};
+  window.GS_FMT = {
+    money: (v) => (Math.abs(v) >= 1e6 ? (v < 0 ? '-$' : '$') + (Math.abs(v) / 1e6).toFixed(1) + 'M' : (v < 0 ? '-$' : '$') + d3.format(',.0f')(Math.abs(v))),
+    money2: (v) => '$' + (v / 1e6).toFixed(2) + 'M',
+    people: (v) => (v / 1e6).toFixed(1) + 'M',
+    pct: (v) => (v * 100).toFixed(0) + '%',
+    pct1: (v) => (v * 100).toFixed(1) + '%',
+    int: d3.format(','),
+    k: (v) => '$' + (v / 1e3).toFixed(1) + 'k',
+  };
+
+  dash.calc('selected', {
+    inputs: ['plans'],
+    title: 'Selected plan',
+    description: "The plan and cost case picked on the page, compared with GameStop's round.",
+    fn: (plans) => {
+      const p = dash.params();
+      const c = ['best', 'mid', 'worst'].includes(p.cost_case) ? p.cost_case : 'mid';
+      const row = plans.find((r) => r.name === p.plan) || plans.find((r) => r.name === 'Our plan');
+      const base = plans.find((r) => r.name === "GameStop's round");
+      if (!row || !base) return [];
+      return [{
+        plan: row.name, num: row.num || GS_NUM[row.name], adds: row.adds || '', cost_case: c,
+        stores_closed: row.stores_closed, vs_round_stores: row.stores_closed - base.stores_closed,
+        sales_lost: row.sales_lost, site_coverage: row.site_coverage, vs_round_sites: row.site_coverage - base.site_coverage, people_far: row.people_far,
+        vs_round_people: row.people_far - base.people_far, rural_share: row.rural_share,
+        losers: row['losers_' + c], losers_share: row['losers_' + c] / row.stores_closed,
+        round_losers_share: base['losers_' + c] / base.stores_closed, saved: row['saved_' + c], round_saved: base['saved_' + c],
+      }];
+    },
+  });
+
+  dash.calc('tiers', {
+    inputs: ['next_round'],
+    title: 'Next-round tiers',
+    description: 'Count of open stores in each tier, and how many the same closure rules pick.',
+    fn: (stores) => [{
+      close_now: stores.filter((r) => r.tier === 'Close now').length,
+      review: stores.filter((r) => r.tier === 'Review at lease end').length,
+      keep: stores.filter((r) => r.tier === 'Keep').length,
+      same_rules: stores.filter((r) => r.same_rules_pick === true || r.same_rules_pick === 'true').length,
+    }],
+  });
+
+  // ---------------------------------------------------------------- small text drawings
+  const one = (id, field, fmt, where) => (el) => {
+    const d = dash.data(id);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'error' ? 'n/a' : '—'; return; }
+    const row = where ? d.data.find(where) : d.data[0];
+    el.textContent = row ? fmt(row[field], row) : '—';
+  };
+  const byName = (n) => (r) => r.name === n;
+  dash.draw('lead_budget', one('plans', 'sales_lost', GS_FMT.money2, byName("GameStop's round")));
+  dash.draw('lead_ours', one('plans', 'stores_closed', GS_FMT.int, byName('Our plan')));
+  dash.draw('lead_round', one('plans', 'stores_closed', GS_FMT.int, byName("GameStop's round")));
+  dash.draw('lead_people', one('plans', 'people_far', GS_FMT.people, byName('Our plan')));
+  dash.draw('lead_people_round', one('plans', 'people_far', GS_FMT.people, byName("GameStop's round")));
+
+  dash.draw('k_stores', one('selected', 'stores_closed', GS_FMT.int));
+  const isBase = (r) => r.plan === "GameStop's round";
+  const signed = (v, f) => (v > 0 ? '+' : v < 0 ? '-' : '±') + f(Math.abs(v));
+  dash.draw('plan_adds', one('selected', 'adds', (v, r) => {
+    const t = String(v || '');
+    return `Plan ${r.num}, ${r.plan}: ` + (t ? t.charAt(0).toLowerCase() + t.slice(1) : '');
+  }));
+  dash.draw('k_stores_vs', one('selected', 'vs_round_stores', (v, r) => isBase(r) ? 'plan 1: what GameStop closed' : signed(v, GS_FMT.int) + ' vs plan 1'));
+  dash.draw('k_sites_vs', one('selected', 'vs_round_sites', (v, r) => isBase(r) ? 'of the 2,062 study stores' : signed(v * 100, (x) => x.toFixed(1)) + ' pts vs plan 1'));
+  dash.draw('k_lost', one('selected', 'sales_lost', GS_FMT.money2));
+  dash.draw('k_people', one('selected', 'people_far', GS_FMT.people));
+  dash.draw('k_people_vs', one('selected', 'vs_round_people', (v, r) => (isBase(r) ? 'plan 1' : Math.abs(v) < 5e4 ? 'same as plan 1' : signed(v, GS_FMT.people) + ' vs plan 1') + ', ' + GS_FMT.pct(r.rural_share) + ' rural'));
+  dash.draw('k_sites', one('selected', 'site_coverage', GS_FMT.pct1));
+  dash.draw('k_losers', one('selected', 'losers_share', GS_FMT.pct));
+  dash.draw('k_losers_vs', one('selected', 'losers', (v, r) => GS_FMT.int(v) + ' of ' + GS_FMT.int(r.stores_closed) + ' (plan 1: ' + GS_FMT.pct(r.round_losers_share) + ')'));
+  dash.draw('k_saved', one('selected', 'saved', GS_FMT.money));
+  dash.draw('k_saved_vs', one('selected', 'round_saved', (v) => 'plan 1: ' + GS_FMT.money(v)));
+  dash.draw('map_caption', one('selected', 'stores_closed', (v, r) => `${r.num} ${r.plan}: ${GS_FMT.int(v)} closed, ${GS_FMT.people(r.people_far)} people left 30+ miles away`));
+
+  dash.draw('t_close', one('tiers', 'close_now', GS_FMT.int));
+  dash.draw('t_review', one('tiers', 'review', GS_FMT.int));
+  dash.draw('t_keep', one('tiers', 'keep', GS_FMT.int));
+  dash.draw('t_pick', one('tiers', 'same_rules', GS_FMT.int));
+
+  // ---------------------------------------------------------------- map
+  dash.draw('map', {
+    mount(el) {
+      const canvas = document.createElement('canvas');
+      canvas.setAttribute('role', 'img');
+      const tip = document.createElement('div'); tip.className = 'gs-tip'; tip.hidden = true;
+      el.append(canvas, tip);
+      const st = { canvas, tip, tree: null };
+      canvas.addEventListener('pointermove', (ev) => {
+        if (!st.tree) return;
+        const r = canvas.getBoundingClientRect();
+        const x = ev.clientX - r.left, y = ev.clientY - r.top;
+        const hit = st.tree.find(x, y, 10);
+        if (!hit) { tip.hidden = true; return; }
+        const s = hit.s;
+        tip.replaceChildren();
+        const b = document.createElement('b'); b.textContent = `${s.city}, ${s.state}`; tip.append(b);
+        for (const line of [`Store ${s.store}`, `Forecast, Feb to Jul 2026: ${GS_FMT.k(s.forecast)}`, `Needed to cover costs: ${GS_FMT.k(s.breakeven)}`]) {
+          const d = document.createElement('div'); d.textContent = line; tip.append(d);
+        }
+        const tag = document.createElement('span'); tag.className = 'gs-tag ' + (hit.closed ? 'closed' : 'kept');
+        tag.textContent = hit.closed ? 'Closed by this plan' : 'Kept by this plan'; tip.append(tag);
+        tip.hidden = false;
+        const w = el.clientWidth;
+        tip.style.left = Math.max(0, Math.min(x + 14, w - 270)) + 'px';
+        tip.style.top = Math.min(y + 14, Math.max(0, el.clientHeight - 130)) + 'px';
+      });
+      canvas.addEventListener('pointerleave', () => { tip.hidden = true; });
+      return st;
+    },
+    update(el, st) {
+      const S = dash.data('stores'), Z = dash.data('far_zips'), U = dash.data('us_states');
+      if (S.status !== 'ok' || Z.status !== 'ok' || U.status !== 'ok' || !U.data || !U.data.features) {
+        st.tree = null;
+        const c = st.canvas.getContext('2d'); c.clearRect(0, 0, st.canvas.width, st.canvas.height);
+        st.canvas.setAttribute('aria-label', [S, Z, U].some((d) => d.status === 'error') ? 'The map could not load.' : 'Loading map');
+        return;
+      }
+      const plan = dash.params().plan || 'Our plan';
+      const col = GS_COL[plan] || 'ours';
+      const w = Math.max(280, el.clientWidth);
+      const h = Math.max(220, el.clientHeight || Math.round(w * 0.6));
+      const dpr = window.devicePixelRatio || 1;
+      const cv = st.canvas; cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      const proj = d3.geoAlbersUsa().fitExtent([[4, 4], [w - 4, h - 4]], U.data);
+      const path = d3.geoPath(proj, ctx);
+      const css = getComputedStyle(el);
+      const ink = css.getPropertyValue('--color-fg').trim() || '#111';
+      const land = css.getPropertyValue('--color-bg').trim() || '#fff';
+      const line = css.getPropertyValue('--color-border-line').trim() || '#ccc';
+      // states: solid land, clear borders
+      ctx.beginPath(); path(U.data); ctx.fillStyle = land; ctx.fill();
+      ctx.lineWidth = 0.9; ctx.strokeStyle = ink; ctx.globalAlpha = 0.35; ctx.stroke(); ctx.globalAlpha = 1;
+      // ZIP codes left far from a store
+      ctx.fillStyle = '#F2A100'; ctx.globalAlpha = 0.85;
+      for (const z of Z.data) {
+        if (+z['far_' + col] !== 1) continue;
+        const p = proj([z.lng, z.lat]); if (p) ctx.fillRect(p[0] - 2, p[1] - 2, 4, 4);
+      }
+      ctx.globalAlpha = 1;
+      // kept stores as rings, closed stores as solid red dots on top
+      const pts = [];
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.globalAlpha = 0.6;
+      for (const s of S.data) {
+        const p = proj([s.lng, s.lat]); if (!p) continue;
+        const closed = +s['closed_' + col] === 1; pts.push({ x: p[0], y: p[1], s, closed });
+        if (!closed) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.4, 0, 2 * Math.PI); ctx.stroke(); }
+      }
+      ctx.globalAlpha = 1; ctx.fillStyle = '#D7001A'; ctx.strokeStyle = land; ctx.lineWidth = 0.9;
+      for (const q of pts) if (q.closed) { ctx.beginPath(); ctx.arc(q.x, q.y, 3.4, 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); }
+      st.tree = d3.quadtree(pts, (d) => d.x, (d) => d.y);
+      const nClosed = pts.filter((q) => q.closed).length;
+      cv.setAttribute('aria-label', `Map of the 2,062 stores: ${plan} closes ${nClosed}, shown as red dots; kept stores are rings; orange squares are ZIP codes left 30+ miles from a store.`);
+    },
+  });
+
+  // ---------------------------------------------------------------- plan bars
+  dash.draw('bars', (el) => {
+    const d = dash.data('plans');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The plan comparison could not load.' : '—'; return; }
+    const p = dash.params();
+    const c = ['best', 'mid', 'worst'].includes(p.cost_case) ? p.cost_case : 'mid';
+    const rows = d.data.slice().sort((a, b) => (a.num || GS_NUM[a.name]) - (b.num || GS_NUM[b.name]));
+    const sel = p.plan || 'Our plan';
+    el.replaceChildren();
+    const w = Math.max(260, el.clientWidth);
+    const H = Math.max(300, el.clientHeight || 420);
+    const metrics = [
+      { title: 'Stores closed', val: (r) => +r.stores_closed, fmt: GS_FMT.int },
+      { title: 'People left 30+ miles from a store', val: (r) => +r.people_far, fmt: GS_FMT.people },
+      { title: 'Closures losing money (cost case)', val: (r) => +r['losers_' + c] / +r.stores_closed, fmt: GS_FMT.pct },
+    ];
+    const blockH = H / metrics.length, headH = 24, blockGap = 10;
+    const slot = (blockH - headH - blockGap) / rows.length;
+    const barH = Math.max(12, Math.min(30, slot * 0.72)), gap = slot - barH;
+    const fs = Math.max(11, Math.min(14, barH * 0.6));
+    const labelW = Math.min(170, Math.max(110, w * 0.36));
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Stores closed, people left far from a store, and closed stores that did not cover their costs, by plan');
+    metrics.forEach((m, mi) => {
+      const g = svg.append('g').attr('transform', `translate(0, ${mi * blockH})`);
+      g.append('text').attr('x', 0).attr('y', 15).attr('font-weight', 800).attr('font-size', 14).text(m.title);
+      const x = d3.scaleLinear().domain([0, d3.max(rows, m.val) * 1.22]).range([0, w - labelW - 12]);
+      const row = g.selectAll('g.r').data(rows).join('g').attr('class', 'r gs-bar')
+        .attr('transform', (r, i) => `translate(0, ${headH + i * (barH + gap)})`)
+        .on('click', (ev, r) => dash.setParams({ plan: r.name }));
+      row.append('rect').attr('class', 'gs-row-bg').attr('x', -4).attr('y', -2).attr('width', w + 4).attr('height', barH + 4).attr('rx', 5)
+        .style('fill', 'none').style('stroke', (r) => r.name === sel ? 'var(--color-fg)' : 'none').style('stroke-width', 2);
+      row.append('text').attr('x', labelW - 10).attr('y', barH / 2 + fs * 0.36).attr('text-anchor', 'end').attr('font-size', fs)
+        .attr('font-weight', (r) => r.name === sel ? 800 : 500).text((r) => `${r.num || GS_NUM[r.name]}  ${r.name}`);
+      row.append('rect').attr('x', labelW).attr('y', 0).attr('height', barH).attr('rx', 3).attr('width', (r) => Math.max(2, x(m.val(r))))
+        .style('fill', (r) => GS_PLAN_COLOR[r.name] || '#999');
+      row.append('text').attr('x', (r) => labelW + x(m.val(r)) + 7).attr('y', barH / 2 + fs * 0.36).attr('font-size', fs + 0.5).attr('font-weight', 800)
+        .text((r) => m.fmt(m.val(r)));
+    });
+  });
+
+  // ---------------------------------------------------------------- next-round table
+  dash.draw('state_opts', (sel) => {
+    const d = dash.data('next_round');
+    const states = d.status === 'ok' ? [...new Set(d.data.map((r) => r.state))].sort() : [];
+    sel.replaceChildren(new Option('All states', ''), ...states.map((s) => new Option(s, s)));
+    sel.value = dash.params().state || '';
+  });
+
+  const filtered = () => {
+    const d = dash.data('next_round');
+    if (d.status !== 'ok') return null;
+    const p = dash.params(); const q = (p.q || '').trim().toLowerCase();
+    return d.data.filter((r) => (!p.tier || r.tier === p.tier) && (!p.state || r.state === p.state) &&
+      (!q || String(r.city).toLowerCase().includes(q) || String(r.store).includes(q)))
+      .sort((a, b) => a.gap - b.gap);
+  };
+
+  dash.draw('row_count', (el) => {
+    const rows = filtered(); const d = dash.data('next_round');
+    el.textContent = rows ? `${GS_FMT.int(rows.length)} of ${GS_FMT.int(d.data.length)} stores, furthest below break-even first` : '—';
+  });
+
+  dash.draw('rows', (tb) => {
+    const rows = filtered();
+    tb.replaceChildren();
+    if (!rows) {
+      const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 10;
+      td.textContent = dash.data('next_round').status === 'error' ? 'The store list could not load.' : 'Loading stores';
+      return;
+    }
+    const pill = { 'Close now': 'close', 'Review at lease end': 'review', 'Keep': 'keep' };
+    const yes = (v) => (v === true || v === 'true') ? 'Yes' : 'No';
+    for (const r of rows) {
+      const tr = tb.insertRow(); tr.dataset.key = r.store;
+      const cells = [r.store, r.city, r.state, null, GS_FMT.k(r.sales_feb_jul_2026), GS_FMT.k(r.needed_mid),
+                     (r.gap >= 0 ? '+' : '-') + GS_FMT.k(Math.abs(r.gap)), yes(r.store_within_10mi), GS_FMT.money(r.yearly_saving), yes(r.same_rules_pick)];
+      cells.forEach((v, i) => {
+        const td = tr.insertCell();
+        if (i === 3) { const s = document.createElement('span'); s.className = 'gs-pill ' + (pill[r.tier] || 'keep'); s.textContent = r.tier; td.append(s); }
+        else td.textContent = v;
+        if ([4, 5, 6, 8].includes(i)) td.className = 'num' + (i === 6 && r.gap < 0 ? ' neg' : '');
+      });
+    }
+  });
+</script>
+
+<script>
+  // controls: only listen, set params, and set aria / hidden / value
+  const setPressed = () => {
+    const p = dash.params();
+    document.querySelectorAll('[data-plan]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === (p.plan || 'Our plan'))));
+    document.querySelectorAll('[data-case]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.case === (p.cost_case || 'mid'))));
+    document.querySelectorAll('#f-tier').forEach((s) => { s.value = p.tier || ''; });
+    document.querySelectorAll('#f-q').forEach((i) => { if (document.activeElement !== i) i.value = p.q || ''; });
+  };
+  dash.onData(setPressed);
+  document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => dash.setParams({ plan: b.dataset.plan })));
+  document.querySelectorAll('[data-case]').forEach((b) => b.addEventListener('click', () => dash.setParams({ cost_case: b.dataset.case })));
+  document.querySelectorAll('#f-tier').forEach((s) => s.addEventListener('change', () => dash.setParams({ tier: s.value })));
+  document.querySelectorAll('#f-state').forEach((s) => s.addEventListener('change', () => dash.setParams({ state: s.value })));
+  let qTimer;
+  document.querySelectorAll('#f-q').forEach((i) => i.addEventListener('input', () => {
+    clearTimeout(qTimer); qTimer = setTimeout(() => dash.setParams({ q: i.value.slice(0, 60) }), 200);
+  }));
+
+  // tabs
+  const openTab = (name) => {
+    document.querySelectorAll('.gs-section').forEach((s) => { s.hidden = s.id !== name; });
+    document.querySelectorAll('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  };
+  document.querySelectorAll('[data-tab]').forEach((t) => t.addEventListener('click', () => { openTab(t.dataset.tab); dash.setLink(t.dataset.tab); }));
+  if (location.hash === '#next-round') openTab('next-round');
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.gs-section').forEach((s) => { s.hidden = false; }));
+  window.addEventListener('afterprint', () => openTab(document.querySelector('[data-tab][aria-selected="true"]')?.dataset.tab || 'compare'));
+</script>
+</div>
+<script>dash.start();</script>
+</body>
+</html>
