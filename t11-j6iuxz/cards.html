@@ -168,7 +168,7 @@ const MINUS = "−";
 const F = {reg:"",type:"",q:"",near:""}; let selected = null, sortKey = "rank", sortDir = 1, dim = "All markdowns";
 const showComp = {"Direct":true,"Other athleisure":true,"Adjacent":true,"Nike / adidas":false};
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const sgn = (v, nd=1) => v == null ? "" : (v < 0 ? MINUS : (v > 0 ? "+" : "")) + Math.abs(v).toFixed(nd);
+const sgn = (v, nd=1) => { if (v == null) return ""; const t = Math.abs(v).toFixed(nd); if (+t === 0) return (0).toFixed(nd); return (v < 0 ? MINUS : "+") + t; };
 const money = v => v == null ? "" : (Math.abs(v) >= 1e9 ? "$" + (v/1e9).toFixed(2) + "B" : Math.abs(v) >= 1e6 ? "$" + (v/1e6).toFixed(1) + "M" : Math.abs(v) >= 1e3 ? "$" + (v/1e3).toFixed(0) + "K" : "$" + v.toFixed(0));
 const pct = (v, nd=0) => v == null ? "" : (100*v).toFixed(nd).replace("-", MINUS) + "%";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
