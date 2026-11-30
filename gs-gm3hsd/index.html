@@ -185,12 +185,12 @@ window.dash = (() => {
       <div class="gs-control">
         <span class="gs-label" id="case-label">Cost case</span>
         <div class="gs-seg" role="group" aria-labelledby="case-label">
-          <button type="button" data-case="best" aria-pressed="false">Low</button>
-          <button type="button" data-case="mid" aria-pressed="true">Middle</button>
-          <button type="button" data-case="worst" aria-pressed="false">High</button>
+          <button type="button" data-case="best" aria-pressed="false">Low 3%</button>
+          <button type="button" data-case="mid" aria-pressed="true">Base 4.3%</button>
+          <button type="button" data-case="worst" aria-pressed="false">High 6%</button>
         </div>
       </div>
-      <span class="gs-hint">Every plan loses the same sales. Cost case: peripherals share of store sales, 3% / 4.3% / 6%.</span>
+      <span class="gs-hint">Every plan loses the same sales. Cost case = peripherals' share of a store's sales (base case 4.3%).</span>
     </div>
     <p class="gs-adds" data-draw="plan_adds" data-source="selected">—</p>
 
@@ -245,10 +245,10 @@ window.dash = (() => {
         <span class="gs-kpi-sub">short under every case, GameStop within 10 mi</span></div>
       <div class="gs-kpi" id="tier-review"><span class="gs-kpi-label">Review at lease end</span>
         <span class="gs-kpi-value" data-draw="t_review" data-source="tiers" data-field="review" data-row="0">—</span>
-        <span class="gs-kpi-sub">short of costs in the middle case</span></div>
+        <span class="gs-kpi-sub">short of costs in the base case</span></div>
       <div class="gs-kpi" id="tier-keep"><span class="gs-kpi-label">Keep</span>
         <span class="gs-kpi-value" data-draw="t_keep" data-source="tiers" data-field="keep" data-row="0">—</span>
-        <span class="gs-kpi-sub">cover their costs in the middle case</span></div>
+        <span class="gs-kpi-sub">cover their costs in the base case</span></div>
       <div class="gs-kpi" id="tier-pick"><span class="gs-kpi-label">Same-rules picks</span>
         <span class="gs-kpi-value" data-draw="t_pick" data-source="tiers" data-field="same_rules" data-row="0">—</span>
         <span class="gs-kpi-sub">same sales budget as the two tiers</span></div>
@@ -285,7 +285,7 @@ window.dash = (() => {
       <li>Stores: the 2,062 stores that sold peripherals in November 2025. GameStop's round is the 494 that stopped selling from November 2025 to January 2026.</li>
       <li>Sales lost: each store's forecast for February to July 2026 (average of its last 8 weeks with sales), minus the part that moves to an open GameStop within 10 miles (16.1%) or 10 to 20 miles (2.4%).</li>
       <li>Five plans, each adding one idea: 1 GameStop's round (what it closed); 2 Smallest first (close the lowest-selling stores until GameStop's sales loss is reached); 3 Sales + distance (an integer program that prefers stores with another GameStop nearby); 4 Cost-aware (same count, the stores that save the most money); 5 Our plan (sales + distance, leaving no more people 30+ miles from a store than GameStop's round).</li>
-      <li>Cost case: store costs with the peripherals share of a store's sales at 3% (low), 4.3% (middle) or 6% (high).</li>
+      <li>Cost case: we see only peripherals sales, so costs are compared using an assumed peripherals share of a store's total sales: 4.3% in the base case, 3% (low) or 6% (high).</li>
       <li>Costs: rent, staff, electricity and other store costs from public sources (HUD, BLS, EIA, the 10-K), about $260,600 a year for a typical store. People and income: US Census, ACS 2020 to 2024 and the 2020 urban and rural count. State outlines: US Census cartographic boundaries.</li>
       <li>Every number comes from the group's notebook (analysis/gamestop_closures.ipynb), which also builds the slides.</li>
     </ul>
