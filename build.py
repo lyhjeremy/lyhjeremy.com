@@ -37,13 +37,16 @@ def tag(slug):
     f = FAMILY[slug]
     return f'<span class="fam fam-{f}">{f}</span>'
 
-def meta(slug, label=None):
-    # The project's name, its kind and its family as one quiet line under a head.
-    parts = [f'<span>{e(NAMES[slug])}</span>']
-    if label:
-        parts.append(f'<span>{e(label)}</span>')
-    parts.append(tag(slug))
-    return '<p class="meta">' + "".join(parts) + "</p>"
+def feat(i, s):
+    lead = i == 1
+    return (f'<article class="feat{" lead" if lead else ""}" id="w-{s["slug"]}">'
+            f'<a class="feat-img" href="{site(s["slug"])}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{MED}{s["slug"]}.jpg" alt="" {"" if lead else 'loading="lazy" '}width="1000" height="625"></a>'
+            f'<div class="feat-text"><p class="kicker"><span class="no">{i:02d}</span> {e(s["label"])} {tag(s["slug"])}</p>'
+            f'<h3><a href="{site(s["slug"])}">{e(s["headline"])}</a></h3>'
+            f'<p class="name">{e(NAMES[s["slug"]])}</p><p class="blurb">{e(s["text"])}</p>{links(s["slug"])}</div></article>')
+
+selected = "".join(feat(i, s) for i, s in enumerate(data["selected"], 1))
 
 # Case studies (2026-11-13): one row per flagship, figure or demo video beside a short
 # problem / built / result / failure / next list.
@@ -55,15 +58,16 @@ def media(c):
     src = m.get("img", f'{MED}{c["slug"]}.jpg')
     return f'<a href="{site(c["slug"])}overview/" tabindex="-1" aria-hidden="true"><img src="{src}" alt="" loading="lazy" width="1000" height="625"></a>'
 
-def case(c):
-    rows = "".join(f'<div class="k-{key}"><dt>{k}</dt><dd>{e(c[key])}</dd></div>' for k, key in
+def case(i, c):
+    rows = "".join(f'<dt>{k}</dt><dd>{e(c[key])}</dd>' for k, key in
                    (("Problem", "problem"), ("Built", "built"), ("Result", "result"), ("Failure", "failure"), ("Next", "next")) if c.get(key))
     meth = "".join(f'<li>{e(m)}</li>' for m in c.get("methods", []))
-    return (f'<li class="case" id="w-{c["slug"]}"><figure class="case-fig"><div class="frame print">{media(c)}</div><figcaption>{e(c["figcap"])}</figcaption></figure>'
-            f'<div class="case-text"><h3><a href="{site(c["slug"])}overview/">{e(c["headline"])}</a></h3>{meta(c["slug"], c["label"])}'
-            f'<dl class="cdl">{rows}</dl><ul class="meth" aria-label="Methods">{meth}</ul>{links(c["slug"])}</div></li>')
+    return (f'<article class="case" id="w-{c["slug"]}"><figure class="case-fig">{media(c)}<figcaption>{e(c["figcap"])}</figcaption></figure>'
+            f'<div class="case-text"><p class="kicker"><span class="no">{i:02d}</span> {e(c["label"])} {tag(c["slug"])}</p>'
+            f'<h3><a href="{site(c["slug"])}overview/">{e(c["headline"])}</a></h3><p class="name">{e(NAMES[c["slug"]])}</p>'
+            f'<dl class="cdl">{rows}</dl><ul class="meth" aria-label="Methods">{meth}</ul>{links(c["slug"])}</div></article>')
 
-cases = "".join(case(c) for c in data.get("cases", []))
+cases = "".join(case(i, c) for i, c in enumerate(data.get("cases", []), 1))
 
 # Methods matrix: which project shows which technique, each mark linking to the evidence.
 M = data.get("methods", {"cols": [], "rows": []})
@@ -94,10 +98,11 @@ series_rows = "".join(
 series_notes = "".join(f'<li><sup>{k}</sup> {e(v)}</li>' for k, v in S["notes"].items())
 
 stories = "".join(
-    f'<article class="story{" lead" if i == 0 else ""}"><figure><a class="frame print" href="{site(s["slug"])}overview/" tabindex="-1">'
+    f'<article class="story{" lead" if i == 0 else ""}"><figure><a href="{site(s["slug"])}overview/" tabindex="-1">'
     f'<img src="{CARD}{s["slug"]}.jpg" alt="{e(s["figcap"])}" loading="lazy" width="720" height="450"></a>'
     f'<figcaption>{e(s["figcap"])}</figcaption></figure>'
-    f'<h3><a href="{site(s["slug"])}overview/">{e(s["headline"])}</a></h3>{meta(s["slug"])}<p>{e(s["text"])}</p></article>'
+    f'<p class="kicker">{e(NAMES[s["slug"]])} {tag(s["slug"])}</p>'
+    f'<h3><a href="{site(s["slug"])}overview/">{e(s["headline"])}</a></h3><p>{e(s["text"])}</p></article>'
     for i, s in enumerate(data["stories"]))
 
 numbers = "".join(
@@ -106,9 +111,9 @@ numbers = "".join(
 
 index = "".join(
     f'<section class="group" id="g-{g["id"]}"><h3>{e(g["title"])} <span class="count">{len(g["projects"])}</span></h3><ol>'
-    + "".join(f'<li data-fam="{FAMILY[slug]}"><a class="thumb print" href="{site(slug)}" tabindex="-1" aria-hidden="true">'
+    + "".join(f'<li data-fam="{FAMILY[slug]}"><a class="thumb" href="{site(slug)}" tabindex="-1" aria-hidden="true">'
               f'<img src="{CARD}{slug}.jpg" alt="" loading="lazy" width="720" height="450"></a>'
-              f'<span class="pn"><a class="pname" href="{site(slug)}">{e(name)}</a>{tag(slug)}</span>'
+              f'<span class="pn">{tag(slug)}<a class="pname" href="{site(slug)}">{e(name)}</a></span>'
               f'<span class="sum">{e(summary)}</span>{links(slug)}</li>' for slug, name, summary in g["projects"])
     + "</ol></section>" for g in data["groups"])
 legend = (f'<button type="button" class="all" data-fam="" aria-pressed="true">All <span>{len(NAMES)}</span></button>'
@@ -169,7 +174,7 @@ page = f'''<!doctype html>
 <meta name="twitter:description" content="{e(DESC)}">
 <meta name="twitter:image" content="{SITE}og.png">
 <script type="application/ld+json">{PERSON}</script>
-<link rel="preload" href="assets/fonts/ChakraPetch-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/SourceSerif4-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>
 try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}}catch(err){{}}
@@ -177,18 +182,15 @@ try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.doc
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="banner">
-  <div class="container"><p>AI engineer in Los Angeles, open to relocation</p><a href="mailto:lyhjeremy@gmail.com">lyhjeremy@gmail.com</a></div>
-</div>
 <header class="top">
-  <div class="container">
+  <div class="wrap">
     <a class="brand" href="{SITE}">Jeremy Lee</a>
     <nav aria-label="Page">
       <a href="#work">Work</a>
       <a class="opt" href="#methods">Methods</a>
       <a class="opt" href="#evals">Evals</a>
       <a class="opt" href="#experience">Experience</a>
-      <a href="#index">Index</a>
+            <a href="#index">Index</a>
       <a href="#about">About</a>
       <button type="button" id="theme-toggle" hidden aria-pressed="false">Dark</button>
     </nav>
@@ -196,152 +198,115 @@ try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.doc
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="container stage">
-    <div class="namecard">
-      <h1>Jeremy Lee</h1>
-      <p class="lead">I build LLM systems and the evals that show whether they work.</p>
-      <p class="actions"><a class="btn primary" href="mailto:lyhjeremy@gmail.com">Email me</a><span class="alt"><a href="{RESUME}">Resume (PDF)</a><a href="https://www.linkedin.com/in/lyhjeremy/">LinkedIn</a><a href="https://github.com/lyhjeremy">GitHub</a></span></p>
-    </div>
-    <figure class="course">
-      <div class="course-box" style="aspect-ratio:{VB[2]:.3f}/{VB[3]:.3f}">
-        <svg viewBox="{" ".join(map(str, VB))}" role="img" aria-labelledby="course-cap">
-          <path class="ghost" d="{course["path"]}"/>
-          <rect class="startmark" x="{course["start"][0] - 0.03:.4f}" y="{course["start"][1] - 0.03:.4f}" width="0.06" height="0.06"/>
-        </svg>
-        <canvas id="pen" aria-hidden="true"></canvas>
-      </div>
-      <figcaption id="course-cap">The Berlin Marathon course, {course["km"]:.1f} km as recorded in a public GPX of the 2023 race, redrawn by {len(course["terms"])} rotating circles: a Fourier series, the method behind <a href="{site("fourier-pen")}">Fourier Pen</a>. I ran it in 2:48. <button type="button" id="redraw" hidden>Draw it again</button></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="brief" aria-label="In brief">
-  <div class="container">
-    <ul class="proof figs" aria-label="Three results">{proof}</ul>
-    <p class="statement">The evals: a frozen test set, a baseline, the cost and latency of every answer, and the failures written down.</p>
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow">AI engineer · Los Angeles, open to relocation</p>
+    <h1>Jeremy Lee</h1>
+    <p class="lede">I build LLM systems and the evals that show whether they work: a frozen test set, a baseline, the cost and latency of every answer, and the failures written down.</p>
     <p class="sub">Most recently I led a natural-language analytics platform on Claude and MCP at Kandu, a stroke-recovery health company. Before that: data scientist at InstaAgent (Y Combinator), and nine years as co-founder and Chief Strategy Officer of an education company that grew enrollment 5.2 times. MSBA at UCLA Anderson, December 2026.</p>
+    <ul class="proof" aria-label="Three results">{proof}</ul>
+    <p class="contact"><a class="btn primary" href="mailto:lyhjeremy@gmail.com">Email me</a><a class="btn" href="{RESUME}">Resume (PDF)</a><a class="btn" href="https://www.linkedin.com/in/lyhjeremy/">LinkedIn</a><a class="btn" href="https://github.com/lyhjeremy">GitHub</a></p>
   </div>
-</section>
-
-<section class="sec gap-l" id="work">
-  <div class="container">
-    <div class="head"><h2>{len(data.get("cases", []))} systems, each with its eval and its failure</h2><div class="head-text"><p class="intro">Each one names the problem, what I built, the measured result against a baseline, the failure I found, and what I would do next. The full write-up behind each has the test set, the raw outputs and the code.</p></div></div>
-    <ol class="cases">{cases}</ol>
-  </div>
-</section>
-
-<section class="sec gap" id="methods">
-  <div class="container">
-    <div class="head"><h2>Where each technique is used</h2><div class="head-text"><p class="intro">A filled square means the project’s write-up shows that technique with a measured result. Pick a column to see only those projects.</p></div></div>
-    <div class="scroll sheet"><table class="matrix">
-      <thead><tr><th scope="col">Project</th>{mhead}</tr></thead>
-      <tbody>{mrows}</tbody>
-    </table></div>
-  </div>
-</section>
-
-<section class="sec band" id="evals">
-  <div class="container">
-    <div class="head"><h2>The numbers behind the AI projects</h2><div class="head-text"><p class="intro">Each row comes from the project’s own eval files: a test set frozen before the first run, the baseline it has to beat, what an answer costs at API prices and how long it takes. The last column is the failure I would fix next.</p></div></div>
-    <div class="scroll"><table class="bench evid">
-      <thead><tr><th scope="col">Project</th><th scope="col">Frozen eval set</th><th scope="col">Result vs baseline</th><th scope="col">Cost per task</th><th scope="col">Latency</th><th scope="col">Main failure</th></tr></thead>
-      <tbody>{evidence_rows}</tbody>
-    </table></div>
-    <p class="notes small">Cost is the API-equivalent price reported by the Claude CLI; local-model timings are on an Apple M4 laptop. n is given where it is small.</p>
-  </div>
-</section>
-
-<section class="sec gap" id="log">
-  <div class="container">
-    <div class="head"><h2>Recent work on these projects</h2><div class="head-text"><p class="intro">Dated changes, newest first. Corrections are listed with the upgrades.</p></div></div>
-    <ol class="log">{changelog}</ol>
-  </div>
-</section>
-
-<section class="sec gap-s" id="experience">
-  <div class="container">
-    <div class="head"><h2>Where I have shipped this</h2></div>
-    <ol class="jobs">{jobs}</ol>
-    <p class="contact"><a class="btn" href="{RESUME}">Full resume (PDF)</a></p>
-  </div>
-</section>
-
-<section class="sec gap-l" id="series">
-  <div class="container">
-    <div class="head"><h2>The fine-tuning series</h2><div class="head-text"><p class="intro">{e(S["intro"])}</p></div></div>
-    <div class="scroll"><table class="bench">
-      <thead><tr><th scope="col">App</th><th scope="col">What the small model does</th><th scope="col" class="num">Fine-tuned</th><th scope="col" class="num">Claude zero-shot</th><th scope="col"><span class="vh">Links</span></th></tr></thead>
-      <tbody>{series_rows}</tbody>
-    </table></div>
-    <ol class="notes">{series_notes}</ol>
-  </div>
-</section>
-
-<section class="sec gap" id="stories">
-  <div class="container">
-    <div class="head"><h2>Data stories</h2><div class="head-text"><p class="intro">Running and wine supply most of the questions.</p></div></div>
-    <div class="stories">{stories}</div>
-    <ul class="numbers figs">{numbers}</ul>
-  </div>
-</section>
-
-<section class="sec gap-l" id="index">
-  <div class="container">
-    <div class="head"><h2>All {n} projects</h2><div class="head-text">
-    <p class="intro">{n} projects, each with a live site and {nw} with a write-up. Each site has its own look, in one of five families. Pick a family to narrow the list.</p>
-    <div class="legend" role="group" aria-label="Show one family" hidden>{legend}</div></div></div>
-    {index}
-  </div>
-</section>
-
-<section class="sec gap" id="about">
-  <div class="container">
-    <div class="head"><h2>Background</h2></div>
-    <ul class="facts" aria-label="In brief">
-    <li><span class="v">3.92</span> GPA in the MSBA</li>
-    <li><span class="v">14</span> marathons</li>
-    <li><span class="v">2:48</span> in Berlin</li>
-    <li><span class="v">WSET 3</span> in wine</li>
-    <li><span class="v">MSBA</span> UCLA Anderson</li>
-    </ul>
-    <div class="about">
-      <div class="about-text">
-        <p>I spent nine years running a business before I wrote production code. I co-founded Casual Ace Learning Centre in Hong Kong and, as Chief Strategy Officer, grew enrollment 5.2 times to more than 1,000 students across eight locations, and shipped its learning platform, LLM tutor included. That is why my projects report cost and failure modes next to accuracy. I came to AI engineering through an MSBA at UCLA Anderson (GPA 3.92), after graduate analytics coursework at Georgia Tech and a BBA in Accounting and Finance from the University of Hong Kong.</p>
-        <p>Outside work I have run 14 marathons, with a best of 2:48 in Berlin, and I hold WSET Level 3 in wine. Between them they account for most of the questions on this page.</p>
-        <p class="contact"><a class="btn primary" href="mailto:lyhjeremy@gmail.com">lyhjeremy@gmail.com</a><a class="btn" href="{RESUME}">Resume (PDF)</a><a class="btn" href="https://www.linkedin.com/in/lyhjeremy/">LinkedIn</a></p>
-      </div>
-      <dl class="skills">
-        <dt>Modeling</dt><dd>scikit-learn, PyTorch, XGBoost. Regression, classification, clustering, time series, survival analysis, causal inference, A/B testing.</dd>
-        <dt>LLM systems</dt><dd>Claude and MCP, tool use, agents (LangGraph), RAG (BM25, dense, cross-encoder reranking), LoRA fine-tuning, evals with frozen gold sets and LLM judges, grounding checks, cost and latency measurement.</dd>
-        <dt>Engineering</dt><dd>Python, TypeScript, SQL, FastAPI, React, Git, CI/CD, GCP, Claude Code.</dd>
-        <dt>Optimization</dt><dd>Gurobi; LP, IP, QP and non-convex programs; branch-and-bound, duality, Monte Carlo simulation.</dd>
-        <dt>Data</dt><dd>Snowflake, dbt, Airflow, Spark, R, Tableau, Power BI. Apps deployed on Render, Vercel and GitHub Pages.</dd>
-      </dl>
+  <figure class="course">
+    <div class="course-box" style="aspect-ratio:{VB[2]:.3f}/{VB[3]:.3f}">
+      <svg viewBox="{" ".join(map(str, VB))}" role="img" aria-labelledby="course-cap">
+        <path class="ghost" d="{course["path"]}"/>
+        <rect class="startmark" x="{course["start"][0] - 0.03:.4f}" y="{course["start"][1] - 0.03:.4f}" width="0.06" height="0.06"/>
+      </svg>
+      <canvas id="pen" aria-hidden="true"></canvas>
     </div>
+    <figcaption id="course-cap">The Berlin Marathon course, {course["km"]:.1f} km as recorded in a public GPX of the 2023 race, redrawn by {len(course["terms"])} rotating circles: a Fourier series, the method behind <a href="{site("fourier-pen")}">Fourier Pen</a>. I ran it in 2:48. <button type="button" id="redraw" hidden>Draw it again</button></figcaption>
+  </figure>
+</section>
+
+<section class="wrap featured" id="work">
+  <div class="head"><p class="eyebrow">Case studies</p><h2>{len(data.get("cases", []))} systems, each with its eval and its failure</h2><p class="intro">Each one names the problem, what I built, the measured result against a baseline, the failure I found, and what I would do next. The full write-up behind each has the test set, the raw outputs and the code.</p></div>
+  <div class="cases">{cases}</div>
+</section>
+
+<section class="wrap block" id="methods">
+  <div class="head"><p class="eyebrow">Methods</p><h2>Where each technique is used</h2><p class="intro">A filled square means the project's write-up shows that technique with a measured result. Pick a column to see only those projects.</p></div>
+  <div class="scroll"><table class="matrix">
+    <thead><tr><th scope="col">Project</th>{mhead}</tr></thead>
+    <tbody>{mrows}</tbody>
+  </table></div>
+</section>
+
+<section class="wrap block" id="evals">
+  <div class="head"><p class="eyebrow">How I test AI systems</p><h2>The numbers behind the AI projects</h2><p class="intro">Each row comes from the project's own eval files: a test set frozen before the first run, the baseline it has to beat, what an answer costs at API prices and how long it takes. The last column is the failure I would fix next.</p></div>
+  <div class="scroll"><table class="bench evid">
+    <thead><tr><th scope="col">Project</th><th scope="col">Frozen eval set</th><th scope="col">Result vs baseline</th><th scope="col">Cost per task</th><th scope="col">Latency</th><th scope="col">Main failure</th></tr></thead>
+    <tbody>{evidence_rows}</tbody>
+  </table></div>
+  <p class="notes small">Cost is the API-equivalent price reported by the Claude CLI; local-model timings are on an Apple M4 laptop. n is given where it is small.</p>
+</section>
+
+<section class="wrap block" id="log">
+  <div class="head"><p class="eyebrow">Changelog</p><h2>Recent work on these projects</h2><p class="intro">Dated changes, newest first. Corrections are listed with the upgrades.</p></div>
+  <ol class="log">{changelog}</ol>
+</section>
+
+<section class="wrap block" id="experience">
+  <div class="head"><p class="eyebrow">Experience</p><h2>Where I have shipped this</h2></div>
+  <ol class="jobs">{jobs}</ol>
+  <p class="contact"><a class="btn" href="{RESUME}">Full resume (PDF)</a></p>
+</section>
+
+<section class="wrap block" id="series">
+  <div class="head"><p class="eyebrow">Applied AI</p><h2>The fine-tuning series</h2><p class="intro">{e(S["intro"])}</p></div>
+  <div class="scroll"><table class="bench">
+    <thead><tr><th scope="col">App</th><th scope="col">What the small model does</th><th scope="col" class="num">Fine-tuned</th><th scope="col" class="num">Claude zero-shot</th><th scope="col"><span class="vh">Links</span></th></tr></thead>
+    <tbody>{series_rows}</tbody>
+  </table></div>
+  <ol class="notes">{series_notes}</ol>
+</section>
+
+<section class="wrap block" id="stories">
+  <div class="head"><p class="eyebrow">Analysis</p><h2>Data stories</h2><p class="intro">Running and wine supply most of the questions.</p></div>
+  <div class="stories">{stories}</div>
+  <ul class="numbers">{numbers}</ul>
+</section>
+
+<section class="wrap block" id="index">
+  <div class="head"><p class="eyebrow">Index</p><h2>All {n} projects</h2>
+  <p class="intro">{n} projects, each with a live site and {nw} with a write-up. Each site has its own look, in one of five families. Pick a family to narrow the list.</p>
+  <div class="legend" role="group" aria-label="Show one family" hidden>{legend}</div></div>
+  {index}
+</section>
+
+<section class="wrap block" id="about">
+  <div class="head"><p class="eyebrow">About</p><h2>Background</h2></div>
+  <ul class="facts" aria-label="In brief">
+  <li><span class="v">3.92</span> MSBA GPA</li>
+  <li><span class="v">14</span> marathons</li>
+  <li><span class="v">2:48</span> in Berlin</li>
+  <li><span class="v">WSET 3</span> in wine</li>
+  <li><span class="v">MSBA</span> UCLA Anderson</li>
+  </ul>
+  <div class="about">
+    <div class="about-text">
+      <p>I spent nine years running a business before I wrote production code. I co-founded Casual Ace Learning Centre in Hong Kong and, as Chief Strategy Officer, grew enrollment 5.2 times to more than 1,000 students across eight locations, and shipped its learning platform, LLM tutor included. That is why my projects report cost and failure modes next to accuracy. I came to AI engineering through an MSBA at UCLA Anderson (GPA 3.92), after graduate analytics coursework at Georgia Tech and a BBA in Accounting and Finance from the University of Hong Kong.</p>
+      <p>Outside work I have run 14 marathons, with a best of 2:48 in Berlin, and I hold WSET Level 3 in wine. Between them they account for most of the questions on this page.</p>
+      <p class="contact"><a class="btn primary" href="mailto:lyhjeremy@gmail.com">lyhjeremy@gmail.com</a><a class="btn" href="{RESUME}">Resume (PDF)</a><a class="btn" href="https://www.linkedin.com/in/lyhjeremy/">LinkedIn</a></p>
+    </div>
+    <dl class="skills">
+      <dt>Modeling</dt><dd>scikit-learn, PyTorch, XGBoost. Regression, classification, clustering, time series, survival analysis, causal inference, A/B testing.</dd>
+      <dt>LLM systems</dt><dd>Claude and MCP, tool use, agents (LangGraph), RAG (BM25, dense, cross-encoder reranking), LoRA fine-tuning, evals with frozen gold sets and LLM judges, grounding checks, cost and latency measurement.</dd>
+      <dt>Engineering</dt><dd>Python, TypeScript, SQL, FastAPI, React, Git, CI/CD, GCP, Claude Code.</dd>
+      <dt>Optimization</dt><dd>Gurobi; LP, IP, QP and non-convex programs; branch-and-bound, duality, Monte Carlo simulation.</dd>
+      <dt>Data</dt><dd>Snowflake, dbt, Airflow, Spark, R, Tableau, Power BI. Apps deployed on Render, Vercel and GitHub Pages.</dd>
+    </dl>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="container">
-    <p class="close">Jeremy Lee, AI engineer, Los Angeles.</p>
-    <ul class="foot-links"><li><a href="mailto:lyhjeremy@gmail.com">Email</a></li><li><a href="{RESUME}">Resume</a></li><li><a href="https://www.linkedin.com/in/lyhjeremy/">LinkedIn</a></li><li><a href="https://github.com/lyhjeremy">GitHub</a></li></ul>
-    <p class="small">Images are figures from each project’s write-up or captures of its live site. No analytics, no cookies and no third-party requests; the theme choice stays in your browser. <a href="{GH}{REPO}">Source for this page</a>.</p>
+  <div class="wrap">
+    <p>Jeremy Lee, AI engineer, Los Angeles. <a href="mailto:lyhjeremy@gmail.com">Email</a> · <a href="{RESUME}">Resume</a> · <a href="https://www.linkedin.com/in/lyhjeremy/">LinkedIn</a> · <a href="https://github.com/lyhjeremy">GitHub</a></p>
+    <p class="small">Images are figures from each project's write-up or captures of its live site. No analytics, no cookies and no third-party requests; the theme choice stays in your browser. <a href="{GH}{REPO}">Source for this page</a>.</p>
   </div>
 </footer>
 
-<script>
-(function(){{
-  document.querySelectorAll(".case-fig video").forEach(function(v){{
-    v.removeAttribute("controls");
-    var b=document.createElement("button");b.type="button";b.className="play";b.textContent="Play";
-    b.setAttribute("aria-label","Play the demo: "+(v.getAttribute("aria-label")||""));
-    b.addEventListener("click",function(){{v.setAttribute("controls","");b.remove();v.play();v.focus();}});
-    v.parentNode.appendChild(b);
-  }});
-}})();
-</script>
 <script>
 (function(){{
   var t=document.querySelector(".matrix");if(!t)return;var cur=null;
