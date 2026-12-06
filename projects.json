@@ -840,5 +840,521 @@
    "when": "28 Oct 2026",
    "html": "Six studies rebuilt into tools: a pacing predictor tested on Boston 2024, an 80-race heat model, a record-survival model backtested on 2011 to 2025, and the tool-calling coach with its MCP server."
   }
- ]
+ ],
+ "charts": {
+  "proof": {
+   "marathon-strategy-rag": {
+    "title": "Numeric answers right, of 42",
+    "max": 42,
+    "rows": [
+     [
+      "With my models as tools",
+      42,
+      "42",
+      1
+     ],
+     [
+      "RAG",
+      21,
+      "21",
+      0
+     ],
+     [
+      "Bare model",
+      14,
+      "14",
+      0
+     ]
+    ]
+   },
+   "menu-decoder": {
+    "title": "Hidden allergens missed on 60 dishes",
+    "max": 22,
+    "rows": [
+     [
+      "Fine-tuned model alone",
+      22,
+      "22",
+      0
+     ],
+     [
+      "With the two guard layers",
+      0,
+      "0",
+      1
+     ]
+    ]
+   },
+   "receipt-auditor": {
+    "title": "Category accuracy, unseen merchants",
+    "max": 100,
+    "rows": [
+     [
+      "Fine-tuned 1.5B",
+      90.5,
+      "90.5%",
+      1
+     ],
+     [
+      "Claude zero-shot",
+      80.0,
+      "80.0%",
+      0
+     ]
+    ]
+   }
+  },
+  "cases": {
+   "menu-decoder": [
+    {
+     "title": "Held-out false-safe rate",
+     "max": 7.3,
+     "rows": [
+      [
+       "Fine-tuned alone",
+       7.3,
+       "7.3%",
+       0
+      ],
+      [
+       "Claude alone",
+       1.7,
+       "1.7%",
+       0
+      ],
+      [
+       "With guard layers",
+       0.8,
+       "0.8%",
+       1
+      ]
+     ]
+    },
+    {
+     "title": "Hidden allergens missed, 60 dishes",
+     "max": 22,
+     "rows": [
+      [
+       "Before",
+       22,
+       "22",
+       0
+      ],
+      [
+       "After",
+       0,
+       "0",
+       1
+      ]
+     ]
+    }
+   ],
+   "podcastify": [
+    {
+     "title": "Broken lines caught, of 56",
+     "max": 56,
+     "rows": [
+      [
+       "Opus judge",
+       56,
+       "56",
+       1
+      ],
+      [
+       "Three-judge vote",
+       52,
+       "52",
+       0
+      ],
+      [
+       "Sonnet checker, three runs",
+       49,
+       "44 to 49",
+       0,
+       44
+      ]
+     ]
+    }
+   ],
+   "marathon-training-agent": [
+    {
+     "title": "Plans passing every check, of 6",
+     "max": 6,
+     "rows": [
+      [
+       "Old loop",
+       1,
+       "1",
+       0
+      ],
+      [
+       "Schema agent",
+       6,
+       "6",
+       1
+      ]
+     ]
+    },
+    {
+     "title": "Cost per plan",
+     "max": 0.22,
+     "rows": [
+      [
+       "Old loop",
+       0.22,
+       "$0.22",
+       0
+      ],
+      [
+       "Schema agent",
+       0.1,
+       "$0.10",
+       1
+      ]
+     ]
+    },
+    {
+     "title": "Time per plan",
+     "max": 114,
+     "rows": [
+      [
+       "Old loop",
+       114,
+       "114 s",
+       0
+      ],
+      [
+       "Schema agent",
+       47,
+       "47 s",
+       1
+      ]
+     ]
+    }
+   ],
+   "fire-retirement-simulator": [
+    {
+     "title": "Headline matches the engine, of 20",
+     "max": 20,
+     "rows": [
+      [
+       "Bare model",
+       3,
+       "3",
+       0
+      ],
+      [
+       "Agent",
+       19,
+       "19",
+       1
+      ]
+     ]
+    },
+    {
+     "title": "Numbers with no source",
+     "max": 43.9,
+     "rows": [
+      [
+       "Bare model",
+       43.9,
+       "127 in 289",
+       0
+      ],
+      [
+       "Agent",
+       0.33,
+       "1 in 300",
+       1
+      ]
+     ]
+    }
+   ],
+   "wine-sommelier-rag": [
+    {
+     "title": "Results breaking a stated limit",
+     "max": 77.5,
+     "rows": [
+      [
+       "Before",
+       77.5,
+       "77.5%",
+       0
+      ],
+      [
+       "Haiku extraction",
+       1.2,
+       "1.2%",
+       0
+      ],
+      [
+       "Sonnet extraction",
+       0,
+       "0%",
+       1
+      ]
+     ]
+    }
+   ],
+   "wine-pairing-agent": [
+    {
+     "title": "First pick an accepted grape, of 10",
+     "max": 10,
+     "rows": [
+      [
+       "Plain search",
+       3,
+       "3",
+       0
+      ],
+      [
+       "Agent",
+       10,
+       "10",
+       1
+      ]
+     ]
+    },
+    {
+     "title": "Cost per pairing",
+     "max": 1.25,
+     "rows": [
+      [
+       "Before",
+       1.25,
+       "$1.25",
+       0
+      ],
+      [
+       "After",
+       0.49,
+       "$0.49",
+       1
+      ]
+     ]
+    },
+    {
+     "title": "Time per pairing",
+     "max": 78,
+     "rows": [
+      [
+       "Before",
+       78,
+       "78 s",
+       0
+      ],
+      [
+       "After",
+       34,
+       "34 s",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "series": [
+   [
+    "receipt-auditor",
+    "Receipt Auditor",
+    "category accuracy",
+    90.5,
+    80.0
+   ],
+   [
+    "cellar-scanner",
+    "Cellar Scanner",
+    "grape from a tasting note",
+    27.7,
+    23.0
+   ],
+   [
+    "menu-decoder",
+    "Menu Decoder",
+    "allergen recall",
+    69.3,
+    79.3
+   ],
+   [
+    "race-day-copilot",
+    "Race Day Copilot",
+    "valid plans",
+    95.7,
+    90.0
+   ],
+   [
+    "race-day-copilot",
+    "Race Day Copilot",
+    "plans passing all six checks",
+    0.0,
+    75.7
+   ]
+  ],
+  "cost_latency": {
+   "paid": [
+    [
+     "marathon-strategy-rag",
+     "Marathon coach",
+     0.017,
+     8.4,
+     "$0.017, 8.4 s median"
+    ],
+    [
+     "marathon-training-agent",
+     "Training agent",
+     0.1,
+     47,
+     "$0.10, 47 s median"
+    ],
+    [
+     "fire-retirement-simulator",
+     "Retirement agent",
+     0.0087,
+     7.7,
+     "$0.0087, 7.7 s median"
+    ],
+    [
+     "connection-odds",
+     "Itinerary checker",
+     0.0068,
+     6.3,
+     "$0.0068, 6.3 s median"
+    ],
+    [
+     "wine-sommelier-rag",
+     "Sommelier extraction",
+     0.053,
+     2.4,
+     "$0.053, 2.4 s"
+    ],
+    [
+     "wine-pairing-agent",
+     "Pairing agent",
+     0.49,
+     33.7,
+     "$0.49, 33.7 s median"
+    ],
+    [
+     "receipt-auditor",
+     "Receipt Auditor, Claude",
+     0.00303,
+     3.6,
+     "$3.03 per 1,000 items, 3.6 s median"
+    ],
+    [
+     "menu-decoder",
+     "Menu Decoder, Haiku (10 dishes)",
+     0.0018,
+     13,
+     "$0.18 per 1,000 dishes, 13 s per 10-dish batch"
+    ]
+   ],
+   "free": [
+    [
+     "one-in-a-hundred",
+     "One in a Hundred",
+     0.0049,
+     "4.9 ms median, in the browser"
+    ],
+    [
+     "receipt-auditor",
+     "Receipt Auditor, local",
+     0.19,
+     "0.19 s median, local"
+    ],
+    [
+     "wine-sommelier-rag",
+     "Sommelier retrieval",
+     0.196,
+     "196 ms median"
+    ],
+    [
+     "menu-decoder",
+     "Menu Decoder, local",
+     2.8,
+     "2.8 s median, local"
+    ]
+   ]
+  },
+  "jobs": {
+   "Kandu": [
+    {
+     "title": "Record linkage after identity matching",
+     "max": 100,
+     "rows": [
+      [
+       "Before",
+       75.7,
+       "75.7%",
+       0
+      ],
+      [
+       "After",
+       97.5,
+       "97.5%",
+       1
+      ]
+     ]
+    }
+   ],
+   "InstaAgent": [
+    {
+     "title": "Content production cost, indexed",
+     "max": 100,
+     "rows": [
+      [
+       "Before",
+       100,
+       "100",
+       0
+      ],
+      [
+       "After",
+       20,
+       "under 20",
+       1
+      ]
+     ]
+    },
+    {
+     "title": "Lift from the models",
+     "max": 25,
+     "rows": [
+      [
+       "Engagement",
+       25,
+       "+25%",
+       1
+      ],
+      [
+       "Campaign ROI",
+       18,
+       "+18%",
+       1
+      ]
+     ]
+    }
+   ],
+   "Casual Ace": [
+    {
+     "title": "Growth, one location to eight",
+     "max": 6.7,
+     "rows": [
+      [
+       "Enrollment",
+       5.2,
+       "5.2×",
+       1
+      ],
+      [
+       "Revenue",
+       6.7,
+       "6.7×",
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ }
 }
