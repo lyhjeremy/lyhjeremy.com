@@ -1,0 +1,548 @@
+[
+  {
+    "id": "zone-east-harmon",
+    "fov": 50,
+    "durationIn": 2.2,
+    "ease": "power3.inOut",
+    "position": [
+      -128.6,
+      150,
+      -289.1
+    ],
+    "target": [
+      72.1,
+      6,
+      -34.7
+    ],
+    "via": [
+      [
+        -309.3,
+        420,
+        -518
+      ]
+    ]
+  },
+  {
+    "id": "zone-t-mobile",
+    "fov": 50,
+    "durationIn": 2.2,
+    "ease": "power3.inOut",
+    "position": [
+      -259.4,
+      150,
+      -871
+    ],
+    "target": [
+      -11.2,
+      6,
+      -1184.7
+    ],
+    "via": [
+      [
+        -482.8,
+        420,
+        -588.8
+      ]
+    ]
+  },
+  {
+    "id": "zone-west-harmon",
+    "fov": 50,
+    "durationIn": 2.2,
+    "ease": "power3.inOut",
+    "position": [
+      -463.2,
+      150,
+      -220.1
+    ],
+    "target": [
+      -498.4,
+      6,
+      178.3
+    ],
+    "via": [
+      [
+        -431.4,
+        420,
+        -578.7
+      ]
+    ]
+  },
+  {
+    "id": "zone-koval",
+    "fov": 50,
+    "durationIn": 2.2,
+    "ease": "power3.inOut",
+    "position": [
+      -211.1,
+      150,
+      -299.9
+    ],
+    "target": [
+      -84.7,
+      6,
+      -84.2
+    ],
+    "via": [
+      [
+        -324.9,
+        420,
+        -494.1
+      ]
+    ]
+  },
+  {
+    "id": "zone-flamingo",
+    "fov": 50,
+    "durationIn": 2.2,
+    "ease": "power3.inOut",
+    "position": [
+      -388.5,
+      150,
+      -668.9
+    ],
+    "target": [
+      -106.7,
+      6,
+      -714.6
+    ],
+    "via": [
+      [
+        -642.2,
+        420,
+        -627.8
+      ]
+    ]
+  },
+  {
+    "id": "stand-PG1",
+    "fov": 66,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      117.2,
+      24,
+      -51.1
+    ],
+    "target": [
+      155,
+      6.2,
+      -17.2
+    ],
+    "via": [
+      [
+        42.9,
+        90,
+        -118
+      ]
+    ]
+  },
+  {
+    "id": "seatmap-PG1",
+    "fov": 60,
+    "durationIn": 1.6,
+    "ease": "power2.inOut",
+    "position": [
+      129.1,
+      24,
+      -40.5
+    ],
+    "target": [
+      155.8,
+      5.5,
+      -16.5
+    ]
+  },
+  {
+    "id": "stand-PG2",
+    "fov": 50,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      -41.8,
+      34,
+      -70.8
+    ],
+    "target": [
+      -33.6,
+      4.8,
+      -27.1
+    ],
+    "via": [
+      [
+        -58.2,
+        90,
+        -159.3
+      ]
+    ]
+  },
+  {
+    "id": "seatmap-PG2",
+    "fov": 52,
+    "durationIn": 1.6,
+    "ease": "power2.inOut",
+    "position": [
+      -39.1,
+      24,
+      -56.6
+    ],
+    "target": [
+      -33.5,
+      4.3,
+      -26.2
+    ]
+  },
+  {
+    "id": "stand-KG1",
+    "fov": 58,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      -99.9,
+      24,
+      -47.2
+    ],
+    "target": [
+      -81.5,
+      4.8,
+      -92.1
+    ],
+    "via": [
+      [
+        -137.9,
+        90,
+        45.3
+      ]
+    ]
+  },
+  {
+    "id": "seatmap-KG1",
+    "fov": 52,
+    "durationIn": 1.6,
+    "ease": "power2.inOut",
+    "position": [
+      -93.9,
+      24,
+      -62
+    ],
+    "target": [
+      -81.2,
+      4.3,
+      -92.9
+    ]
+  },
+  {
+    "id": "stand-SG1",
+    "fov": 58,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      -156.4,
+      24,
+      -971.5
+    ],
+    "target": [
+      -204.8,
+      4.8,
+      -974.1
+    ],
+    "via": [
+      [
+        -56.5,
+        90,
+        -966
+      ]
+    ]
+  },
+  {
+    "id": "seatmap-SG1",
+    "fov": 52,
+    "durationIn": 1.6,
+    "ease": "power2.inOut",
+    "position": [
+      -172.4,
+      24,
+      -972.4
+    ],
+    "target": [
+      -205.7,
+      4.3,
+      -974.2
+    ]
+  },
+  {
+    "id": "stand-SG2",
+    "fov": 58,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      150.4,
+      24,
+      -1339.3
+    ],
+    "target": [
+      180.9,
+      4.8,
+      -1377
+    ],
+    "via": [
+      [
+        87.6,
+        90,
+        -1261.5
+      ]
+    ]
+  },
+  {
+    "id": "seatmap-SG2",
+    "fov": 52,
+    "durationIn": 1.6,
+    "ease": "power2.inOut",
+    "position": [
+      160.5,
+      24,
+      -1351.7
+    ],
+    "target": [
+      181.4,
+      4.3,
+      -1377.7
+    ]
+  },
+  {
+    "id": "stand-WH1",
+    "fov": 58,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      -924.8,
+      24,
+      212.1
+    ],
+    "target": [
+      -894.6,
+      4.8,
+      174.2
+    ],
+    "via": [
+      [
+        -987.1,
+        90,
+        290.4
+      ]
+    ]
+  },
+  {
+    "id": "seatmap-WH1",
+    "fov": 52,
+    "durationIn": 1.6,
+    "ease": "power2.inOut",
+    "position": [
+      -914.8,
+      24,
+      199.6
+    ],
+    "target": [
+      -894.1,
+      4.3,
+      173.5
+    ]
+  },
+  {
+    "id": "stand-WH2",
+    "fov": 58,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      -86.9,
+      24,
+      211.7
+    ],
+    "target": [
+      -107.5,
+      4.8,
+      167.8
+    ],
+    "via": [
+      [
+        -44.4,
+        90,
+        302.2
+      ]
+    ]
+  },
+  {
+    "id": "seatmap-WH2",
+    "fov": 52,
+    "durationIn": 1.6,
+    "ease": "power2.inOut",
+    "position": [
+      -93.7,
+      24,
+      197.2
+    ],
+    "target": [
+      -107.9,
+      4.3,
+      167
+    ]
+  },
+  {
+    "id": "ga-GA-TM",
+    "fov": 55,
+    "durationIn": 2.2,
+    "ease": "power3.inOut",
+    "position": [
+      53.1,
+      46,
+      -1424.3
+    ],
+    "target": [
+      51.7,
+      2,
+      -1329.3
+    ],
+    "via": [
+      [
+        55.2,
+        200,
+        -1564.2
+      ]
+    ]
+  },
+  {
+    "id": "ga-GA-FL",
+    "fov": 55,
+    "durationIn": 2.2,
+    "ease": "power3.inOut",
+    "position": [
+      -231.7,
+      46,
+      -714.6
+    ],
+    "target": [
+      -106.7,
+      2,
+      -714.6
+    ],
+    "via": [
+      [
+        -371.7,
+        200,
+        -714.6
+      ]
+    ]
+  },
+  {
+    "id": "hospitality-overview",
+    "fov": 50,
+    "durationIn": 2.4,
+    "ease": "power3.inOut",
+    "position": [
+      -1723.3,
+      520,
+      -577.1
+    ],
+    "target": [
+      -965,
+      60,
+      -627.3
+    ]
+  },
+  {
+    "id": "strip-hotels",
+    "fov": 62,
+    "durationIn": 2,
+    "ease": "power3.inOut",
+    "position": [
+      -1863,
+      320,
+      -567.8
+    ],
+    "target": [
+      -965,
+      60,
+      -627.3
+    ]
+  },
+  {
+    "id": "hotel-bellagio",
+    "fov": 50,
+    "durationIn": 2,
+    "ease": "power3.inOut",
+    "position": [
+      -1583.4,
+      80,
+      -176.9
+    ],
+    "target": [
+      -1306.7,
+      85,
+      -292.9
+    ]
+  },
+  {
+    "id": "hotel-caesars",
+    "fov": 50,
+    "durationIn": 2,
+    "ease": "power3.inOut",
+    "position": [
+      -1408.6,
+      80,
+      -703
+    ],
+    "target": [
+      -1108.9,
+      85,
+      -690.9
+    ]
+  },
+  {
+    "id": "hotel-paris",
+    "fov": 50,
+    "durationIn": 2,
+    "ease": "power3.inOut",
+    "position": [
+      -967.8,
+      80,
+      -58.9
+    ],
+    "target": [
+      -767.1,
+      85,
+      -281.9
+    ]
+  },
+  {
+    "id": "hotel-venetian",
+    "fov": 50,
+    "durationIn": 2,
+    "ease": "power3.inOut",
+    "position": [
+      -797.2,
+      80,
+      -1518.5
+    ],
+    "target": [
+      -677.2,
+      85,
+      -1243.6
+    ]
+  },
+  {
+    "id": "skybox-front",
+    "fov": 58,
+    "durationIn": 2,
+    "ease": "power3.inOut",
+    "position": [
+      81,
+      52,
+      159
+    ],
+    "target": [
+      81,
+      14,
+      -51
+    ]
+  }
+]

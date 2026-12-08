@@ -1,0 +1,57 @@
+{
+  "qualifyingLapS": 92.496,
+  "raceLapS": 96.5,
+  "practiceLapS": 95.5,
+  "vmaxKmh": 351.3,
+  "vminKmh": 73,
+  "peakLatG": 4.77,
+  "p99LatG": 4.2,
+  "peakBrakeG": -5,
+  "peakAccelG": 1.44,
+  "car": {
+    "massKg": 800,
+    "powerKw": 750,
+    "rhoCdA": 2,
+    "rhoCdAStraightMode": 1.6,
+    "mu0": 2.892,
+    "k": 0.0004449,
+    "tractionG": 1.35,
+    "brakeMaxG": 5
+  },
+  "sources": [
+    {
+      "label": "2023 pole, Charles Leclerc",
+      "session": "qualifying",
+      "lapS": 92.726,
+      "url": "https://en.wikipedia.org/wiki/2023_Las_Vegas_Grand_Prix"
+    },
+    {
+      "label": "2024 pole, George Russell",
+      "session": "qualifying",
+      "lapS": 92.312,
+      "url": "https://en.wikipedia.org/wiki/2024_Las_Vegas_Grand_Prix"
+    },
+    {
+      "label": "2023 fastest race lap, Oscar Piastri",
+      "session": "race",
+      "lapS": 95.49,
+      "url": "https://en.wikipedia.org/wiki/2023_Las_Vegas_Grand_Prix"
+    },
+    {
+      "label": "2024 fastest race lap, Lando Norris",
+      "session": "race",
+      "lapS": 94.876,
+      "url": "https://en.wikipedia.org/wiki/2024_Las_Vegas_Grand_Prix"
+    }
+  ],
+  "overtakeSites": [
+    { "name": "T17 straight", "pull": 0.84, "cross": 0.945, "weight": 1.3, "maxBoost": 0.08 },
+    { "name": "T1", "pull": 0.92, "cross": 0.026, "weight": 1.3, "maxBoost": 0.1 },
+    { "name": "T4 exit", "pull": 0.068, "cross": 0.105, "weight": 0.6, "maxBoost": 0.14 },
+    { "name": "T5", "pull": 0.09, "cross": 0.2, "weight": 1.4, "maxBoost": 0.08 },
+    { "name": "T7", "pull": 0.25, "cross": 0.297, "weight": 0.45, "maxBoost": 0.14 },
+    { "name": "T9 exit", "pull": 0.33, "cross": 0.378, "weight": 0.8, "maxBoost": 0.14 },
+    { "name": "T12", "pull": 0.37, "cross": 0.465, "weight": 1.1, "maxBoost": 0.08 },
+    { "name": "T14", "pull": 0.66, "cross": 0.792, "weight": 1.3, "maxBoost": 0.08 }
+  ]
+}

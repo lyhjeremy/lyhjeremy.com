@@ -1,0 +1,453 @@
+[
+  {
+    "id": "PG1",
+    "zoneId": "east-harmon",
+    "name": "Heineken Silver Main Grandstand",
+    "shortName": "MAIN",
+    "covered": true,
+    "bigScreen": true,
+    "gate": "A",
+    "anchor": {
+      "t": 0.01,
+      "side": "outside",
+      "offsetMeters": 18
+    },
+    "lengthMeters": 74,
+    "geometry": {
+      "rows": 24,
+      "rowDepth": 0.9,
+      "rowRise": 0.38,
+      "seatPitch": 0.5,
+      "frontHeight": 1.6,
+      "aisleEvery": 10,
+      "aisleWidth": 1.2,
+      "canopy": "flat",
+      "curved": false
+    },
+    "blocks": [
+      {
+        "id": "M1",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "M2",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "M3",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "M4",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "M5",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "M6",
+        "seatsPerRow": 20
+      }
+    ],
+    "prices": {
+      "3DAY": 2050,
+      "THU": 310,
+      "FRI": 620,
+      "SAT": 1330
+    },
+    "priceRules": [
+      {
+        "when": {
+          "rowsTo": 8
+        },
+        "multiplier": 1.2
+      },
+      {
+        "when": {
+          "rowsFrom": 9,
+          "rowsTo": 16
+        },
+        "multiplier": 1.1
+      },
+      {
+        "when": {
+          "blockIds": [
+            "M3",
+            "M4"
+          ]
+        },
+        "multiplier": 1.05
+      }
+    ],
+    "cameraPoseId": "stand-PG1",
+    "seatMapPoseId": "seatmap-PG1",
+    "heroViewIds": []
+  },
+  {
+    "id": "PG2",
+    "zoneId": "east-harmon",
+    "name": "Turn 3 Grandstand",
+    "shortName": "T3",
+    "covered": false,
+    "bigScreen": true,
+    "gate": "B",
+    "anchor": {
+      "t": 0.061,
+      "side": "inside",
+      "offsetMeters": 14
+    },
+    "lengthMeters": 50,
+    "geometry": {
+      "rows": 20,
+      "rowDepth": 0.85,
+      "rowRise": 0.36,
+      "seatPitch": 0.5,
+      "frontHeight": 1.2,
+      "aisleEvery": 10,
+      "aisleWidth": 1.2,
+      "canopy": "none",
+      "curved": false
+    },
+    "blocks": [
+      {
+        "id": "T1",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "T2",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "T3",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "T4",
+        "seatsPerRow": 20
+      }
+    ],
+    "prices": {
+      "3DAY": 1330,
+      "THU": 200,
+      "FRI": 400,
+      "SAT": 860
+    },
+    "priceRules": [
+      {
+        "when": {
+          "rowsTo": 6
+        },
+        "multiplier": 1.1
+      }
+    ],
+    "cameraPoseId": "stand-PG2",
+    "seatMapPoseId": "seatmap-PG2",
+    "heroViewIds": []
+  },
+  {
+    "id": "KG1",
+    "zoneId": "koval",
+    "name": "Heineken Grandstands",
+    "shortName": "HEINEKEN",
+    "covered": false,
+    "bigScreen": false,
+    "gate": "C",
+    "anchor": {
+      "t": 0.07,
+      "side": "outside",
+      "offsetMeters": 16
+    },
+    "lengthMeters": 50,
+    "geometry": {
+      "rows": 20,
+      "rowDepth": 0.85,
+      "rowRise": 0.36,
+      "seatPitch": 0.5,
+      "frontHeight": 1.2,
+      "aisleEvery": 10,
+      "aisleWidth": 1.2,
+      "canopy": "none",
+      "curved": false
+    },
+    "blocks": [
+      {
+        "id": "H1",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "H2",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "H3",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "H4",
+        "seatsPerRow": 20
+      }
+    ],
+    "prices": {
+      "3DAY": 930,
+      "THU": 140,
+      "FRI": 280,
+      "SAT": 600
+    },
+    "priceRules": [
+      {
+        "when": {
+          "rowsTo": 6
+        },
+        "multiplier": 1.1
+      }
+    ],
+    "cameraPoseId": "stand-KG1",
+    "seatMapPoseId": "seatmap-KG1",
+    "heroViewIds": []
+  },
+  {
+    "id": "SG1",
+    "zoneId": "t-mobile",
+    "name": "T-Mobile Grandstand 1",
+    "shortName": "T-MOBILE 1",
+    "covered": false,
+    "bigScreen": true,
+    "gate": "D",
+    "anchor": {
+      "t": 0.2214,
+      "side": "inside",
+      "offsetMeters": 15
+    },
+    "lengthMeters": 50,
+    "geometry": {
+      "rows": 20,
+      "rowDepth": 0.85,
+      "rowRise": 0.36,
+      "seatPitch": 0.5,
+      "frontHeight": 1.2,
+      "aisleEvery": 10,
+      "aisleWidth": 1.2,
+      "canopy": "none",
+      "curved": false
+    },
+    "blocks": [
+      {
+        "id": "A1",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "A2",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "A3",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "A4",
+        "seatsPerRow": 20
+      }
+    ],
+    "prices": {
+      "3DAY": 1450,
+      "THU": 220,
+      "FRI": 430,
+      "SAT": 940
+    },
+    "priceRules": [
+      {
+        "when": {
+          "rowsTo": 6
+        },
+        "multiplier": 1.15
+      }
+    ],
+    "cameraPoseId": "stand-SG1",
+    "seatMapPoseId": "seatmap-SG1",
+    "heroViewIds": []
+  },
+  {
+    "id": "SG2",
+    "zoneId": "t-mobile",
+    "name": "T-Mobile Grandstand 2",
+    "shortName": "T-MOBILE 2",
+    "covered": false,
+    "bigScreen": true,
+    "gate": "D",
+    "anchor": {
+      "t": 0.338,
+      "side": "outside",
+      "offsetMeters": 15
+    },
+    "lengthMeters": 50,
+    "geometry": {
+      "rows": 20,
+      "rowDepth": 0.85,
+      "rowRise": 0.36,
+      "seatPitch": 0.5,
+      "frontHeight": 1.2,
+      "aisleEvery": 10,
+      "aisleWidth": 1.2,
+      "canopy": "none",
+      "curved": false
+    },
+    "blocks": [
+      {
+        "id": "B1",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "B2",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "B3",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "B4",
+        "seatsPerRow": 20
+      }
+    ],
+    "prices": {
+      "3DAY": 1500,
+      "THU": 230,
+      "FRI": 450,
+      "SAT": 980
+    },
+    "priceRules": [
+      {
+        "when": {
+          "rowsTo": 6
+        },
+        "multiplier": 1.15
+      }
+    ],
+    "cameraPoseId": "stand-SG2",
+    "seatMapPoseId": "seatmap-SG2",
+    "heroViewIds": []
+  },
+  {
+    "id": "WH1",
+    "zoneId": "west-harmon",
+    "name": "West Harmon Grandstand",
+    "shortName": "W HARMON",
+    "covered": false,
+    "bigScreen": false,
+    "gate": "E",
+    "anchor": {
+      "t": 0.8244,
+      "side": "inside",
+      "offsetMeters": 14
+    },
+    "lengthMeters": 50,
+    "geometry": {
+      "rows": 20,
+      "rowDepth": 0.85,
+      "rowRise": 0.36,
+      "seatPitch": 0.5,
+      "frontHeight": 1.2,
+      "aisleEvery": 10,
+      "aisleWidth": 1.2,
+      "canopy": "none",
+      "curved": false
+    },
+    "blocks": [
+      {
+        "id": "W1",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "W2",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "W3",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "W4",
+        "seatsPerRow": 20
+      }
+    ],
+    "prices": {
+      "3DAY": 1010,
+      "THU": 150,
+      "FRI": 300,
+      "SAT": 660
+    },
+    "priceRules": [
+      {
+        "when": {
+          "rowsTo": 6
+        },
+        "multiplier": 1.1
+      }
+    ],
+    "cameraPoseId": "stand-WH1",
+    "seatMapPoseId": "seatmap-WH1",
+    "heroViewIds": []
+  },
+  {
+    "id": "WH2",
+    "zoneId": "west-harmon",
+    "name": "Lewis Hamilton Grandstand",
+    "shortName": "HAMILTON",
+    "covered": false,
+    "bigScreen": true,
+    "gate": "E",
+    "anchor": {
+      "t": 0.9573,
+      "side": "inside",
+      "offsetMeters": 14
+    },
+    "lengthMeters": 50,
+    "geometry": {
+      "rows": 20,
+      "rowDepth": 0.85,
+      "rowRise": 0.36,
+      "seatPitch": 0.5,
+      "frontHeight": 1.2,
+      "aisleEvery": 10,
+      "aisleWidth": 1.2,
+      "canopy": "none",
+      "curved": false
+    },
+    "blocks": [
+      {
+        "id": "L1",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "L2",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "L3",
+        "seatsPerRow": 20
+      },
+      {
+        "id": "L4",
+        "seatsPerRow": 20
+      }
+    ],
+    "prices": {
+      "3DAY": 1060,
+      "THU": 160,
+      "FRI": 320,
+      "SAT": 690
+    },
+    "priceRules": [
+      {
+        "when": {
+          "rowsTo": 6
+        },
+        "multiplier": 1.12
+      }
+    ],
+    "cameraPoseId": "stand-WH2",
+    "seatMapPoseId": "seatmap-WH2",
+    "heroViewIds": []
+  }
+]

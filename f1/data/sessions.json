@@ -1,0 +1,44 @@
+[
+  {
+    "id": "THU",
+    "label": "THU · PRACTICE",
+    "sky": { "top": "#050a24", "horizon": "#1c2f6b", "sunsetBand": "#d8743a", "haze": 0.1 },
+    "exposure": 1.05,
+    "bloom": { "threshold": 0.8, "intensity": 0.8 },
+    "windowLitRatio": 0.8,
+    "crowdFill": 0.35,
+    "gaDensity": 0.8,
+    "cars": { "mode": "practice", "count": 10 },
+    "extras": { "startLights": false, "checkeredFlag": false, "fireworks": false, "timingTower": false },
+    "sphereSet": "countdown",
+    "audio": { "crowdLevel": 0.3, "swell": false, "timingBeeps": false }
+  },
+  {
+    "id": "FRI",
+    "label": "FRI · QUALIFYING",
+    "sky": { "top": "#02030a", "horizon": "#0d1430", "haze": 0.05 },
+    "exposure": 1.0,
+    "bloom": { "threshold": 0.8, "intensity": 0.9 },
+    "windowLitRatio": 0.9,
+    "crowdFill": 0.65,
+    "gaDensity": 2.0,
+    "cars": { "mode": "quali", "count": 3 },
+    "extras": { "startLights": false, "checkeredFlag": false, "fireworks": false, "timingTower": true },
+    "sphereSet": "laptimes",
+    "audio": { "crowdLevel": 0.6, "swell": false, "timingBeeps": true }
+  },
+  {
+    "id": "SAT",
+    "label": "SAT · RACE",
+    "sky": { "top": "#03030a", "horizon": "#1a1626", "haze": 0.35 },
+    "exposure": 0.95,
+    "bloom": { "threshold": 0.7, "intensity": 1.25 },
+    "windowLitRatio": 1.0,
+    "crowdFill": 0.95,
+    "gaDensity": 4.0,
+    "cars": { "mode": "race", "count": 22 },
+    "extras": { "startLights": true, "checkeredFlag": true, "fireworks": true, "timingTower": true },
+    "sphereSet": "race",
+    "audio": { "crowdLevel": 1.0, "swell": true, "timingBeeps": false }
+  }
+]

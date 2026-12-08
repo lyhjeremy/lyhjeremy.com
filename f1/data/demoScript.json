@@ -1,0 +1,9 @@
+[
+  { "at": 11.5, "cursorTo": "class:sphere-grandstands", "event": { "type": "PICK_CLASS", "classId": "sphere-grandstands" } },
+  { "at": 13.5, "cursorTo": "stand:SG1", "hover": 2.2, "event": { "type": "PICK_STAND", "standId": "SG1" } },
+  { "at": 18, "cursorTo": "seat:SG1-A2-R10-S19", "hover": 1.6, "event": { "type": "SIT", "seatId": "SG1-A2-R10-S19" } },
+  { "at": 22.5, "cursorTo": "tod:day", "event": { "type": "SET_TOD", "tod": "day" } },
+  { "at": 24.5, "cursorTo": "tod:night", "look": { "yaw": 300, "seconds": 9, "back": 60, "backSeconds": 2 }, "sound": true, "waitCar": 6, "waitCarHold": 1.8, "event": { "type": "SET_TOD", "tod": "night" } },
+  { "at": 45, "cursorTo": "session:FRI", "waitCar": 6, "waitCarHold": 1.8, "event": { "type": "SET_MODE", "mode": "qualifying" } },
+  { "at": 57, "cursorTo": "seat-nav:right", "waitCar": 7, "waitCarHold": 1.5, "event": { "type": "NEXT_SEAT", "dir": "right" } }
+]

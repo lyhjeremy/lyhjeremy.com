@@ -1,0 +1,77 @@
+{
+  "centre": [-400, -700],
+  "ridges": [
+    {
+      "id": "spring-mountains",
+      "fromAzDeg": 200,
+      "toAzDeg": 335,
+      "distanceM": [19000, 23500],
+      "baseHeightM": 650,
+      "roughnessM": 260,
+      "depthM": 3200,
+      "seed": 7,
+      "peaks": [
+        { "azDeg": 262, "heightM": 1250, "widthDeg": 22 },
+        { "azDeg": 285, "heightM": 1500, "widthDeg": 16 },
+        { "azDeg": 300, "heightM": 2300, "widthDeg": 9 },
+        { "azDeg": 318, "heightM": 1300, "widthDeg": 12 }
+      ]
+    },
+    {
+      "id": "red-rock-foothills",
+      "fromAzDeg": 215,
+      "toAzDeg": 310,
+      "distanceM": [15000, 17000],
+      "baseHeightM": 220,
+      "roughnessM": 140,
+      "depthM": 1600,
+      "seed": 11,
+      "peaks": [
+        { "azDeg": 250, "heightM": 380, "widthDeg": 14 },
+        { "azDeg": 276, "heightM": 520, "widthDeg": 10 }
+      ]
+    },
+    {
+      "id": "sheep-range",
+      "fromAzDeg": 335,
+      "toAzDeg": 400,
+      "distanceM": [25000, 28500],
+      "baseHeightM": 500,
+      "roughnessM": 220,
+      "depthM": 3000,
+      "seed": 3,
+      "peaks": [
+        { "azDeg": 352, "heightM": 1100, "widthDeg": 12 },
+        { "azDeg": 372, "heightM": 800, "widthDeg": 10 }
+      ]
+    },
+    {
+      "id": "frenchman-sunrise",
+      "fromAzDeg": 45,
+      "toAzDeg": 118,
+      "distanceM": [13000, 15500],
+      "baseHeightM": 250,
+      "roughnessM": 150,
+      "depthM": 1800,
+      "seed": 5,
+      "peaks": [
+        { "azDeg": 70, "heightM": 420, "widthDeg": 9 },
+        { "azDeg": 92, "heightM": 330, "widthDeg": 10 }
+      ]
+    },
+    {
+      "id": "mccullough-range",
+      "fromAzDeg": 128,
+      "toAzDeg": 200,
+      "distanceM": [19000, 24000],
+      "baseHeightM": 400,
+      "roughnessM": 200,
+      "depthM": 2600,
+      "seed": 9,
+      "peaks": [
+        { "azDeg": 150, "heightM": 700, "widthDeg": 12 },
+        { "azDeg": 178, "heightM": 600, "widthDeg": 14 }
+      ]
+    }
+  ]
+}

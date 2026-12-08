@@ -1,0 +1,212 @@
+{
+  "aramco.svg": {
+    "brand": "Aramco",
+    "url": "https://upload.wikimedia.org/wikipedia/en/a/a7/Saudi_Aramco_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Saudi_Aramco_logo.svg"
+  },
+  "atlassian.svg": {
+    "brand": "Atlassian",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Atlassian-horizontal-blue-rgb.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Atlassian-horizontal-blue-rgb.svg"
+  },
+  "aws.svg": {
+    "brand": "Amazon Web Services",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Amazon_Web_Services_Logo.svg"
+  },
+  "bwt.svg": {
+    "brand": "BWT",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/BWT_Logo_2024.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:BWT_Logo_2024.svg"
+  },
+  "caesars.svg": {
+    "brand": "Caesars Entertainment",
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/f6/Caesars_Entertainment_logo_2020.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Caesars_Entertainment_logo_2020.svg"
+  },
+  "cognizant.svg": {
+    "brand": "Cognizant",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Cognizant%27s_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Cognizant%27s_logo.svg"
+  },
+  "crypto-com.svg": {
+    "brand": "Crypto.com",
+    "url": "https://upload.wikimedia.org/wikipedia/en/b/b0/Crypto.com_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Crypto.com_logo.svg"
+  },
+  "dhl.svg": {
+    "brand": "DHL",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/DHL_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:DHL_Logo.svg"
+  },
+  "f1.svg": {
+    "brand": "Formula 1",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Formula_One_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Formula_One_logo.svg"
+  },
+  "google.svg": {
+    "brand": "Google",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg"
+  },
+  "heineken.svg": {
+    "brand": "Heineken",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Heineken_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Heineken_Logo.svg"
+  },
+  "hp.svg": {
+    "brand": "HP",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg"
+  },
+  "lenovo.svg": {
+    "brand": "Lenovo",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Lenovo_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Lenovo_Logo.svg"
+  },
+  "linkedin.svg": {
+    "brand": "LinkedIn",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/LinkedIn_2021.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_2021.svg"
+  },
+  "louis-vuitton.svg": {
+    "brand": "Louis Vuitton",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Louis_Vuitton_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_logo.svg"
+  },
+  "lvgp.svg": {
+    "brand": "Las Vegas Grand Prix",
+    "fallback": true,
+    "reason": "The Wikipedia article \"Las Vegas Grand Prix\" has no logo file and a Wikimedia Commons search found none; drew a wordmark."
+  },
+  "mastercard.svg": {
+    "brand": "Mastercard",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:MasterCard_Logo.svg"
+  },
+  "moneygram.svg": {
+    "brand": "MoneyGram",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/MoneyGram_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:MoneyGram_Logo.svg"
+  },
+  "msc-cruises.png": {
+    "brand": "MSC Cruises",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/MSC_Cruises_Logo.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:MSC_Cruises_Logo.png"
+  },
+  "oracle.svg": {
+    "brand": "Oracle",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Oracle_logo.svg"
+  },
+  "petronas.svg": {
+    "brand": "Petronas",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Petronas_2013_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Petronas_2013_logo.svg"
+  },
+  "pirelli.svg": {
+    "brand": "Pirelli",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Pirelli_-_logo_full_%28Italy%2C_1997%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Pirelli_-_logo_full_(Italy,_1997).svg"
+  },
+  "puma.svg": {
+    "brand": "Puma",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Puma-logo-%28text%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Puma-logo-(text).svg"
+  },
+  "qatar-airways.svg": {
+    "brand": "Qatar Airways",
+    "url": "https://upload.wikimedia.org/wikipedia/en/9/9b/Qatar_Airways_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Qatar_Airways_Logo.svg"
+  },
+  "rolex.svg": {
+    "brand": "Rolex",
+    "fallback": true,
+    "reason": "The only logo file on the Wikipedia article \"Rolex\" (File:Logo da Rolex.png) is a PNG under 512 px wide; drew a wordmark in the brand colours."
+  },
+  "salesforce.svg": {
+    "brand": "Salesforce",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Salesforce.com_logo.svg"
+  },
+  "santander.svg": {
+    "brand": "Santander",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Banco_Santander_Logotipo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Banco_Santander_Logotipo.svg"
+  },
+  "shell.svg": {
+    "brand": "Shell",
+    "url": "https://upload.wikimedia.org/wikipedia/en/e/e8/Shell_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Shell_logo.svg"
+  },
+  "t-mobile.svg": {
+    "brand": "T-Mobile",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/T-Mobile_US_Logo_2020_RGB_Magenta_on_Transparent.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:T-Mobile_US_Logo_2020_RGB_Magenta_on_Transparent.svg"
+  },
+  "tag-heuer.svg": {
+    "brand": "TAG Heuer",
+    "fallback": true,
+    "reason": "File:TAG Heuer Logo.svg on Wikipedia is a 1.9 MB traced outline and its 1024 px PNG render did not download; drew a wordmark in the brand colours."
+  },
+  "team-alpine.svg": {
+    "brand": "Alpine",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Alpine_F1_Team_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Alpine_F1_Team_Logo.svg"
+  },
+  "team-aston-martin.svg": {
+    "brand": "Aston Martin",
+    "url": "https://upload.wikimedia.org/wikipedia/en/8/8f/Aston_Martin_Lagonda_brand_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Aston_Martin_Lagonda_brand_logo.svg"
+  },
+  "team-audi.svg": {
+    "brand": "Audi",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Audi-Logo_2016.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Audi-Logo_2016.svg"
+  },
+  "team-cadillac.svg": {
+    "brand": "Cadillac",
+    "url": "https://upload.wikimedia.org/wikipedia/en/5/5d/Cadillac_%28logo%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Cadillac_(logo).svg"
+  },
+  "team-ferrari.svg": {
+    "brand": "Scuderia Ferrari",
+    "url": "https://upload.wikimedia.org/wikipedia/en/d/df/Scuderia_Ferrari_HP_logo_24.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Scuderia_Ferrari_HP_logo_24.svg"
+  },
+  "team-haas.svg": {
+    "brand": "Haas F1 Team",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/TGR_Haas_F1_Team_Logo_%282026%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:TGR_Haas_F1_Team_Logo_(2026).svg"
+  },
+  "team-mclaren.svg": {
+    "brand": "McLaren",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Mclaren_Logo_2021.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Mclaren_Logo_2021.svg"
+  },
+  "team-mercedes.svg": {
+    "brand": "Mercedes-AMG Petronas F1 Team",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mercedes-AMG_Petronas_F1_Team_logo_%282026%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg"
+  },
+  "team-racing-bulls.svg": {
+    "brand": "Racing Bulls",
+    "url": "https://upload.wikimedia.org/wikipedia/en/2/2b/VCARB_F1_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:VCARB_F1_logo.svg"
+  },
+  "team-red-bull.svg": {
+    "brand": "Red Bull Racing",
+    "url": "https://upload.wikimedia.org/wikipedia/en/f/fa/Red_Bull_Racing_Logo_2026.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://en.wikipedia.org/wiki/File:Red_Bull_Racing_Logo_2026.svg"
+  },
+  "team-williams.svg": {
+    "brand": "Williams Racing",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Atlassian_Williams_F1_Team_logo.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Atlassian_Williams_F1_Team_logo.svg"
+  },
+  "visa.svg": {
+    "brand": "Visa",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Visa_Inc._logo_%282014%E2%80%932021%29.svg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
+    "page": "https://commons.wikimedia.org/wiki/File:Visa_Inc._logo_(2014%E2%80%932021).svg"
+  }
+}

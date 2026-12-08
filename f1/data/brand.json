@@ -1,0 +1,14 @@
+{
+  "primary": "#E10600",
+  "secondary": "#0A0A0F",
+  "accent": "#C9CCD6",
+  "highlight": "#FFFFFF",
+  "hospitalityMetal": "#C8A75A",
+  "fonts": {
+    "display": "Archivo",
+    "label": "Archivo",
+    "numbers": "JetBrains Mono",
+    "body": "Inter"
+  },
+  "note": "Placeholder tokens from SPEC 17.2. No computed styles were read from the official site."
+}

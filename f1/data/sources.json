@@ -1,0 +1,410 @@
+{
+  "event.fullName": {
+    "url": "https://www.formula1.com/en/racing/2027/las-vegas",
+    "note": "Page heading: FORMULA 1 HEINEKEN LAS VEGAS GRAND PRIX 2027"
+  },
+  "event.roundBadge": {
+    "fallback": true,
+    "reason": "The 2027 Las Vegas page shows no round number. R22 (round 22 of 24) is the value in SPEC 6.1 and 26."
+  },
+  "event.dates": {
+    "url": "https://www.formula1.com/en/racing/2027/las-vegas",
+    "note": "Sessions listed on 18, 19 and 20 Nov; the page shows no year or weekday"
+  },
+  "event.lightsOut": {
+    "fallback": true,
+    "reason": "Session times are TBC on formula1.com (7 Dec 2026). Default: Saturday 20 Nov 2027, 20:00 PT, the 2026 race start."
+  },
+  "event.sessions": {
+    "url": "https://www.formula1.com/en/racing/2027/las-vegas",
+    "note": "Practice 1 and 2 on 18 Nov, Practice 3 and Qualifying on 19 Nov, Race on 20 Nov. All times TBC, so only the race carries a default start."
+  },
+  "turnHints.startLine": {
+    "fallback": true,
+    "reason": "No source gives the start line coordinate. Placed on the Harmon Avenue straight beside the pit building (4400 Koval Ln) from the SPEC 6.2 description."
+  },
+  "turnHints.turns[0]": {
+    "fallback": true,
+    "reason": "No source states the direction of T1. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[1]": {
+    "fallback": true,
+    "reason": "No source states the direction of T2. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[2]": {
+    "fallback": true,
+    "reason": "No source states the direction of T3. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[3]": {
+    "fallback": true,
+    "reason": "No source states the direction of T4. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[4]": {
+    "fallback": true,
+    "reason": "No source states the direction of T5. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[5]": {
+    "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-las-vegas-strip-circuit.1W9ULMy0aEkvfsJ9tRzItg",
+    "note": "F1 guide quotes a long left-hander at T6; position approximate"
+  },
+  "turnHints.turns[6]": {
+    "fallback": true,
+    "reason": "No source states the direction of T7. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[7]": {
+    "fallback": true,
+    "reason": "No source states the direction of T8. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[8]": {
+    "fallback": true,
+    "reason": "No source states the direction of T9. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[9]": {
+    "fallback": true,
+    "reason": "No source states the direction of T10. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[10]": {
+    "fallback": true,
+    "reason": "No source states the direction of T11. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[11]": {
+    "url": "https://en.wikipedia.org/wiki/Las_Vegas_Strip_Circuit",
+    "note": "Wikipedia: slow left turn; position approximate"
+  },
+  "turnHints.turns[12]": {
+    "url": "https://en.wikipedia.org/wiki/Las_Vegas_Strip_Circuit",
+    "note": "Wikipedia: slight sweeping left curve; position approximate"
+  },
+  "turnHints.turns[13]": {
+    "fallback": true,
+    "reason": "No source states the direction of T14. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[14]": {
+    "fallback": true,
+    "reason": "No source states the direction of T15. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[15]": {
+    "fallback": true,
+    "reason": "No source states the direction of T16. Direction inferred from the SPEC 6.2 description and the anticlockwise lap; position read from maps. M1 cross-checks the direction with curvature."
+  },
+  "turnHints.turns[16]": {
+    "url": "https://en.wikipedia.org/wiki/Las_Vegas_Strip_Circuit",
+    "note": "Wikipedia: fast left bend; position approximate"
+  },
+  "zones[0]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475)."
+  },
+  "zones[1]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475)."
+  },
+  "zones[2]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475)."
+  },
+  "zones[3]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475)."
+  },
+  "zones[4]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475)."
+  },
+  "stands[0]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Name and 3-day starting price are from this page; ids are this app's own."
+  },
+  "stands[0].geometry": {
+    "fallback": true,
+    "reason": "Seating geometry, block counts and flags are not published. Defaults from SPEC 26 (6 blocks x 24 rows for main stands, 4 x 20 otherwise); the page does not state covered or big screen, those flags are guesses."
+  },
+  "stands[0].prices": {
+    "fallback": true,
+    "reason": "Starting prices are the 2026 3-day figures rounded to $10; day splits and row multipliers follow SPEC 10.3 [MOCK]."
+  },
+  "stands[1]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Name and 3-day starting price are from this page; ids are this app's own."
+  },
+  "stands[1].geometry": {
+    "fallback": true,
+    "reason": "Seating geometry, block counts and flags are not published. Defaults from SPEC 26 (6 blocks x 24 rows for main stands, 4 x 20 otherwise); the page does not state covered or big screen, those flags are guesses."
+  },
+  "stands[1].prices": {
+    "fallback": true,
+    "reason": "Starting prices are the 2026 3-day figures rounded to $10; day splits and row multipliers follow SPEC 10.3 [MOCK]."
+  },
+  "stands[2]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Name and 3-day starting price are from this page; ids are this app's own."
+  },
+  "stands[2].geometry": {
+    "fallback": true,
+    "reason": "Seating geometry, block counts and flags are not published. Defaults from SPEC 26 (6 blocks x 24 rows for main stands, 4 x 20 otherwise); the page does not state covered or big screen, those flags are guesses."
+  },
+  "stands[2].prices": {
+    "fallback": true,
+    "reason": "Starting prices are the 2026 3-day figures rounded to $10; day splits and row multipliers follow SPEC 10.3 [MOCK]."
+  },
+  "stands[3]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Name and 3-day starting price are from this page; ids are this app's own."
+  },
+  "stands[3].geometry": {
+    "fallback": true,
+    "reason": "Seating geometry, block counts and flags are not published. Defaults from SPEC 26 (6 blocks x 24 rows for main stands, 4 x 20 otherwise); the page does not state covered or big screen, those flags are guesses."
+  },
+  "stands[3].prices": {
+    "fallback": true,
+    "reason": "Starting prices are the 2026 3-day figures rounded to $10; day splits and row multipliers follow SPEC 10.3 [MOCK]."
+  },
+  "stands[4]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Name and 3-day starting price are from this page; ids are this app's own."
+  },
+  "stands[4].geometry": {
+    "fallback": true,
+    "reason": "Seating geometry, block counts and flags are not published. Defaults from SPEC 26 (6 blocks x 24 rows for main stands, 4 x 20 otherwise); the page does not state covered or big screen, those flags are guesses."
+  },
+  "stands[4].prices": {
+    "fallback": true,
+    "reason": "Starting prices are the 2026 3-day figures rounded to $10; day splits and row multipliers follow SPEC 10.3 [MOCK]."
+  },
+  "stands[5]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Name and 3-day starting price are from this page; ids are this app's own."
+  },
+  "stands[5].geometry": {
+    "fallback": true,
+    "reason": "Seating geometry, block counts and flags are not published. Defaults from SPEC 26 (6 blocks x 24 rows for main stands, 4 x 20 otherwise); the page does not state covered or big screen, those flags are guesses."
+  },
+  "stands[5].prices": {
+    "fallback": true,
+    "reason": "Starting prices are the 2026 3-day figures rounded to $10; day splits and row multipliers follow SPEC 10.3 [MOCK]."
+  },
+  "stands[6]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Name and 3-day starting price are from this page; ids are this app's own."
+  },
+  "stands[6].geometry": {
+    "fallback": true,
+    "reason": "Seating geometry, block counts and flags are not published. Defaults from SPEC 26 (6 blocks x 24 rows for main stands, 4 x 20 otherwise); the page does not state covered or big screen, those flags are guesses."
+  },
+  "stands[6].prices": {
+    "fallback": true,
+    "reason": "Starting prices are the 2026 3-day figures rounded to $10; day splits and row multipliers follow SPEC 10.3 [MOCK]."
+  },
+  "stands.WH2": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "Lewis Hamilton Grandstand package is one of the two West Harmon grandstands (SPEC 6.3); the page lists only 'West Harmon Grandstand'"
+  },
+  "ga[0]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Standing capacity and features other than the name are invented [MOCK]."
+  },
+  "ga[0].capacity": {
+    "fallback": true,
+    "reason": "Capacity and sold counts are not published; mock values."
+  },
+  "ga[1]": {
+    "url": "https://www.si.com/onsi/f1/las-vegas-grand-prix-2026-unveils-ticket-options-for-every-type-of-f1-fan-exclusive",
+    "note": "2026 list. The 2027 grandstand and zone list was not published on 7 Dec 2026 (f1lasvegasgp.com refused automated fetches, HTTP 475). Standing capacity and features other than the name are invented [MOCK]."
+  },
+  "ga[1].capacity": {
+    "fallback": true,
+    "reason": "Capacity and sold counts are not published; mock values."
+  },
+  "field.teams[0].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[0].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[1].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[1].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[2].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[2].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[3].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[3].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[4].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[4].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[5].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[5].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[6].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[6].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[7].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[7].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[8].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[8].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "Bearman 87 from the 2026 numbers article. Camara's number was not found, so the second panel is blank (line-up: https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX)."
+  },
+  "field.teams[9].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[9].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.teams[10].livery": {
+    "fallback": true,
+    "reason": "2027 liveries are not published. Colours are the approximate fallback values in SPEC 6.4, from recent seasons."
+  },
+  "field.teams[10].numbers": {
+    "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
+    "note": "2026 numbers; the 2027 line-ups (https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX) change only Haas."
+  },
+  "field.raceOrder.codes": {
+    "fallback": true,
+    "reason": "SPEC-v5.2.md 3: three-letter driver codes for the 2026 car numbers, from general knowledge of the 2026 entry list, not fetched. The Haas car with no number (its 2027 driver is not known) shows TBA."
+  },
+  "field.liveryYear": {
+    "fallback": true,
+    "reason": "SPEC-v5.md D68: 2027 liveries are not published, so the cars use 2026 team colours with real team and sponsor logos from public/brand/ (each file sourced in public/brand/sources.json). Team-to-sponsor pairs in field.json brand are from general knowledge of the 2025 and 2026 seasons, not fetched."
+  },
+  "brand": {
+    "fallback": true,
+    "reason": "The official site f1lasvegasgp.com refused automated fetches (HTTP 475) and the fetch tool returns text without CSS, so no computed colours or fonts were sampled. Using the SPEC 17.2 tokens (F1 red #E10600)."
+  },
+  "buildingHeights": {
+    "fallback": true,
+    "reason": "Heights are approximate figures written from general knowledge, not fetched this session. OSM height tags take priority in data:city."
+  },
+  "hospitality.hotels": {
+    "fallback": true,
+    "reason": "Tiers, prices and floor counts are mock values under SPEC 8.12, 10.3 and 26. Floor counts are from general knowledge (Caesars uses the 30-floor default)."
+  },
+  "hospitality.skybox": {
+    "fallback": true,
+    "reason": "Skybox split and tiers are the SPEC 26 defaults [MOCK]."
+  },
+  "circuit": {
+    "url": "https://raw.githubusercontent.com/bacinger/f1-circuits/master/circuits/us-2023.geojson",
+    "note": "MIT"
+  },
+  "terrain": {
+    "fallback": true,
+    "reason": "Hand-shaped ridge profile (SPEC-v5.md 5 allows it): Spring Mountains and Red Rock to the west, Sheep Range north, Frenchman and Sunrise Mountains east, McCullough Range south. Bearings, distances and heights are approximate, from general knowledge, not fetched elevation data."
+  },
+  "city.outer": {
+    "url": "https://overpass-api.de/api/interpreter",
+    "note": "© OpenStreetMap contributors, ODbL. One Overpass pull (scripts/research/fetch-osm-outer.mjs, cached in data-src/osm-outer.json.gz) of buildings, roads, parks, golf courses, parking, water and airport paving from 36.075 to 36.165 N and 115.105 to 115.225 W, for the outer ring of city chunks and the ground map (public/models/city/ground.png). Heights come from OSM height and levels tags where present; otherwise from the building type and footprint size (houses one or two storeys), which is an estimate."
+  },
+  "trackside": {
+    "fallback": true,
+    "reason": "Sponsor list from SPEC-v5.md 8 (brands seen at the 2025 and 2026 races); which logo sits on which barrier, banner or board, the wrap colours, screen positions, the bridge at lap fraction 0.7 on the Strip and the marshal post spacing are this app's choices, not a fetched trackside plan."
+  },
+  "landmarks.high_roller": {
+    "url": "https://www.openstreetmap.org/way/402543930",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.wynn": {
+    "url": "https://www.openstreetmap.org/way/205501268",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.encore": {
+    "url": "https://www.openstreetmap.org/way/27910891",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.cosmopolitan": {
+    "url": "https://www.openstreetmap.org/way/134795273",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.aria": {
+    "url": "https://www.openstreetmap.org/way/134930092",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.planet_hollywood": {
+    "url": "https://www.openstreetmap.org/way/134921373",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.flamingo": {
+    "url": "https://www.openstreetmap.org/way/116761428",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.harrahs": {
+    "url": "https://www.openstreetmap.org/way/128622185",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.linq": {
+    "url": "https://www.openstreetmap.org/way/115773426",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.treasure_island": {
+    "url": "https://www.openstreetmap.org/way/33959894",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "landmarks.fashion_show": {
+    "url": "https://www.openstreetmap.org/way/180584255",
+    "note": "© OpenStreetMap contributors, ODbL; outline and position"
+  },
+  "lapModel.sources[0]": {
+    "url": "https://en.wikipedia.org/wiki/2023_Las_Vegas_Grand_Prix",
+    "note": "2023 pole, Charles Leclerc: 92.726 s"
+  },
+  "lapModel.sources[1]": {
+    "url": "https://en.wikipedia.org/wiki/2024_Las_Vegas_Grand_Prix",
+    "note": "2024 pole, George Russell: 92.312 s"
+  },
+  "lapModel.sources[2]": {
+    "url": "https://en.wikipedia.org/wiki/2023_Las_Vegas_Grand_Prix",
+    "note": "2023 fastest race lap, Oscar Piastri: 95.490 s"
+  },
+  "lapModel.sources[3]": {
+    "url": "https://en.wikipedia.org/wiki/2024_Las_Vegas_Grand_Prix",
+    "note": "2024 fastest race lap, Lando Norris: 94.876 s"
+  },
+  "lapModel.qualifyingLapS": {
+    "url": "https://en.wikipedia.org/wiki/2023_Las_Vegas_Grand_Prix",
+    "note": "Simulated lap calibrated to 92.5 s, between the 2023 and 2024 pole times (92.726 and 92.312 s)."
+  }
+}

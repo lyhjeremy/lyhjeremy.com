@@ -1,0 +1,51 @@
+{
+  "id": "lvgp-2027",
+  "name": "LAS VEGAS GRAND PRIX",
+  "fullName": "Heineken Las Vegas Grand Prix 2027",
+  "roundBadge": "R22",
+  "circuitName": "Las Vegas Strip Circuit",
+  "dates": {
+    "start": "2027-11-18",
+    "end": "2027-11-20"
+  },
+  "sessions": [
+    {
+      "day": "THU",
+      "date": "2027-11-18",
+      "items": [
+        {
+          "name": "Practice 1"
+        },
+        {
+          "name": "Practice 2"
+        }
+      ]
+    },
+    {
+      "day": "FRI",
+      "date": "2027-11-19",
+      "items": [
+        {
+          "name": "Practice 3"
+        },
+        {
+          "name": "Qualifying"
+        }
+      ]
+    },
+    {
+      "day": "SAT",
+      "date": "2027-11-20",
+      "items": [
+        {
+          "name": "Race",
+          "start": "2027-11-20T20:00:00-08:00"
+        }
+      ]
+    }
+  ],
+  "lightsOut": "2027-11-20T20:00:00-08:00",
+  "currency": "USD",
+  "timezone": "America/Los_Angeles",
+  "disclaimer": "Concept demo. Not affiliated with Formula 1, the Las Vegas Grand Prix or any venue."
+}

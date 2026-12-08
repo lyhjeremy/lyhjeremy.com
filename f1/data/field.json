@@ -1,0 +1,395 @@
+{
+  "teams": [
+    {
+      "team": "McLaren",
+      "variant": "mclaren",
+      "brand": {
+        "logo": "team-mclaren.svg",
+        "sponsors": [
+          "mastercard.svg",
+          "google.svg"
+        ]
+      },
+      "numbers": [
+        1,
+        81
+      ],
+      "livery": {
+        "base": "#FF8000",
+        "secondary": "#1E1E1E",
+        "accent": "#FFFFFF",
+        "pattern": "split",
+        "halo": "#1E1E1E",
+        "wheelRim": "#1E1E1E",
+        "numberColor": "#FFFFFF"
+      }
+    },
+    {
+      "team": "Ferrari",
+      "variant": "ferrari",
+      "brand": {
+        "logo": "team-ferrari.svg",
+        "sponsors": [
+          "hp.svg",
+          "shell.svg",
+          "santander.svg"
+        ]
+      },
+      "numbers": [
+        16,
+        44
+      ],
+      "livery": {
+        "base": "#DC0000",
+        "secondary": "#FFFFFF",
+        "accent": "#000000",
+        "pattern": "stripe",
+        "halo": "#FFFFFF",
+        "wheelRim": "#FFFFFF",
+        "numberColor": "#000000"
+      }
+    },
+    {
+      "team": "Mercedes",
+      "variant": "mercedes",
+      "brand": {
+        "logo": "team-mercedes.svg",
+        "sponsors": [
+          "petronas.svg"
+        ]
+      },
+      "numbers": [
+        63,
+        12
+      ],
+      "livery": {
+        "base": "#C6C6C6",
+        "secondary": "#0A0A0A",
+        "accent": "#00D2BE",
+        "pattern": "fade",
+        "halo": "#0A0A0A",
+        "wheelRim": "#0A0A0A",
+        "numberColor": "#00D2BE"
+      }
+    },
+    {
+      "team": "Red Bull Racing",
+      "variant": "red-bull-racing",
+      "brand": {
+        "logo": "team-red-bull.svg",
+        "sponsors": [
+          "oracle.svg"
+        ]
+      },
+      "numbers": [
+        3,
+        6
+      ],
+      "livery": {
+        "base": "#1E2A5A",
+        "secondary": "#E30613",
+        "accent": "#FFC906",
+        "pattern": "chevron",
+        "halo": "#E30613",
+        "wheelRim": "#E30613",
+        "numberColor": "#FFC906"
+      }
+    },
+    {
+      "team": "Aston Martin",
+      "variant": "aston-martin",
+      "brand": {
+        "logo": "team-aston-martin.svg",
+        "sponsors": [
+          "cognizant.svg",
+          "aramco.svg"
+        ]
+      },
+      "numbers": [
+        14,
+        18
+      ],
+      "livery": {
+        "base": "#00594F",
+        "secondary": "#0B0B0B",
+        "accent": "#CEDC00",
+        "pattern": "stripe",
+        "halo": "#0B0B0B",
+        "wheelRim": "#0B0B0B",
+        "numberColor": "#CEDC00"
+      }
+    },
+    {
+      "team": "Alpine",
+      "variant": "alpine",
+      "brand": {
+        "logo": "team-alpine.svg",
+        "sponsors": [
+          "bwt.svg"
+        ]
+      },
+      "numbers": [
+        10,
+        43
+      ],
+      "livery": {
+        "base": "#1B3A8C",
+        "secondary": "#0B0B0B",
+        "accent": "#FF87BC",
+        "pattern": "fade",
+        "halo": "#0B0B0B",
+        "wheelRim": "#0B0B0B",
+        "numberColor": "#FF87BC"
+      }
+    },
+    {
+      "team": "Williams",
+      "variant": "williams",
+      "brand": {
+        "logo": "team-williams.svg",
+        "sponsors": [
+          "atlassian.svg"
+        ]
+      },
+      "numbers": [
+        23,
+        55
+      ],
+      "livery": {
+        "base": "#00205B",
+        "secondary": "#0B0B0B",
+        "accent": "#00A3E0",
+        "pattern": "split",
+        "halo": "#0B0B0B",
+        "wheelRim": "#0B0B0B",
+        "numberColor": "#00A3E0"
+      }
+    },
+    {
+      "team": "Racing Bulls",
+      "variant": "racing-bulls",
+      "brand": {
+        "logo": "team-racing-bulls.svg",
+        "sponsors": [
+          "visa.svg"
+        ]
+      },
+      "numbers": [
+        30,
+        41
+      ],
+      "livery": {
+        "base": "#F5F5F5",
+        "secondary": "#1534CC",
+        "accent": "#E30613",
+        "pattern": "split",
+        "halo": "#1534CC",
+        "wheelRim": "#1534CC",
+        "numberColor": "#E30613"
+      }
+    },
+    {
+      "team": "Haas",
+      "variant": "haas",
+      "brand": {
+        "logo": "team-haas.svg",
+        "sponsors": [
+          "moneygram.svg"
+        ]
+      },
+      "numbers": [
+        87,
+        null
+      ],
+      "livery": {
+        "base": "#FFFFFF",
+        "secondary": "#1A1A1A",
+        "accent": "#E10600",
+        "pattern": "split",
+        "halo": "#1A1A1A",
+        "wheelRim": "#1A1A1A",
+        "numberColor": "#E10600"
+      }
+    },
+    {
+      "team": "Audi",
+      "variant": "audi",
+      "brand": {
+        "logo": "team-audi.svg",
+        "sponsors": [
+          "pirelli.svg"
+        ]
+      },
+      "numbers": [
+        27,
+        5
+      ],
+      "livery": {
+        "base": "#9EA3A8",
+        "secondary": "#0B0B0B",
+        "accent": "#F50537",
+        "pattern": "fade",
+        "halo": "#0B0B0B",
+        "wheelRim": "#0B0B0B",
+        "numberColor": "#F50537"
+      }
+    },
+    {
+      "team": "Cadillac",
+      "variant": "cadillac",
+      "brand": {
+        "logo": "team-cadillac.svg",
+        "sponsors": [
+          "pirelli.svg"
+        ]
+      },
+      "numbers": [
+        11,
+        77
+      ],
+      "livery": {
+        "base": "#0D0D0D",
+        "secondary": "#FFFFFF",
+        "accent": "#B0B0B0",
+        "pattern": "split",
+        "halo": "#FFFFFF",
+        "wheelRim": "#FFFFFF",
+        "numberColor": "#B0B0B0"
+      }
+    }
+  ],
+  "raceOrder": [
+    {
+      "team": "McLaren",
+      "number": 1,
+      "code": "NOR",
+      "gapSeconds": 0
+    },
+    {
+      "team": "Ferrari",
+      "number": 16,
+      "code": "LEC",
+      "gapSeconds": 1.6
+    },
+    {
+      "team": "Red Bull Racing",
+      "number": 3,
+      "code": "VER",
+      "gapSeconds": 3.1
+    },
+    {
+      "team": "Mercedes",
+      "number": 63,
+      "code": "RUS",
+      "gapSeconds": 4.5
+    },
+    {
+      "team": "McLaren",
+      "number": 81,
+      "code": "PIA",
+      "gapSeconds": 5.8
+    },
+    {
+      "team": "Ferrari",
+      "number": 44,
+      "code": "HAM",
+      "gapSeconds": 7
+    },
+    {
+      "team": "Mercedes",
+      "number": 12,
+      "code": "ANT",
+      "gapSeconds": 8.1
+    },
+    {
+      "team": "Red Bull Racing",
+      "number": 6,
+      "code": "HAD",
+      "gapSeconds": 9.1
+    },
+    {
+      "team": "Aston Martin",
+      "number": 14,
+      "code": "ALO",
+      "gapSeconds": 10
+    },
+    {
+      "team": "Williams",
+      "number": 23,
+      "code": "ALB",
+      "gapSeconds": 11.6
+    },
+    {
+      "team": "Alpine",
+      "number": 10,
+      "code": "GAS",
+      "gapSeconds": 13.1
+    },
+    {
+      "team": "Racing Bulls",
+      "number": 30,
+      "code": "LAW",
+      "gapSeconds": 14.5
+    },
+    {
+      "team": "Audi",
+      "number": 27,
+      "code": "HUL",
+      "gapSeconds": 15.8
+    },
+    {
+      "team": "Haas",
+      "number": 87,
+      "code": "BEA",
+      "gapSeconds": 17
+    },
+    {
+      "team": "Cadillac",
+      "number": 11,
+      "code": "PER",
+      "gapSeconds": 18.1
+    },
+    {
+      "team": "Aston Martin",
+      "number": 18,
+      "code": "STR",
+      "gapSeconds": 19.1
+    },
+    {
+      "team": "Williams",
+      "number": 55,
+      "code": "SAI",
+      "gapSeconds": 20
+    },
+    {
+      "team": "Alpine",
+      "number": 43,
+      "code": "COL",
+      "gapSeconds": 21.6
+    },
+    {
+      "team": "Racing Bulls",
+      "number": 41,
+      "code": "LIN",
+      "gapSeconds": 23.1
+    },
+    {
+      "team": "Audi",
+      "number": 5,
+      "code": "BOR",
+      "gapSeconds": 24.5
+    },
+    {
+      "team": "Cadillac",
+      "number": 77,
+      "code": "BOT",
+      "gapSeconds": 25.8
+    },
+    {
+      "team": "Haas",
+      "number": null,
+      "code": "TBA",
+      "gapSeconds": 27
+    }
+  ]
+}

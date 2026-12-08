@@ -1,0 +1,221 @@
+{
+  "landmarks": [
+    {
+      "id": "sphere",
+      "model": "sphere",
+      "lat": 36.12111,
+      "lon": -115.16194,
+      "yawDeg": 0,
+      "maskRadius": 170,
+      "source": "SPEC 13.5, Wikipedia coordinates for 255 Sands Ave"
+    },
+    {
+      "id": "bellagio",
+      "model": "bellagio",
+      "lat": 36.1126,
+      "lon": -115.1767,
+      "yawDeg": 90,
+      "maskRadius": 265,
+      "source": "approximate map reading; faces the Strip (east)",
+      "shotAzimuthDeg": 162
+    },
+    {
+      "id": "caesars",
+      "model": "caesars",
+      "lat": 36.1162,
+      "lon": -115.1745,
+      "yawDeg": 90,
+      "maskRadius": 150,
+      "source": "approximate map reading; faces the Strip (east)"
+    },
+    {
+      "id": "paris",
+      "model": "paris",
+      "lat": 36.1125,
+      "lon": -115.1707,
+      "yawDeg": -90,
+      "maskRadius": 150,
+      "source": "approximate map reading; sits east of the Strip, faces west"
+    },
+    {
+      "id": "venetian",
+      "model": "venetian",
+      "lat": 36.1212,
+      "lon": -115.1697,
+      "yawDeg": -90,
+      "maskRadius": 150,
+      "source": "approximate map reading; faces the Strip (west)"
+    },
+    {
+      "id": "pit_building",
+      "model": "pit_building",
+      "x": 24.1,
+      "z": 12.2,
+      "yawDeg": 48,
+      "maskRadius": 120,
+      "source": "beside the start straight, inside the pit lane (circuit.json, real GeoJSON); moved 85 m along the straight away from Turn 1 in V12 so its Turn 1 end clears the track (SPEC-v5.1.md 7)"
+    },
+    {
+      "id": "high_roller",
+      "model": "high_roller",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        402543930
+      ],
+      "shotAzimuthDeg": 270,
+      "lat": 36.117559,
+      "lon": -115.168161,
+      "source": "OpenStreetMap ways 402543930 (centre of the main outline)"
+    },
+    {
+      "id": "wynn",
+      "model": "wynn",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        205501268,
+        111322055
+      ],
+      "shotAzimuthDeg": 250,
+      "lat": 36.126651,
+      "lon": -115.165631,
+      "source": "OpenStreetMap ways 205501268, 111322055 (centre of the main outline)"
+    },
+    {
+      "id": "encore",
+      "model": "encore",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        27910891,
+        135291730
+      ],
+      "shotAzimuthDeg": 250,
+      "lat": 36.129456,
+      "lon": -115.164726,
+      "source": "OpenStreetMap ways 27910891, 135291730 (centre of the main outline)"
+    },
+    {
+      "id": "cosmopolitan",
+      "model": "cosmopolitan",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        134795273,
+        27897905,
+        472669744,
+        1212809711,
+        699020450,
+        27897904,
+        699020452
+      ],
+      "shotAzimuthDeg": 70,
+      "lat": 36.110179,
+      "lon": -115.17408,
+      "source": "OpenStreetMap ways 134795273, 27897905, 472669744, 1212809711, 699020450, 27897904, 699020452 (centre of the main outline)"
+    },
+    {
+      "id": "aria",
+      "model": "aria",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        134930092,
+        134930090,
+        134930088,
+        134930089,
+        134930091,
+        52175576
+      ],
+      "shotAzimuthDeg": 60,
+      "lat": 36.107173,
+      "lon": -115.177207,
+      "source": "OpenStreetMap ways 134930092, 134930090, 134930088, 134930089, 134930091, 52175576 (centre of the main outline)"
+    },
+    {
+      "id": "planet_hollywood",
+      "model": "planet_hollywood",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        134921373,
+        115670770
+      ],
+      "shotAzimuthDeg": 270,
+      "lat": 36.110077,
+      "lon": -115.171297,
+      "source": "OpenStreetMap ways 134921373, 115670770 (centre of the main outline)"
+    },
+    {
+      "id": "flamingo",
+      "model": "flamingo",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        116761428,
+        115766962,
+        115766957,
+        116761035
+      ],
+      "shotAzimuthDeg": 270,
+      "lat": 36.116422,
+      "lon": -115.171496,
+      "source": "OpenStreetMap ways 116761428, 115766962, 115766957, 116761035 (centre of the main outline)"
+    },
+    {
+      "id": "harrahs",
+      "model": "harrahs",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        128622185,
+        128632722
+      ],
+      "shotAzimuthDeg": 270,
+      "lat": 36.119319,
+      "lon": -115.171052,
+      "source": "OpenStreetMap ways 128622185, 128632722 (centre of the main outline)"
+    },
+    {
+      "id": "linq",
+      "model": "linq",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        115773426,
+        115771295
+      ],
+      "shotAzimuthDeg": 270,
+      "lat": 36.11835,
+      "lon": -115.170598,
+      "source": "OpenStreetMap ways 115773426, 115771295 (centre of the main outline)"
+    },
+    {
+      "id": "treasure_island",
+      "model": "treasure_island",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        33959894
+      ],
+      "shotAzimuthDeg": 90,
+      "lat": 36.124575,
+      "lon": -115.171506,
+      "source": "OpenStreetMap ways 33959894 (centre of the main outline)"
+    },
+    {
+      "id": "fashion_show",
+      "model": "fashion_show",
+      "yawDeg": 0,
+      "maskRadius": 0,
+      "osmWays": [
+        180584255
+      ],
+      "shotAzimuthDeg": 90,
+      "lat": 36.127237,
+      "lon": -115.171598,
+      "source": "OpenStreetMap ways 180584255 (centre of the main outline)"
+    }
+  ]
+}

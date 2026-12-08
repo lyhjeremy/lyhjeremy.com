@@ -1,0 +1,50 @@
+[
+  {
+    "id": "day",
+    "label": "Day",
+    "daylight": 1,
+    "sky": { "top": "#1f5cc2", "horizon": "#6ea4e4", "haze": 0.08 },
+    "sun": { "azimuthDeg": 215, "elevationDeg": 34, "color": "#fff1dc", "intensity": 3.2, "disc": 1 },
+    "hemi": { "sky": "#cfe0f5", "ground": "#8b7d6a", "intensity": 1.6 },
+    "ground": "#7d766b",
+    "mountains": { "color": "#8a7d78", "haze": 0.5 },
+    "exposure": 0.95,
+    "bloom": { "threshold": 1.2, "intensity": 0.35 },
+    "windowLitRatio": 0.04,
+    "shadows": true,
+    "floodlights": 0,
+    "streetLights": 0
+  },
+  {
+    "id": "dusk",
+    "label": "Dusk",
+    "daylight": 0.42,
+    "sky": { "top": "#1a2456", "horizon": "#e0874a", "sunsetBand": "#ff7a32", "haze": 0.3 },
+    "sun": { "azimuthDeg": 246, "elevationDeg": 2.5, "color": "#ff9850", "intensity": 1.7, "disc": 0.8 },
+    "hemi": { "sky": "#8676a8", "ground": "#3a2a26", "intensity": 1.4 },
+    "ground": "#3a332e",
+    "mountains": { "color": "#2c2030", "haze": 0.25 },
+    "exposure": 1.0,
+    "bloom": { "threshold": 0.85, "intensity": 0.8 },
+    "windowLitRatio": 0.5,
+    "shadows": false,
+    "floodlights": 0.8,
+    "streetLights": 1
+  },
+  {
+    "id": "night",
+    "label": "Night",
+    "daylight": 0,
+    "sky": null,
+    "sun": { "azimuthDeg": 233, "elevationDeg": 60, "color": "#9fb4ff", "intensity": 1.8, "disc": 0 },
+    "hemi": { "sky": "#5a6aa0", "ground": "#15131c", "intensity": 2.2 },
+    "ground": "#04050a",
+    "mountains": { "color": "#0b0a12", "haze": 0.15 },
+    "exposure": null,
+    "bloom": null,
+    "windowLitRatio": null,
+    "shadows": false,
+    "floodlights": 1,
+    "streetLights": 1
+  }
+]

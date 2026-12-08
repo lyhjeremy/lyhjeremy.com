@@ -1,0 +1,515 @@
+{
+  "hotels": [
+    {
+      "id": "bellagio",
+      "name": "BELLAGIO",
+      "modelId": "bellagio",
+      "blurb": "Fountain view down the Strip straight",
+      "facadeBands": [
+        {
+          "id": "low",
+          "label": "LOW",
+          "floors": [
+            2,
+            12
+          ],
+          "windowGroup": "Win_bellagio_low",
+          "camNode": "Cam_bellagio_low"
+        },
+        {
+          "id": "mid",
+          "label": "MID",
+          "floors": [
+            13,
+            24
+          ],
+          "windowGroup": "Win_bellagio_mid",
+          "camNode": "Cam_bellagio_mid"
+        },
+        {
+          "id": "high",
+          "label": "HIGH",
+          "floors": [
+            25,
+            36
+          ],
+          "windowGroup": "Win_bellagio_high",
+          "camNode": "Cam_bellagio_high"
+        }
+      ],
+      "tiers": [
+        {
+          "id": "bellagio-terrace",
+          "name": "TERRACE SUITE",
+          "maxGuests": 4,
+          "food": "Buffet breakfast and evening canapes",
+          "extras": [
+            "Track-view windows",
+            "Open bar"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 18000,
+            "THU": 8100,
+            "FRI": 8100,
+            "SAT": 8100
+          },
+          "remaining": 6
+        },
+        {
+          "id": "bellagio-premier",
+          "name": "PREMIER SUITE",
+          "maxGuests": 6,
+          "food": "Chef's dinner and premium open bar",
+          "extras": [
+            "Track-view windows",
+            "Private host",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 28800,
+            "THU": 12960,
+            "FRI": 12960,
+            "SAT": 12960
+          },
+          "remaining": 3
+        },
+        {
+          "id": "bellagio-penthouse",
+          "name": "PENTHOUSE SUITE",
+          "maxGuests": 8,
+          "food": "Private chef and champagne service",
+          "extras": [
+            "Panoramic windows",
+            "Private host",
+            "Car transfers",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 43200,
+            "THU": 19440,
+            "FRI": 19440,
+            "SAT": 19440
+          },
+          "remaining": 1
+        }
+      ],
+      "cameraPoseId": "hotel-bellagio"
+    },
+    {
+      "id": "caesars",
+      "name": "CAESARS PALACE",
+      "modelId": "caesars",
+      "blurb": "Mid-Strip view toward the T13 kink",
+      "facadeBands": [
+        {
+          "id": "low",
+          "label": "LOW",
+          "floors": [
+            2,
+            10
+          ],
+          "windowGroup": "Win_caesars_low",
+          "camNode": "Cam_caesars_low"
+        },
+        {
+          "id": "mid",
+          "label": "MID",
+          "floors": [
+            11,
+            20
+          ],
+          "windowGroup": "Win_caesars_mid",
+          "camNode": "Cam_caesars_mid"
+        },
+        {
+          "id": "high",
+          "label": "HIGH",
+          "floors": [
+            21,
+            30
+          ],
+          "windowGroup": "Win_caesars_high",
+          "camNode": "Cam_caesars_high"
+        }
+      ],
+      "tiers": [
+        {
+          "id": "caesars-terrace",
+          "name": "TERRACE SUITE",
+          "maxGuests": 4,
+          "food": "Buffet breakfast and evening canapes",
+          "extras": [
+            "Track-view windows",
+            "Open bar"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 20000,
+            "THU": 9000,
+            "FRI": 9000,
+            "SAT": 9000
+          },
+          "remaining": 6
+        },
+        {
+          "id": "caesars-premier",
+          "name": "PREMIER SUITE",
+          "maxGuests": 6,
+          "food": "Chef's dinner and premium open bar",
+          "extras": [
+            "Track-view windows",
+            "Private host",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 32000,
+            "THU": 14400,
+            "FRI": 14400,
+            "SAT": 14400
+          },
+          "remaining": 3
+        },
+        {
+          "id": "caesars-penthouse",
+          "name": "PENTHOUSE SUITE",
+          "maxGuests": 8,
+          "food": "Private chef and champagne service",
+          "extras": [
+            "Panoramic windows",
+            "Private host",
+            "Car transfers",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 48000,
+            "THU": 21600,
+            "FRI": 21600,
+            "SAT": 21600
+          },
+          "remaining": 1
+        }
+      ],
+      "cameraPoseId": "hotel-caesars"
+    },
+    {
+      "id": "paris",
+      "name": "PARIS LAS VEGAS",
+      "modelId": "paris",
+      "blurb": "Balcony rooms facing T13",
+      "facadeBands": [
+        {
+          "id": "low",
+          "label": "LOW",
+          "floors": [
+            2,
+            11
+          ],
+          "windowGroup": "Win_paris_low",
+          "camNode": "Cam_paris_low"
+        },
+        {
+          "id": "mid",
+          "label": "MID",
+          "floors": [
+            12,
+            22
+          ],
+          "windowGroup": "Win_paris_mid",
+          "camNode": "Cam_paris_mid"
+        },
+        {
+          "id": "high",
+          "label": "HIGH",
+          "floors": [
+            23,
+            33
+          ],
+          "windowGroup": "Win_paris_high",
+          "camNode": "Cam_paris_high"
+        }
+      ],
+      "tiers": [
+        {
+          "id": "paris-terrace",
+          "name": "TERRACE SUITE",
+          "maxGuests": 4,
+          "food": "Buffet breakfast and evening canapes",
+          "extras": [
+            "Track-view windows",
+            "Open bar"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 18000,
+            "THU": 8100,
+            "FRI": 8100,
+            "SAT": 8100
+          },
+          "remaining": 6
+        },
+        {
+          "id": "paris-premier",
+          "name": "PREMIER SUITE",
+          "maxGuests": 6,
+          "food": "Chef's dinner and premium open bar",
+          "extras": [
+            "Track-view windows",
+            "Private host",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 28800,
+            "THU": 12960,
+            "FRI": 12960,
+            "SAT": 12960
+          },
+          "remaining": 3
+        },
+        {
+          "id": "paris-penthouse",
+          "name": "PENTHOUSE SUITE",
+          "maxGuests": 8,
+          "food": "Private chef and champagne service",
+          "extras": [
+            "Panoramic windows",
+            "Private host",
+            "Car transfers",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 43200,
+            "THU": 19440,
+            "FRI": 19440,
+            "SAT": 19440
+          },
+          "remaining": 1
+        }
+      ],
+      "cameraPoseId": "hotel-paris"
+    },
+    {
+      "id": "venetian",
+      "name": "VENETIAN AND PALAZZO",
+      "modelId": "venetian",
+      "blurb": "Sands Avenue and the T12 corner",
+      "facadeBands": [
+        {
+          "id": "low",
+          "label": "LOW",
+          "floors": [
+            2,
+            12
+          ],
+          "windowGroup": "Win_venetian_low",
+          "camNode": "Cam_venetian_low"
+        },
+        {
+          "id": "mid",
+          "label": "MID",
+          "floors": [
+            13,
+            24
+          ],
+          "windowGroup": "Win_venetian_mid",
+          "camNode": "Cam_venetian_mid"
+        },
+        {
+          "id": "high",
+          "label": "HIGH",
+          "floors": [
+            25,
+            36
+          ],
+          "windowGroup": "Win_venetian_high",
+          "camNode": "Cam_venetian_high"
+        }
+      ],
+      "tiers": [
+        {
+          "id": "venetian-terrace",
+          "name": "TERRACE SUITE",
+          "maxGuests": 4,
+          "food": "Buffet breakfast and evening canapes",
+          "extras": [
+            "Track-view windows",
+            "Open bar"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 22000,
+            "THU": 9900,
+            "FRI": 9900,
+            "SAT": 9900
+          },
+          "remaining": 6
+        },
+        {
+          "id": "venetian-premier",
+          "name": "PREMIER SUITE",
+          "maxGuests": 6,
+          "food": "Chef's dinner and premium open bar",
+          "extras": [
+            "Track-view windows",
+            "Private host",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 35200,
+            "THU": 15840,
+            "FRI": 15840,
+            "SAT": 15840
+          },
+          "remaining": 3
+        },
+        {
+          "id": "venetian-penthouse",
+          "name": "PENTHOUSE SUITE",
+          "maxGuests": 8,
+          "food": "Private chef and champagne service",
+          "extras": [
+            "Panoramic windows",
+            "Private host",
+            "Car transfers",
+            "Paddock walk"
+          ],
+          "nights": 3,
+          "prices": {
+            "3DAY": 52800,
+            "THU": 23760,
+            "FRI": 23760,
+            "SAT": 23760
+          },
+          "remaining": 1
+        }
+      ],
+      "cameraPoseId": "hotel-venetian"
+    }
+  ],
+  "skybox": {
+    "sections": [
+      {
+        "id": "t1",
+        "label": "TURN 1 END"
+      },
+      {
+        "id": "start",
+        "label": "START LINE"
+      },
+      {
+        "id": "pit",
+        "label": "PIT EXIT END"
+      }
+    ],
+    "levels": [
+      {
+        "id": "l1",
+        "label": "LEVEL 1"
+      },
+      {
+        "id": "l2",
+        "label": "LEVEL 2"
+      }
+    ],
+    "cells": [
+      {
+        "section": "t1",
+        "level": "l1",
+        "windowGroup": "Win_sky_t1_l1",
+        "camNode": "Cam_sky_t1_l1"
+      },
+      {
+        "section": "t1",
+        "level": "l2",
+        "windowGroup": "Win_sky_t1_l2",
+        "camNode": "Cam_sky_t1_l2"
+      },
+      {
+        "section": "start",
+        "level": "l1",
+        "windowGroup": "Win_sky_start_l1",
+        "camNode": "Cam_sky_start_l1"
+      },
+      {
+        "section": "start",
+        "level": "l2",
+        "windowGroup": "Win_sky_start_l2",
+        "camNode": "Cam_sky_start_l2"
+      },
+      {
+        "section": "pit",
+        "level": "l1",
+        "windowGroup": "Win_sky_pit_l1",
+        "camNode": "Cam_sky_pit_l1"
+      },
+      {
+        "section": "pit",
+        "level": "l2",
+        "windowGroup": "Win_sky_pit_l2",
+        "camNode": "Cam_sky_pit_l2"
+      }
+    ],
+    "tiers": [
+      {
+        "id": "sky-std",
+        "name": "SKYBOX",
+        "maxGuests": 8,
+        "food": "Buffet lunch and dinner",
+        "extras": [
+          "Glass-front box",
+          "Open bar"
+        ],
+        "prices": {
+          "3DAY": 4000,
+          "THU": 1800,
+          "FRI": 1800,
+          "SAT": 1800
+        },
+        "remaining": 12
+      },
+      {
+        "id": "sky-gold",
+        "name": "SKYBOX GOLD",
+        "maxGuests": 10,
+        "food": "Chef's menu and premium open bar",
+        "extras": [
+          "Glass-front box",
+          "Private host"
+        ],
+        "prices": {
+          "3DAY": 6200,
+          "THU": 2790,
+          "FRI": 2790,
+          "SAT": 2790
+        },
+        "remaining": 6
+      },
+      {
+        "id": "sky-plat",
+        "name": "SKYBOX PLATINUM",
+        "maxGuests": 12,
+        "food": "Private chef and champagne service",
+        "extras": [
+          "Corner box",
+          "Private host",
+          "Paddock walk"
+        ],
+        "prices": {
+          "3DAY": 9000,
+          "THU": 4050,
+          "FRI": 4050,
+          "SAT": 4050
+        },
+        "remaining": 2
+      }
+    ],
+    "cameraPoseId": "skybox-front"
+  }
+}

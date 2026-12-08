@@ -1,0 +1,65 @@
+[
+  {
+    "id": "general-admission",
+    "name": "General Admission",
+    "kind": "ga",
+    "fromPrice": 490,
+    "blurb": "Standing areas at the Flamingo and T-Mobile zones",
+    "gaIds": ["GA-FL", "GA-TM"],
+    "color": "#35c27a"
+  },
+  {
+    "id": "grandstands",
+    "name": "Grandstands",
+    "kind": "grandstand",
+    "fromPrice": 930,
+    "blurb": "Assigned bleacher seats at Turn 3, Koval and West Harmon",
+    "standIds": ["KG1", "WH1", "WH2", "PG2"],
+    "color": "#3d8bff"
+  },
+  {
+    "id": "sphere-grandstands",
+    "name": "Sphere Grandstands",
+    "kind": "grandstand",
+    "fromPrice": 1450,
+    "blurb": "Facing the Sphere and the Turn 5 to 9 chicane",
+    "standIds": ["SG1", "SG2"],
+    "color": "#b46bff"
+  },
+  {
+    "id": "main-grandstand",
+    "name": "Main Grandstand",
+    "kind": "premium",
+    "fromPrice": 2050,
+    "blurb": "Start/finish straight, pit lane and podium",
+    "standIds": ["PG1"],
+    "color": "#ffb020"
+  },
+  {
+    "id": "skybox",
+    "name": "Skybox",
+    "kind": "skybox",
+    "fromPrice": 4000,
+    "blurb": "Glass-front boxes above the start/finish straight",
+    "skybox": { "levelIds": ["l1"] },
+    "color": "#ff5a5f"
+  },
+  {
+    "id": "paddock-club",
+    "name": "Paddock Club",
+    "kind": "club",
+    "fromPrice": 12500,
+    "blurb": "Concept: the pit building's upper level, over the garages",
+    "skybox": { "levelIds": ["l2"] },
+    "color": "#e8e8e8"
+  },
+  {
+    "id": "strip-suites",
+    "name": "Strip Suites",
+    "kind": "suite",
+    "fromPrice": 18000,
+    "blurb": "Concept: hotel suites over Turns 12 to 14",
+    "hotelIds": ["bellagio", "caesars", "paris", "venetian"],
+    "color": "#ff7ac0"
+  }
+]

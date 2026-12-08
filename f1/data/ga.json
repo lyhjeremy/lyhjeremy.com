@@ -1,0 +1,145 @@
+[
+  {
+    "id": "GA-TM",
+    "zoneId": "t-mobile",
+    "name": "T-Mobile General Admission",
+    "footprint": [
+      [
+        126.9,
+        -1343.1
+      ],
+      [
+        126.4,
+        -1313.2
+      ],
+      [
+        -23.6,
+        -1315.4
+      ],
+      [
+        -23.1,
+        -1345.4
+      ]
+    ],
+    "features": [
+      "Standing room by the Sphere",
+      "Additional viewing zones",
+      "Fan activations",
+      "Big screen"
+    ],
+    "capacity": 6000,
+    "sold": 3900,
+    "prices": {
+      "3DAY": 810,
+      "THU": 120,
+      "FRI": 240,
+      "SAT": 530
+    },
+    "cameraPoseId": "ga-GA-TM",
+    "spots": [
+      {
+        "id": "GA-TM-A",
+        "label": "SPOT A",
+        "pose": {
+          "position": [
+            93.7,
+            3.05,
+            -1333.6
+          ],
+          "target": [
+            58.2,
+            1.6,
+            -1367.2
+          ]
+        }
+      },
+      {
+        "id": "GA-TM-B",
+        "label": "SPOT B",
+        "pose": {
+          "position": [
+            9.7,
+            3.05,
+            -1334.9
+          ],
+          "target": [
+            -25.8,
+            1.6,
+            -1368.4
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "GA-FL",
+    "zoneId": "flamingo",
+    "name": "Flamingo General Admission",
+    "footprint": [
+      [
+        -151.7,
+        -649.6
+      ],
+      [
+        -61.7,
+        -649.6
+      ],
+      [
+        -61.7,
+        -779.6
+      ],
+      [
+        -151.7,
+        -779.6
+      ]
+    ],
+    "features": [
+      "Standing room on the Koval straightaway",
+      "Big screen",
+      "Food and drink concessions"
+    ],
+    "capacity": 8000,
+    "sold": 5600,
+    "prices": {
+      "3DAY": 490,
+      "THU": 70,
+      "FRI": 150,
+      "SAT": 320
+    },
+    "cameraPoseId": "ga-GA-FL",
+    "spots": [
+      {
+        "id": "GA-FL-A",
+        "label": "SPOT A",
+        "pose": {
+          "position": [
+            -141.7,
+            3.05,
+            -678.2
+          ],
+          "target": [
+            -178.7,
+            1.6,
+            -714.2
+          ]
+        }
+      },
+      {
+        "id": "GA-FL-B",
+        "label": "SPOT B",
+        "pose": {
+          "position": [
+            -141.7,
+            3.05,
+            -751
+          ],
+          "target": [
+            -178.7,
+            1.6,
+            -787
+          ]
+        }
+      }
+    ]
+  }
+]

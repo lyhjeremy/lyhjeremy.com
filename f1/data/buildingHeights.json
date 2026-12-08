@@ -1,0 +1,34 @@
+{
+  "Sphere": {
+    "heightM": 112,
+    "note": "Sphere_Screen is 157 m by 112 m per SPEC 15; 112 m is the venue height"
+  },
+  "Bellagio": {
+    "heightM": 155,
+    "note": "Approximate, 508 ft"
+  },
+  "The Venetian": {
+    "heightM": 145,
+    "note": "Approximate, 475 ft"
+  },
+  "The Palazzo": {
+    "heightM": 196,
+    "note": "Approximate, 642 ft"
+  },
+  "Paris Las Vegas": {
+    "heightM": 150,
+    "note": "Hotel tower, approximate; Eiffel Tower replica is 164 m"
+  },
+  "Caesars Palace": {
+    "heightM": 130,
+    "note": "Augustus tower, approximate"
+  },
+  "Planet Hollywood": {
+    "heightM": 120,
+    "note": "Approximate"
+  },
+  "Eiffel Tower replica": {
+    "heightM": 164,
+    "note": "Half-scale replica at Paris"
+  }
+}

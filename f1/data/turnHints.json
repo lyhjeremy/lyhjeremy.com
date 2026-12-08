@@ -1,0 +1,127 @@
+{
+  "startLine": {
+    "lat": 36.109904,
+    "lon": -115.161202
+  },
+  "turns": [
+    {
+      "n": 1,
+      "lat": 36.11091,
+      "lon": -115.160367,
+      "dir": "L",
+      "note": "Hairpin at the end of the start straight"
+    },
+    {
+      "n": 2,
+      "lat": 36.111076,
+      "lon": -115.1615,
+      "dir": "L",
+      "note": "Small left kink that leads into Turn 3"
+    },
+    {
+      "n": 3,
+      "lat": 36.110598,
+      "lon": -115.162232,
+      "dir": "R",
+      "note": "Quick right, first half of the long right-hander"
+    },
+    {
+      "n": 4,
+      "lat": 36.110513,
+      "lon": -115.163174,
+      "dir": "R",
+      "note": "Second half of the right-hander, onto Koval Lane north"
+    },
+    {
+      "n": 5,
+      "lat": 36.119159,
+      "lon": -115.164009,
+      "dir": "R",
+      "note": "90 degree right at the end of the Koval Lane straight"
+    },
+    {
+      "n": 6,
+      "lat": 36.119242,
+      "lon": -115.161034,
+      "dir": "L",
+      "note": "Left, first quarter round the Sphere"
+    },
+    {
+      "n": 7,
+      "lat": 36.120003,
+      "lon": -115.160268,
+      "dir": "L",
+      "note": "Sharp left round the Sphere"
+    },
+    {
+      "n": 8,
+      "lat": 36.120981,
+      "lon": -115.160666,
+      "dir": "R",
+      "note": "Right after Turn 7"
+    },
+    {
+      "n": 9,
+      "lat": 36.122143,
+      "lon": -115.160311,
+      "dir": "L",
+      "note": "Tight left that opens onto Sands Avenue"
+    },
+    {
+      "n": 10,
+      "lat": 36.122596,
+      "lon": -115.165435,
+      "dir": "R",
+      "note": "Sands Avenue snakes right"
+    },
+    {
+      "n": 11,
+      "lat": 36.124807,
+      "lon": -115.167139,
+      "dir": "L",
+      "note": "then left"
+    },
+    {
+      "n": 12,
+      "lat": 36.125532,
+      "lon": -115.169358,
+      "dir": "L",
+      "note": "Left round the Venetian onto the Strip"
+    },
+    {
+      "n": 13,
+      "lat": 36.120448,
+      "lon": -115.172394,
+      "dir": "L",
+      "note": "Flat-out kink on the Strip"
+    },
+    {
+      "n": 14,
+      "lat": 36.108607,
+      "lon": -115.17318,
+      "dir": "L",
+      "note": "Heavy braking, left at the start of the chicane"
+    },
+    {
+      "n": 15,
+      "lat": 36.10845,
+      "lon": -115.17272,
+      "dir": "R",
+      "note": "Right, middle of the chicane"
+    },
+    {
+      "n": 16,
+      "lat": 36.108105,
+      "lon": -115.172215,
+      "dir": "L",
+      "note": "Left onto Harmon Avenue"
+    },
+    {
+      "n": 17,
+      "lat": 36.108216,
+      "lon": -115.163169,
+      "dir": "L",
+      "note": "High-speed left; pit entry at the apex"
+    }
+  ]
+}

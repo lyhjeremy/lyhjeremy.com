@@ -1,0 +1,41 @@
+{
+  "sponsors": [
+    { "logo": "f1.svg", "bg": "#15151e" },
+    { "logo": "heineken.svg", "bg": "#0b4d2c" },
+    { "logo": "crypto-com.svg", "bg": "#f4f5f7" },
+    { "logo": "aramco.svg", "bg": "#f4f5f7" },
+    { "logo": "aws.svg", "bg": "#f4f5f7" },
+    { "logo": "dhl.svg", "bg": "#ffcc00" },
+    { "logo": "pirelli.svg", "bg": "#111114" },
+    { "logo": "rolex.svg", "bg": "#006039" },
+    { "logo": "lvgp.svg", "bg": "#15151e" },
+    { "logo": "msc-cruises.png", "bg": "#f4f5f7" },
+    { "logo": "lenovo.svg", "bg": "#e2231a" },
+    { "logo": "salesforce.svg", "bg": "#f4f5f7" },
+    { "logo": "louis-vuitton.svg", "bg": "#e9dcc4" },
+    { "logo": "t-mobile.svg", "bg": "#e20074" },
+    { "logo": "caesars.svg", "bg": "#121212" },
+    { "logo": "qatar-airways.svg", "bg": "#f4f5f7" },
+    { "logo": "linkedin.svg", "bg": "#f4f5f7" },
+    { "logo": "tag-heuer.svg", "bg": "#121212" }
+  ],
+  "barrier": { "blockM": 4, "offsetM": 9, "runBlocks": 3 },
+  "fence": { "spanM": 8, "heightM": 3.4 },
+  "brakingTurns": [1, 5, 12, 14],
+  "marshalSpacingM": 260,
+  "gantry": { "logos": ["f1.svg", "rolex.svg"] },
+  "arch": { "t": 0.7, "spanM": 34, "logos": ["f1.svg", "lvgp.svg"] },
+  "screens": [
+    { "standId": "PG2", "alongM": 0, "acrossM": 16 },
+    { "standId": "SG1", "alongM": 0, "acrossM": 16 },
+    { "standId": "SG2", "alongM": 0, "acrossM": 16 },
+    { "standId": "WH2", "alongM": 0, "acrossM": 16 }
+  ],
+  "standSponsors": {
+    "PG1": "heineken.svg",
+    "KG1": "heineken.svg",
+    "SG1": "t-mobile.svg",
+    "SG2": "t-mobile.svg",
+    "WH2": "f1.svg"
+  }
+}

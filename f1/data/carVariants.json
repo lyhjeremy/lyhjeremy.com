@@ -1,0 +1,13 @@
+{
+  "mclaren": { "noseLength": 1.5, "noseHeight": 0.28, "frontWingSpan": 1.9, "frontWingElements": 2, "sidepodInlet": "round", "engineCoverHeight": 0.95, "rearWingEndplate": "square", "wheelbase": 3.35 },
+  "ferrari": { "noseLength": 1.62, "noseHeight": 0.3, "frontWingSpan": 1.94, "frontWingElements": 3, "sidepodInlet": "square", "engineCoverHeight": 0.98, "rearWingEndplate": "square", "wheelbase": 3.4 },
+  "mercedes": { "noseLength": 1.74, "noseHeight": 0.32, "frontWingSpan": 1.98, "frontWingElements": 4, "sidepodInlet": "slim", "engineCoverHeight": 1.01, "rearWingEndplate": "slant", "wheelbase": 3.45 },
+  "red-bull-racing": { "noseLength": 1.86, "noseHeight": 0.34, "frontWingSpan": 1.9, "frontWingElements": 2, "sidepodInlet": "round", "engineCoverHeight": 1.04, "rearWingEndplate": "slant", "wheelbase": 3.5 },
+  "aston-martin": { "noseLength": 1.98, "noseHeight": 0.28, "frontWingSpan": 1.94, "frontWingElements": 3, "sidepodInlet": "square", "engineCoverHeight": 0.95, "rearWingEndplate": "round", "wheelbase": 3.35 },
+  "alpine": { "noseLength": 1.5, "noseHeight": 0.3, "frontWingSpan": 1.98, "frontWingElements": 4, "sidepodInlet": "slim", "engineCoverHeight": 0.98, "rearWingEndplate": "round", "wheelbase": 3.4 },
+  "williams": { "noseLength": 1.62, "noseHeight": 0.32, "frontWingSpan": 1.9, "frontWingElements": 2, "sidepodInlet": "round", "engineCoverHeight": 1.01, "rearWingEndplate": "square", "wheelbase": 3.45 },
+  "racing-bulls": { "noseLength": 1.74, "noseHeight": 0.34, "frontWingSpan": 1.94, "frontWingElements": 3, "sidepodInlet": "square", "engineCoverHeight": 1.04, "rearWingEndplate": "slant", "wheelbase": 3.5 },
+  "haas": { "noseLength": 1.86, "noseHeight": 0.28, "frontWingSpan": 1.98, "frontWingElements": 4, "sidepodInlet": "slim", "engineCoverHeight": 0.95, "rearWingEndplate": "slant", "wheelbase": 3.35 },
+  "audi": { "noseLength": 1.98, "noseHeight": 0.3, "frontWingSpan": 1.9, "frontWingElements": 2, "sidepodInlet": "round", "engineCoverHeight": 0.98, "rearWingEndplate": "round", "wheelbase": 3.4 },
+  "cadillac": { "noseLength": 1.5, "noseHeight": 0.32, "frontWingSpan": 1.94, "frontWingElements": 3, "sidepodInlet": "square", "engineCoverHeight": 1.01, "rearWingEndplate": "square", "wheelbase": 3.45 }
+}
