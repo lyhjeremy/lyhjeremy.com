@@ -285,7 +285,7 @@
   },
   "field.teams[8].numbers": {
     "url": "https://www.formula1.com/en/latest/article/all-the-2026-f1-driver-numbers-confirmed-in-full.5rh7o9mPntG7NerzVk9onc",
-    "note": "Bearman 87 from the 2026 numbers article. Camara's number was not found, so the second panel is blank (line-up: https://www.formula1.com/en/latest/article/2027-f1-line-ups-confirmed-in-full-who-is-on-the-grid-for-next-season.4CSw0BzYUotJ459iJ8jEGX)."
+    "note": "Bearman 87 from the 2026 numbers article. The second car is Esteban Ocon, the 2026 Haas driver (SPEC-v5.2.md 8.3, Jeremy, 8 Dec 2026), with number 31, which he has raced under since 2017 (general knowledge, not fetched again)."
   },
   "field.teams[9].livery": {
     "fallback": true,
@@ -305,7 +305,7 @@
   },
   "field.raceOrder.codes": {
     "fallback": true,
-    "reason": "SPEC-v5.2.md 3: three-letter driver codes for the 2026 car numbers, from general knowledge of the 2026 entry list, not fetched. The Haas car with no number (its 2027 driver is not known) shows TBA."
+    "reason": "SPEC-v5.2.md 3: three-letter driver codes for the 2026 car numbers, from general knowledge of the 2026 entry list, not fetched. The second Haas car is Esteban Ocon, OCO (SPEC-v5.2.md 8.3: the 2026 Haas driver)."
   },
   "field.liveryYear": {
     "fallback": true,

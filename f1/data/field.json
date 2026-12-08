@@ -199,7 +199,7 @@
       },
       "numbers": [
         87,
-        null
+        31
       ],
       "livery": {
         "base": "#FFFFFF",
@@ -387,8 +387,8 @@
     },
     {
       "team": "Haas",
-      "number": null,
-      "code": "TBA",
+      "number": 31,
+      "code": "OCO",
       "gapSeconds": 27
     }
   ]
