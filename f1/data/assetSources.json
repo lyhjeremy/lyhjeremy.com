@@ -1,0 +1,164 @@
+[
+  {
+    "file": "tex/asphalt-track/color.webp",
+    "url": "https://polyhaven.com/a/asphalt_track",
+    "author": "Dimitrios Savva",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/asphalt-track/normal.webp",
+    "url": "https://polyhaven.com/a/asphalt_track",
+    "author": "Dimitrios Savva",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/asphalt-track/rough.webp",
+    "url": "https://polyhaven.com/a/asphalt_track",
+    "author": "Dimitrios Savva",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/asphalt-street/color.webp",
+    "url": "https://polyhaven.com/a/asphalt_01",
+    "author": "Dario Barresi, Charlotte Baglioni",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/asphalt-street/normal.webp",
+    "url": "https://polyhaven.com/a/asphalt_01",
+    "author": "Dario Barresi, Charlotte Baglioni",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/asphalt-street/rough.webp",
+    "url": "https://polyhaven.com/a/asphalt_01",
+    "author": "Dario Barresi, Charlotte Baglioni",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/concrete/color.webp",
+    "url": "https://polyhaven.com/a/concrete_floor_02",
+    "author": "Rob Tuytel",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/concrete/normal.webp",
+    "url": "https://polyhaven.com/a/concrete_floor_02",
+    "author": "Rob Tuytel",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/concrete/rough.webp",
+    "url": "https://polyhaven.com/a/concrete_floor_02",
+    "author": "Rob Tuytel",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/pavers/color.webp",
+    "url": "https://ambientcg.com/view?id=PavingStones136",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/pavers/normal.webp",
+    "url": "https://ambientcg.com/view?id=PavingStones136",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/pavers/rough.webp",
+    "url": "https://ambientcg.com/view?id=PavingStones136",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/steel-painted/color.webp",
+    "url": "https://ambientcg.com/view?id=Metal027",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/steel-painted/normal.webp",
+    "url": "https://ambientcg.com/view?id=Metal027",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/steel-painted/rough.webp",
+    "url": "https://ambientcg.com/view?id=Metal027",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/metal-galvanized/color.webp",
+    "url": "https://ambientcg.com/view?id=Metal032",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/metal-galvanized/normal.webp",
+    "url": "https://ambientcg.com/view?id=Metal032",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/metal-galvanized/rough.webp",
+    "url": "https://ambientcg.com/view?id=Metal032",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/gravel/color.webp",
+    "url": "https://polyhaven.com/a/gravelly_sand",
+    "author": "Dario Barresi",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/gravel/normal.webp",
+    "url": "https://polyhaven.com/a/gravelly_sand",
+    "author": "Dario Barresi",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/gravel/rough.webp",
+    "url": "https://polyhaven.com/a/gravelly_sand",
+    "author": "Dario Barresi",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/grass/color.webp",
+    "url": "https://ambientcg.com/view?id=Grass005",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/grass/normal.webp",
+    "url": "https://ambientcg.com/view?id=Grass005",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "tex/grass/rough.webp",
+    "url": "https://ambientcg.com/view?id=Grass005",
+    "author": "ambientCG (Lennart Demes)",
+    "license": "CC0"
+  },
+  {
+    "file": "hdri/day-kloofendal_48d_partly_cloudy_puresky.hdr",
+    "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "author": "Greg Zaal, Jarod Guest",
+    "license": "CC0"
+  },
+  {
+    "file": "hdri/dusk-venice_sunset.hdr",
+    "url": "https://polyhaven.com/a/venice_sunset",
+    "author": "Greg Zaal",
+    "license": "CC0"
+  },
+  {
+    "file": "hdri/night-shanghai_bund.hdr",
+    "url": "https://polyhaven.com/a/shanghai_bund",
+    "author": "Greg Zaal",
+    "license": "CC0"
+  }
+]

@@ -1,0 +1,238 @@
+{
+ "source": "OpenStreetMap (Overpass) footways tagged bridge; billboards placed on city roofs facing the track",
+ "credit": "© OpenStreetMap contributors",
+ "pedBridges": [
+  {
+   "id": "bridge-25724073",
+   "osmWay": 25724073,
+   "a": [
+    -903.5,
+    -501.8
+   ],
+   "b": [
+    -906.7,
+    -543.1
+   ],
+   "deckM": 7.5,
+   "widthM": 6
+  },
+  {
+   "id": "bridge-111380640",
+   "osmWay": 111380640,
+   "a": [
+    -616,
+    -1826.9
+   ],
+   "b": [
+    -566.4,
+    -1796.2
+   ],
+   "deckM": 7.5,
+   "widthM": 6
+  },
+  {
+   "id": "bridge-155133287",
+   "osmWay": 155133287,
+   "a": [
+    -727.8,
+    -1701.9
+   ],
+   "b": [
+    -701.8,
+    -1744.5
+   ],
+   "deckM": 7.5,
+   "widthM": 6
+  },
+  {
+   "id": "bridge-1436726271",
+   "osmWay": 1436726271,
+   "a": [
+    -1042.5,
+    -499.3
+   ],
+   "b": [
+    -1042.8,
+    -541.6
+   ],
+   "deckM": 7.5,
+   "widthM": 6
+  },
+  {
+   "id": "bridge-1437033249",
+   "osmWay": 1437033249,
+   "a": [
+    -941.2,
+    626.1
+   ],
+   "b": [
+    -1002.3,
+    623.3
+   ],
+   "deckM": 7.5,
+   "widthM": 6
+  }
+ ],
+ "billboards": [
+  {
+   "id": "billboard-1",
+   "x": 302.3,
+   "y": 12,
+   "z": -51.2,
+   "yawDeg": -89.9,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "event:0"
+  },
+  {
+   "id": "billboard-2",
+   "x": 111.6,
+   "y": 9.6,
+   "z": -202.9,
+   "yawDeg": 0.3,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:pirelli.svg"
+  },
+  {
+   "id": "billboard-3",
+   "x": -123.9,
+   "y": 12,
+   "z": -231.8,
+   "yawDeg": -89.5,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:aramco.svg"
+  },
+  {
+   "id": "billboard-4",
+   "x": -16.6,
+   "y": 9.6,
+   "z": -435.4,
+   "yawDeg": -90.1,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "event:1"
+  },
+  {
+   "id": "billboard-5",
+   "x": 7.7,
+   "y": 12,
+   "z": -704.5,
+   "yawDeg": -91.9,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:msc-cruises.png"
+  },
+  {
+   "id": "billboard-6",
+   "x": -101.5,
+   "y": 12,
+   "z": -930.6,
+   "yawDeg": -91.8,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:lenovo.svg"
+  },
+  {
+   "id": "billboard-7",
+   "x": 122.8,
+   "y": 12,
+   "z": -940.5,
+   "yawDeg": 178.8,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "event:2"
+  },
+  {
+   "id": "billboard-8",
+   "x": -92.3,
+   "y": 12,
+   "z": -1417.1,
+   "yawDeg": -2,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:lvgp.svg"
+  },
+  {
+   "id": "billboard-9",
+   "x": -391.6,
+   "y": 12,
+   "z": -1737.1,
+   "yawDeg": -57.7,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:qatar-airways.svg"
+  },
+  {
+   "id": "billboard-10",
+   "x": -668.9,
+   "y": 12,
+   "z": -1550.9,
+   "yawDeg": -118.8,
+   "w": 14,
+   "h": 4.2,
+   "art": "event:3"
+  },
+  {
+   "id": "billboard-11",
+   "x": -873.1,
+   "y": 6.4,
+   "z": -690,
+   "yawDeg": -89.6,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:lvgp.svg"
+  },
+  {
+   "id": "billboard-12",
+   "x": -841.7,
+   "y": 9.6,
+   "z": -442.3,
+   "yawDeg": -86.8,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:rolex.svg"
+  },
+  {
+   "id": "billboard-13",
+   "x": -1091.6,
+   "y": 12,
+   "z": 134.8,
+   "yawDeg": 70.4,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "event:0"
+  },
+  {
+   "id": "billboard-14",
+   "x": -682,
+   "y": 12,
+   "z": 348.6,
+   "yawDeg": 179.7,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:dhl.svg"
+  },
+  {
+   "id": "billboard-15",
+   "x": -332.1,
+   "y": 12,
+   "z": 153,
+   "yawDeg": 0,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "brand:louis-vuitton.svg"
+  },
+  {
+   "id": "billboard-16",
+   "x": -99.3,
+   "y": 28.8,
+   "z": 252.3,
+   "yawDeg": -149.1,
+   "w": 14.6,
+   "h": 4.4,
+   "art": "event:1"
+  }
+ ]
+}

@@ -35,6 +35,7 @@
       "lon": -115.1707,
       "yawDeg": -90,
       "maskRadius": 150,
+      "shotAzimuthDeg": 245,
       "source": "approximate map reading; sits east of the Strip, faces west"
     },
     {
@@ -44,6 +45,7 @@
       "lon": -115.1697,
       "yawDeg": -90,
       "maskRadius": 150,
+      "shotAzimuthDeg": 250,
       "source": "approximate map reading; faces the Strip (west)"
     },
     {

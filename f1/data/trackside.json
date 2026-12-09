@@ -20,7 +20,7 @@
     { "logo": "tag-heuer.svg", "bg": "#121212" }
   ],
   "barrier": { "blockM": 4, "offsetM": 9, "runBlocks": 3 },
-  "fence": { "spanM": 8, "heightM": 3.4 },
+  "fence": { "spanM": 4.5, "heightM": 2.25 },
   "brakingTurns": [1, 5, 12, 14],
   "marshalSpacingM": 260,
   "gantry": { "logos": ["f1.svg", "rolex.svg"] },
