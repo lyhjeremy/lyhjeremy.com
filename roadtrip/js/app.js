@@ -127,6 +127,39 @@
     return wrap;
   }
 
+  /* ================= photo pane (three-pane layout) ================= */
+  let pane = { list: [], at: 0 };
+  function photoSet(d) {
+    const ids = [];
+    const add = id => { if (id && credit(id) && !ids.includes(id)) ids.push(id); };
+    if (!d) { ["hero-road", "road-winter-highway", "road-blue-ridge", "road-mississippi"].forEach(add); return ids; }
+    const s = stopById[d.stop];
+    d.photos.forEach(add);
+    if (ids.length < 2) { add(s.photo); s.gallery.forEach(add); }
+    return ids;
+  }
+  function renderPane(d) {
+    pane = { list: photoSet(d), at: 0 };
+    drawPane();
+  }
+  function drawPane() {
+    const box = $("#photos"); box.innerHTML = "";
+    const L = pane.list, two = [L[pane.at], L[pane.at + 1] || (L.length > 2 ? L[0] : null)].filter(Boolean);
+    two.forEach(id => {
+      const c = credit(id);
+      box.append(h("button", { type: "button", class: "ph", onclick: () => openLb(L, L.indexOf(id)), "aria-label": `Enlarge photo: ${c.alt || ""}` },
+        h("img", { src: img(id), alt: c.alt || "", decoding: "async" }), h("span", { class: "ph-cap" }, c.alt || "")));
+    });
+    if (L.length > 2) {
+      const pages = Math.ceil(L.length / 2), pg = Math.floor(pane.at / 2) + 1;
+      const move = dir => { pane.at = ((pg - 1 + dir + pages) % pages) * 2; drawPane(); };
+      box.append(h("div", { class: "ph-nav" },
+        h("button", { type: "button", "aria-label": "Previous photos", onclick: () => move(-1) }, "\u2039"),
+        h("span", null, `${pg} of ${pages}`),
+        h("button", { type: "button", "aria-label": "More photos", onclick: () => move(1) }, "\u203A")));
+    }
+  }
+
   /* ================= panel: overview ================= */
   function renderOverview() {
     const p = $("#panel"); p.innerHTML = "";
@@ -252,6 +285,7 @@
     if (n === cur && !opts.force) { if (exploreMode) setExplore(false); return; }
     cur = n;
     if (n === 0) renderOverview(); else renderDay(T.days[n - 1]);
+    renderPane(n ? T.days[n - 1] : null);
     $("#panel").scrollTop = 0;
     if ($("#app").classList.contains("compact")) { $("#app").classList.remove("compact"); if (map) setTimeout(() => map.resize(), 30); }
     updateRail(); updateBar();
