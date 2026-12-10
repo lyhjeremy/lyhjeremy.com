@@ -51,11 +51,12 @@
   let view = "map";
 
   // per-day derived data
+  const baseOf = d => stopById[d.stop].base;
   const dayPlaces = d => {
-    const seen = new Map();
+    const seen = new Map(), base = baseOf(d).id;
     (d.slots || []).forEach(sl => {
       const p = sl.place && placeIndex[sl.place];
-      if (p && !seen.has(p.id)) seen.set(p.id, seen.size + 1);
+      if (p && p.id !== base && !seen.has(p.id)) seen.set(p.id, seen.size + 1);
     });
     return seen; // id -> number
   };
@@ -204,11 +205,12 @@
     (d.slots || []).forEach(sl => {
       const pl = sl.place && placeIndex[sl.place];
       const n = pl ? nums.get(pl.id) : null;
+      const atBase = pl && pl.id === s.base.id;
       const isDrive = /^Drive\b|^Morning flight/.test(sl.what);
       const li = h("li", { class: `${pl ? "go" : ""} ${isDrive ? "drv" : ""}`, title: sl.what + (sl.note ? `. ${sl.note}` : "") },
         h("span", { class: "t" }, t12(sl.time)),
         h("span", { class: "w" }, firstClause(sl.what)),
-        n ? h("span", { class: "num", "aria-hidden": "true" }, String(n)) : h("span"));
+        n ? h("span", { class: "num", "aria-hidden": "true" }, String(n)) : atBase ? h("span", { class: "num home", "aria-hidden": "true", title: "Our hotel" }, "H") : h("span"));
       if (pl) {
         li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", `${t12(sl.time)}: ${firstClause(sl.what)}. Show on the map.`);
         li.onclick = () => focusPlace(pl.id); li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focusPlace(pl.id); } };
@@ -385,11 +387,20 @@
   }
   function addStopMarkers() {
     T.stops.forEach(s => {
-      const el = h("button", { class: "pm", type: "button", style: bg(s.photo), "aria-label": `${s.short}: open day ${s.firstDay}`, onclick: e => { e.stopPropagation(); go(s.firstDay); } },
-        h("span", { class: "pm-lab" }, s.short));
-      const m = new maplibregl.Marker({ element: el }).setLngLat([s.lon, s.lat]).addTo(map);
-      stopMarkers[s.id] = { m, el };
+      const lab = h("span", { class: "pm-lab" }, s.short);
+      const el = h("button", { class: "pm", type: "button", style: bg(s.photo), "aria-label": `${s.short}`, onclick: e => {
+        e.stopPropagation();
+        if (cur > 0 && T.days[cur - 1].stop === s.id && !exploreMode) openBase(s); else go(s.firstDay);
+      } }, lab);
+      const m = new maplibregl.Marker({ element: el }).setLngLat([s.base.lon, s.base.lat]).addTo(map);
+      stopMarkers[s.id] = { m, el, lab };
     });
+  }
+  let basePopup = null;
+  function openBase(s) {
+    if (basePopup) basePopup.remove();
+    const p = s.base.id ? placeIndex[s.base.id] : { id: "home", name: "Home in LA", kind: "hotel", desc: "Where we sleep for the LA nights, including both Disneyland days." };
+    basePopup = new maplibregl.Popup({ offset: 30, maxWidth: "260px", anchor: "bottom" }).setLngLat([s.base.lon, s.base.lat]).setDOMContent(popupFor(p, "Where we sleep")).addTo(map);
   }
   function clearDayMarkers() { dayMarkers.forEach(o => o.m.remove()); dayMarkers = []; }
   function popupFor(p, extra) {
@@ -414,20 +425,32 @@
       const el = o.el;
       el.classList.remove("cur", "small", "past");
       el.style.display = "";
+      o.lab.textContent = s.short;
       if (!d) return;
       const here = s.id === d.stop;
       const prev = T.days[d.n - 2];
       const from = d.drive && prev && prev.stop === s.id;
-      if (here && !d.drive && !d.fly) { el.style.display = "none"; return; }
-      if (here) el.classList.add("cur");
+      if (here) { el.classList.add("cur"); o.lab.textContent = d.stay ? d.stay.name : s.short; }
       else if (!from) el.classList.add("small");
       if (s.firstDay < d.n && !here) el.classList.add("past");
     });
+  }
+  const RADIUS = { la: 60, smokies: 45 };
+  const stopView = {};
+  function km(a, b) { const r = Math.PI / 180, x = (b[0] - a[0]) * r * Math.cos((a[1] + b[1]) / 2 * r), y = (b[1] - a[1]) * r; return 6371 * Math.hypot(x, y); }
+  function viewFor(s) {
+    if (stopView[s.id]) return stopView[s.id];
+    const base = [s.base.lon, s.base.lat], pts = [base];
+    T.days.filter(d => d.stop === s.id && !d.drive && !d.fly).forEach(d => dayPlaces(d).forEach((n, id) => {
+      const p = [placeIndex[id].lon, placeIndex[id].lat]; if (km(base, p) <= (RADIUS[s.id] || 30)) pts.push(p);
+    }));
+    return (stopView[s.id] = pts);
   }
   function applyMap(instant) {
     if (!mapReady || cur < 0) return;
     cancelAnimationFrame(anim);
     clearDayMarkers();
+    if (basePopup) { basePopup.remove(); basePopup = null; }
     $("#map-key").classList.toggle("hide", cur === 0);
     const dur = reduceMotion || instant ? 0 : 1400;
     if (cur === 0) {
@@ -473,8 +496,10 @@
       map.fitBounds(bbox([T.flight.from, T.flight.to].concat(pts)), { padding: pad(), duration: dur });
     } else {
       carMarker.remove();
-      if (pts.length > 1) map.fitBounds(bbox(pts), { padding: pad(), duration: dur, maxZoom: 14 });
-      else map.flyTo({ center: pts[0] || [s.lon, s.lat], zoom: Math.min(s.zoom || 12, 13), duration: dur, essential: true });
+      // same frame for every day in a city, widened only when a day goes further out
+      const frame = viewFor(s).concat(pts);
+      if (frame.length > 1) map.fitBounds(bbox(frame), { padding: pad(), duration: dur, maxZoom: 13.5 });
+      else map.flyTo({ center: frame[0], zoom: Math.min(s.zoom || 12, 13), duration: dur, essential: true });
     }
   }
   function animateCar(coords) {
@@ -503,6 +528,13 @@
   function focusPlace(id, zoomIn) {
     const p = placeIndex[id]; if (!p || !mapReady) return;
     expandMap();
+    const hs = T.stops.find(s => s.base.id === id);
+    if (hs && cur > 0 && T.days[cur - 1].stop === hs.id && !exploreMode) {
+      cancelAnimationFrame(anim);
+      map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 13), offset: popOffset(), duration: reduceMotion ? 0 : 900, essential: true });
+      dayMarkers.forEach(x => { x.el.classList.remove("hl"); const pp = x.m.getPopup(); if (pp && pp.isOpen()) pp.remove(); });
+      openBase(hs); return;
+    }
     if (exploreMode) setExplore(false);
     let o = dayMarkers.find(x => x.id === id);
     if (!o) { // a place outside today's plan: add a temporary marker

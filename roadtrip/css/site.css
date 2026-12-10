@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; }
 }
 .gsign .tab {
   position: absolute; top: -1.35rem; left: .9rem;
-  background: var(--s); color: #fff; font-size: .72rem; font-weight: 700;
+  background: var(--s); color: #fff; font-size: .72rem; font-weight: 700; white-space: nowrap;
   padding: .2rem .55rem .1rem; border-radius: 6px 6px 0 0;
   box-shadow: inset 2px 2px 0 #fff, inset -2px 0 0 #fff, 0 0 0 2px var(--s);
   clip-path: inset(-3px -3px 2px -3px);
@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; }
 .hero-sign .gsign .big { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
 
 /* ---------- app frame ---------- */
-:root { --bar: 56px; --rail: 96px; --panel-w: 440px; --tabs: 0px; }
+:root { --bar: 56px; --rail: 96px; --tabs: 0px; }
 html, body { height: 100%; }
 body { overflow: hidden; }
 .topbar {
@@ -90,7 +90,7 @@ body { overflow: hidden; }
 
 .app {
   position: fixed; inset: var(--bar) 0 var(--tabs) 0;
-  display: grid; grid-template-columns: var(--panel-w) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) var(--rail);
+  display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); grid-template-rows: minmax(0, 1fr) var(--rail);
   grid-template-areas: "panel map" "rail rail";
 }
 .panel { grid-area: panel; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-right: 1px solid var(--line); outline: none; }
@@ -145,7 +145,7 @@ body { overflow: hidden; }
 /* ---------- panel: day card ---------- */
 .card { padding: 0 0 1.5rem; }
 .car-photos { position: relative; background: #1d262e; }
-.cp-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 16 / 10.5; }
+.cp-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 3 / 2; }
 .cp-track::-webkit-scrollbar { display: none; }
 .cp-track button { flex: 0 0 100%; scroll-snap-align: start; border: 0; padding: 0; cursor: zoom-in; background: none; position: relative; }
 .cp-track img { width: 100%; height: 100%; object-fit: cover; }
@@ -155,9 +155,10 @@ body { overflow: hidden; }
 .cp-dots i.on { background: #fff; }
 .cp-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.85); cursor: pointer; font-size: 1.3rem; line-height: 1; display: grid; place-items: center; color: var(--ink); }
 .cp-arrow.l { left: 8px; } .cp-arrow.r { right: 8px; }
-.card-head { padding: .4rem 1.25rem 0; }
-.card-body { padding: 0 1.25rem 0; }
-.card .gsign { margin-top: .9rem; max-width: 100%; }
+.card-head { padding: .4rem 1.75rem 0; }
+.card-body { padding: 0 1.75rem 0; }
+.card .cap, .card h2 { max-width: 40rem; }
+.card .gsign { margin-top: 1.5rem; max-width: 100%; min-width: 14.5rem; }
 .card h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.15; margin: 1rem 0 .3rem; letter-spacing: -.005em; }
 .card .cap { margin: 0 0 .9rem; color: var(--ink-2); font-size: 1.02rem; line-height: 1.45; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; padding: 0; list-style: none; font-family: var(--sans); font-size: .78rem; }
@@ -173,6 +174,7 @@ body { overflow: hidden; }
 .plan li.go:hover .w { color: var(--sign); }
 .plan li.go:focus-visible { outline: 3px solid var(--yellow); }
 .plan li.drv .w { color: var(--route); font-weight: 600; }
+.num.home { background: var(--ink); }
 .num { width: 22px; height: 22px; border-radius: 50%; background: var(--sign); color: #fff; font-size: .7rem; font-weight: 800; display: grid; place-items: center; }
 .way { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; font-family: var(--sans); font-size: .85rem; }
 .way li { display: flex; gap: .6rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; cursor: pointer; }
@@ -201,9 +203,9 @@ body { overflow: hidden; }
 
 /* overview card */
 .ov-hero { position: relative; color: #fff; }
-.ov-hero img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
+.ov-hero img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .ov-hero .in { position: absolute; inset: auto 0 0 0; padding: 3rem 1.25rem 1.1rem; background: linear-gradient(to top, rgba(10,16,22,.8), transparent); }
-.ov-hero h1 { font-family: var(--serif); font-weight: 600; font-size: 2rem; line-height: 1.05; margin: 0 0 .35rem; }
+.ov-hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 1.2rem + 1.4vw, 2.6rem); line-height: 1.05; margin: 0 0 .35rem; }
 .ov-hero p { margin: 0; font-family: var(--sans); font-size: .85rem; }
 .ov-hero .count { position: absolute; top: 12px; left: 12px; background: var(--sign); color: #fff; font-family: var(--sans); font-weight: 700; font-size: .8rem; padding: .35rem .7rem; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #fff, 0 0 0 1px var(--sign); }
 .ov-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; padding: 1rem 1.25rem .4rem; font-family: var(--sans); }
@@ -353,7 +355,7 @@ body { overflow: hidden; }
 .tabs { display: none; }
 
 /* ---------- laptop sizes ---------- */
-@media (max-width: 1180px) { :root { --panel-w: 400px; } .views button { padding: .45rem .6rem; font-size: .85rem; } }
+@media (max-width: 1180px) { .views button { padding: .45rem .6rem; font-size: .85rem; } }
 @media (max-width: 1000px) { .brand-text { display: none; } }
 
 /* ---------- phone and small tablet ---------- */
@@ -449,4 +451,11 @@ body { overflow: hidden; }
   .maplibregl-popup-content { max-width: 230px; font-size: .8rem; }
   .maplibregl-popup-content .pp-img { height: 70px; }
   .maplibregl-popup-content .pp-in { padding: .5rem .7rem .6rem; }
+}
+.stops { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); column-gap: .5rem; }
+.stops li + li { border-top: 0; }
+.stops li { border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .card .gsign { min-width: 13rem; }
+  .card.day .cp-track { aspect-ratio: 16 / 9.5; }
 }
