@@ -1,4 +1,4 @@
-/* Winter road trip page. Reads window.TRIP (data/trip.js). */
+/* Winter road trip, map-first. Reads window.TRIP (data/trip.js). */
 (function () {
   "use strict";
   const T = window.TRIP;
@@ -10,6 +10,7 @@
       if (v == null || v === false) continue;
       if (k === "class") el.className = v;
       else if (k === "html") el.innerHTML = v;
+      else if (k === "style") el.setAttribute("style", v);
       else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? "" : v);
     }
@@ -17,283 +18,576 @@
     return el;
   };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isNarrow = () => window.matchMedia("(max-width: 900px)").matches;
+  const isPhone = () => window.matchMedia("(max-width: 860px)").matches;
   const stopById = Object.fromEntries(T.stops.map(s => [s.id, s]));
   const placeIndex = {};
   T.stops.forEach(s => (s.places || []).forEach(p => { placeIndex[p.id] = Object.assign({ stop: s.id }, p); }));
-  const photo = id => T.credits[id] ? { id, ...T.credits[id] } : null;
+  const credit = id => T.credits[id] || null;
   const img = (id, size) => `img/${id}${size === "s" ? "-s" : ""}.jpg`;
+  const bg = (id, size) => id ? `background-image:url('${img(id, size || "s")}')` : null;
   const fmtMin = m => { const hh = Math.floor(m / 60), mm = Math.round(m % 60); return hh ? `${hh}h${mm ? String(mm).padStart(2, "0") : ""}` : `${mm} min`; };
   const dateObj = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const DOWL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const nice = iso => { const d = dateObj(iso); return `${DOWL[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`; };
   const short = iso => { const d = dateObj(iso); return `${MON[d.getMonth()]} ${d.getDate()}`; };
+  const withDow = iso => { const d = dateObj(iso); return `${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`; };
   const humanDate = v => (/^\d{4}-\d{2}-\d{2}$/.test(v || "") ? short(v) : v);
+  const t12 = s => {
+    const [H, M] = s.split(":").map(Number); const ap = H >= 12 && H < 24 ? "pm" : "am"; const hh = ((H + 11) % 12) + 1;
+    return `${hh}${M ? ":" + String(M).padStart(2, "0") : ""}${ap}`;
+  };
+  const firstClause = s => s.split("; ")[0];
+  const firstSentence = (s, max = 170) => {
+    if (!s) return "";
+    const m = s.match(/^.*?[.!?](\s|$)/); let out = (m ? m[0] : s).trim();
+    if (out.length > max) out = out.slice(0, max).replace(/\s+\S*$/, "") + "...";
+    return out;
+  };
+  const kindLabel = k => ({ sight: "Sight", food: "Food", drink: "Drinks", hotel: "Where to stay", event: "Event", walk: "Walk", park: "Park", shop: "Shopping" }[k] || "Place");
+  const wayLabel = k => ({ lunch: "Lunch", view: "Stop", gas: "Gas" }[k] || "Stop");
 
-  /* ---------------- hero, letter, countdown ---------------- */
-  function initTop() {
-    const hp = photo(T.hero.photo);
-    if (hp) { $("#hero-photo").alt = hp.alt || ""; $("#hero-credit").textContent = `Photo: ${hp.author}, ${hp.license}`; }
-    $("#letter").append(...T.letter.map(p => h("p", null, p)), h("p", { class: "letter-sig" }, T.signoff));
-    $("#asof").textContent = T.asof;
-    renderCountdown();
-  }
+  const N = T.days.length;
+  let cur = -1;           // 0 = overview, 1..N = day
+  let view = "map";
+
+  // per-day derived data
+  const dayPlaces = d => {
+    const seen = new Map();
+    (d.slots || []).forEach(sl => {
+      const p = sl.place && placeIndex[sl.place];
+      if (p && !seen.has(p.id)) seen.set(p.id, seen.size + 1);
+    });
+    return seen; // id -> number
+  };
+  const placeFirstDay = {};
+  T.days.forEach(d => (d.slots || []).forEach(sl => { if (sl.place && !(sl.place in placeFirstDay)) placeFirstDay[sl.place] = d.n; }));
+  const dayThumb = d => d.photos[0] || stopById[d.stop].photo;
+  const isStar = d => (d.tags || []).some(t => ["xmas", "nye", "disney"].includes(t));
+
   function today() {
     const q = new URLSearchParams(location.search).get("today");
     const d = q ? dateObj(q) : new Date();
     return new Date(d.getFullYear(), d.getMonth(), d.getDate());
   }
-  function renderCountdown() {
-    const now = today(), start = dateObj(T.start), end = dateObj(T.end);
-    const days = Math.round((start - now) / 864e5);
-    const box = $("#countdown");
-    let tab, big, small;
-    if (days > 0) {
-      tab = "Countdown"; big = days === 1 ? "Tomorrow: LAX" : `${days} days to go`;
-      small = `You land at LAX on ${nice(T.start)}, around 9pm`;
-    } else if (now <= end) {
-      const n = Math.round((now - start) / 864e5);
-      const day = T.days[n];
-      tab = `Day ${n + 1} of ${T.days.length}`; big = `Today: ${stopById[day.stop].name}`;
-      small = day.title;
-    } else {
-      tab = "Done"; big = "We did it"; small = `${T.stats.miles.toLocaleString()} miles, ${T.days.length} days`;
-    }
-    box.innerHTML = "";
-    const sign = h("a", { class: "gsign", href: days > 0 ? "#calendar" : `#day-${Math.min(T.days.length, Math.max(1, Math.round((now - start) / 864e5) + 1))}`, style: "text-decoration:none" },
-      h("span", { class: "tab" }, tab), h("span", { class: "big" }, big), h("span", { class: "small" }, small));
-    box.append(sign);
-  }
 
-  /* ---------------- strip map + stats ---------------- */
-  function initStrip() {
-    const strip = $("#strip");
-    T.strip.forEach(item => {
-      const s = stopById[item.stop];
-      const nights = h("span", { class: "strip-nights", "aria-hidden": "true" },
-        Array.from({ length: item.nights }, (_, i) => h("i", { class: (item.star || []).includes(i) ? "star" : null })));
-      const b = h("button", {
-        class: `strip-stop ${item.big ? "big" : ""} ${item.fly ? "fly" : ""}`, role: "listitem", type: "button",
-        onclick: () => goDay(item.day),
-        "aria-label": `${s.name}, ${item.meta}. Go to day ${item.day}.`
-      }, h("span", { class: "strip-dot" }), h("span", { class: "strip-name" }, item.label || s.name),
-        h("span", { class: "strip-meta" }, item.meta), nights);
-      strip.append(b);
-    });
-    const st = T.stats;
-    $("#glance-stats").append(
-      ...[[st.days, "days"], [st.nights, "nights away"], [st.miles.toLocaleString(), "miles of driving"], [st.hours, "hours at the wheel"], [st.states, "states plus DC"], [st.flights, "flights each"]]
-        .map(([v, l]) => h("div", null, h("b", null, String(v)), h("span", null, l))));
-  }
-
-  /* ---------------- calendar ---------------- */
-  function initCalendar() {
-    const cal = $("#cal");
-    DOW.forEach(d => cal.append(h("div", { class: "cal-dow", "aria-hidden": "true" }, d)));
-    const first = dateObj(T.days[0].date).getDay();
-    for (let i = 0; i < first; i++) cal.append(h("div", { class: "cal-cell blank", "aria-hidden": "true" }));
-    const tnow = today();
+  /* ================= rail of days ================= */
+  function initRail() {
+    const rail = $("#rail");
+    rail.append(h("div", { class: "rg" }, h("span", { class: "rg-name", "aria-hidden": "true" }, "Trip"),
+      h("div", { class: "rg-days" }, h("button", { type: "button", class: "rd rd-over", "data-n": 0, onclick: () => go(0), "aria-label": "Trip overview" }, h("span", null, "Overview")))));
+    let group = null, last = null;
     T.days.forEach(d => {
-      const dt = dateObj(d.date), s = stopById[d.stop];
-      const cls = ["cal-cell"];
-      if (d.drive) cls.push("drive");
-      if (d.fly) cls.push("fly");
-      if ((d.tags || []).some(t => ["xmas", "nye", "disney"].includes(t))) cls.push("special");
-      if (+dt === +tnow) cls.push("today");
-      cal.append(h("button", {
-        class: cls.join(" "), type: "button", onclick: () => goDay(d.n),
-        "aria-label": `${nice(d.date)}: ${s.name}. ${d.title}`
-      },
-        h("span", { class: "d" }, `${dt.getDate()} `, h("small", null, dt.getDate() === 1 || d.n === 1 ? MON[dt.getMonth()] : "")),
-        h("span", { class: "where" }, d.calWhere || s.short || s.name),
-        h("span", { class: "ab", "aria-hidden": "true" }, d.calAb || s.abbr || s.short),
-        h("span", { class: "what" }, d.calWhat || "")));
-    });
-    $("#cal-key").append(
-      h("span", null, h("i", { class: "k-drive" }), "Driving day"),
-      h("span", null, h("i", { class: "k-fly" }), "Flying day"),
-      h("span", null, h("i", { class: "k-star" }), "Disneyland, Christmas or New Year"));
-  }
-
-  /* ---------------- story steps ---------------- */
-  const steps = [];   // {el, type:'chapter'|'day', stop, day}
-  function initStory() {
-    const box = $("#steps");
-    let lastStop = null;
-    T.days.forEach(d => {
-      if (d.stop !== lastStop && !d.noChapter) {
+      if (d.stop !== last) {
         const s = stopById[d.stop];
-        const ch = renderChapter(s);
-        box.append(ch.opener, ch.guide);
-        steps.push({ el: ch.opener, type: "chapter", stop: s.id, day: d.n });
-        steps.push({ el: ch.guide, type: "guide", stop: s.id, day: d.n });
+        const days = h("div", { class: "rg-days" });
+        group = h("div", { class: "rg" }, h("button", { type: "button", class: "rg-name", onclick: () => go(d.n) }, s.short), days);
+        rail.append(group); last = d.stop;
       }
-      lastStop = d.stop;
-      const el = renderDay(d);
-      box.append(el);
-      steps.push({ el, type: "day", stop: d.stop, day: d.n, d });
+      const cls = ["rd"]; if (d.drive) cls.push("drive"); if (d.fly) cls.push("fly"); if (isStar(d)) cls.push("star");
+      const dt = dateObj(d.date);
+      $(".rg-days", group).append(h("button", {
+        type: "button", class: cls.join(" "), "data-n": d.n, style: bg(dayThumb(d)), onclick: () => go(d.n),
+        "aria-label": `Day ${d.n}, ${withDow(d.date)}: ${d.title}`
+      }, h("span", null, h("b", null, String(dt.getDate())), MON[dt.getMonth()])));
+    });
+  }
+  function updateRail() {
+    $$("#rail [data-n]").forEach(b => { const on = +b.dataset.n === cur; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    const on = $(`#rail [data-n="${cur}"]`);
+    if (on) {
+      const rail = $("#rail"), r = on.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+      const target = rail.scrollLeft + (r.left - rr.left) - rr.width / 2 + r.width / 2;
+      rail.scrollTo({ left: target, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+
+  /* ================= photo carousel ================= */
+  function carousel(ids, list) {
+    ids = ids.filter(credit);
+    if (!ids.length) return null;
+    const track = h("div", { class: "cp-track" });
+    const dots = h("div", { class: "cp-dots", "aria-hidden": "true" }, ids.map((_, i) => h("i", { class: i === 0 ? "on" : null })));
+    ids.forEach((id, i) => {
+      const c = credit(id);
+      track.append(h("button", { type: "button", onclick: () => openLb(list || ids, (list || ids).indexOf(id)), "aria-label": `Enlarge photo: ${c.alt || ""}` },
+        h("img", { src: img(id), alt: c.alt || "", loading: i ? "lazy" : null, decoding: "async" }),
+        h("span", { class: "cp-cap" }, c.alt || "")));
+    });
+    const wrap = h("div", { class: "car-photos" }, track, ids.length > 1 ? dots : null);
+    if (ids.length > 1) {
+      const step = dir => track.scrollBy({ left: dir * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+      wrap.append(h("button", { type: "button", class: "cp-arrow l", "aria-label": "Previous photo", onclick: () => step(-1) }, "‹"),
+        h("button", { type: "button", class: "cp-arrow r", "aria-label": "Next photo", onclick: () => step(1) }, "›"));
+      track.addEventListener("scroll", () => {
+        const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        $$("i", dots).forEach((d, k) => d.classList.toggle("on", k === i));
+      }, { passive: true });
+    }
+    return wrap;
+  }
+
+  /* ================= panel: overview ================= */
+  function renderOverview() {
+    const p = $("#panel"); p.innerHTML = "";
+    const now = today(), start = dateObj(T.start), end = dateObj(T.end);
+    const left = Math.round((start - now) / 864e5);
+    let count = null;
+    if (left > 1) count = `${left} days to go`;
+    else if (left === 1) count = "Starts tomorrow";
+    else if (now <= end) count = `Today is day ${Math.round((now - start) / 864e5) + 1}`;
+    const hc = credit(T.hero.photo);
+    p.append(h("div", { class: "card" },
+      h("div", { class: "ov-hero" },
+        hc ? h("img", { src: img(T.hero.photo), alt: hc.alt || "" }) : null,
+        count ? h("span", { class: "count" }, count) : null,
+        h("div", { class: "in" }, h("h1", null, "New Orleans to Boston, the long way round"),
+          h("p", null, `December 18 to January 9: LA first, then ${T.stats.miles.toLocaleString()} miles by car`))),
+      h("div", { class: "ov-stats" },
+        [[T.stats.days, "days"], [T.stats.miles.toLocaleString(), "miles"], [T.stops.length, "stops"], [`${T.stats.states}+DC`, "states"]]
+          .map(([v, l]) => h("div", null, h("b", null, String(v)), h("span", null, l)))),
+      h("p", { class: "ov-help" }, "Pick a stop, tap a day in the strip, or tap a photo pin on the map."),
+      h("ol", { class: "stops" }, T.stops.map((s, i) => {
+        const nd = T.days.filter(d => d.stop === s.id).length;
+        const nights = s.id === "boston" ? nd - 1 : nd;
+        return h("li", null, h("button", { type: "button", onclick: () => go(s.firstDay) },
+          h("span", { class: "ix" }, String(i + 1)),
+          h("img", { src: img(s.photo, "s"), alt: "", loading: "lazy" }),
+          h("span", null, h("b", null, s.short), h("span", { class: "m" }, `${short(T.days[s.firstDay - 1].date)}, ${nights} night${nights === 1 ? "" : "s"}`), h("span", { class: "tg" }, s.tag))));
+      }))));
+  }
+
+  /* ================= panel: one day ================= */
+  function renderDay(d) {
+    const p = $("#panel"); p.innerHTML = "";
+    const s = stopById[d.stop];
+    const nums = dayPlaces(d);
+    const allPhotos = d.photos.length ? d.photos : [s.photo];
+    const head = h("div", { class: "card-head" });
+    const body = h("div", { class: "card-body" });
+    const card = h("article", { class: "card day", "aria-label": `Day ${d.n}` }, carousel(allPhotos), head, body);
+
+    // sign
+    let sign;
+    if (d.drive) {
+      sign = h("div", { class: "gsign" }, h("span", { class: "tab" }, `Day ${d.n}, ${withDow(d.date)}`),
+        h("span", { class: "row" }, h("span", { class: "big" }, d.drive.to.replace(/^the /, "")), h("span", { class: "mi" }, `${Math.round(d.drive.mi)} mi`)),
+        h("span", { class: "small" }, `From ${d.drive.from}, ${fmtMin(d.drive.lo)} to ${fmtMin(Math.round(d.drive.hi / 5) * 5)} at the wheel`));
+    } else {
+      sign = h("div", { class: "gsign" }, h("span", { class: "tab" }, `Day ${d.n}, ${withDow(d.date)}`),
+        h("span", { class: "big" }, d.fly ? "New Orleans" : s.short),
+        h("span", { class: "small" }, d.fly ? "By air from LAX" : (d.sign && d.sign.small) || s.tag));
+    }
+    head.append(sign, h("h2", null, d.title), d.cap ? h("p", { class: "cap" }, d.cap) : null);
+
+    // chips: weather, sunset, tonight
+    const sun = Sun.sunTimes(d.date, s.lat, s.lon, s.tz);
+    const chips = h("ul", { class: "chips" },
+      h("li", null, `${d.wx.hi}° / ${d.wx.lo}°F`),
+      h("li", null, `Sunset ${Sun.fmt(sun.set)}`));
+    if (d.stay) chips.append(h("li", null, `Tonight: ${d.stay.name}`, d.stay.status === "tobook" ? h("span", { class: "tobook" }, "To book") : null, d.stay.status === "booked" ? h("span", { class: "booked" }, "Booked") : null));
+    else chips.append(h("li", null, "Flights home tonight"));
+    body.append(chips);
+    if (d.warn) body.append(h("p", { class: "warn" }, d.warn));
+
+    // on the way
+    if (d.drive && d.drive.stops && d.drive.stops.length) {
+      const near = x => [...nums.keys()].map(id => placeIndex[id]).find(p => Math.abs(p.lon - x.lon) < 0.01 && Math.abs(p.lat - x.lat) < 0.01);
+      body.append(h("h3", { class: "sec-h" }, "On the way"),
+        h("ul", { class: "way" }, d.drive.stops.map((x, k) => near(x) ? h("li", { tabindex: "0", role: "button", onclick: () => focusPlace(near(x).id), onkeydown: e => { if (e.key === "Enter") focusPlace(near(x).id); } },
+          h("span", { class: `k kd-${x.kind || "stop"}` }, wayLabel(x.kind)), h("span", null, x.name.split(",")[0].replace(/ \(alternative\)/, " (or)")), h("span", { class: "num" }, String(nums.get(near(x).id)))) : h("li", { tabindex: "0", role: "button", onclick: () => focusWay(k), onkeydown: e => { if (e.key === "Enter") focusWay(k); } },
+          h("span", { class: `k kd-${x.kind || "stop"}` }, wayLabel(x.kind)), h("span", null, x.name.split(",")[0].replace(/ \(alternative\)/, " (or)"))))));
+    }
+
+    // plan
+    body.append(h("h3", { class: "sec-h" }, "The plan"));
+    const ol = h("ol", { class: "plan" });
+    (d.slots || []).forEach(sl => {
+      const pl = sl.place && placeIndex[sl.place];
+      const n = pl ? nums.get(pl.id) : null;
+      const isDrive = /^Drive\b|^Morning flight/.test(sl.what);
+      const li = h("li", { class: `${pl ? "go" : ""} ${isDrive ? "drv" : ""}`, title: sl.what + (sl.note ? `. ${sl.note}` : "") },
+        h("span", { class: "t" }, t12(sl.time)),
+        h("span", { class: "w" }, firstClause(sl.what)),
+        n ? h("span", { class: "num", "aria-hidden": "true" }, String(n)) : h("span"));
+      if (pl) {
+        li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", `${t12(sl.time)}: ${firstClause(sl.what)}. Show on the map.`);
+        li.onclick = () => focusPlace(pl.id); li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); focusPlace(pl.id); } };
+      }
+      ol.append(li);
+    });
+    body.append(ol);
+
+    // book ahead
+    const book = [...nums.keys()].map(id => placeIndex[id]).filter(p => p.book && p.book !== "none" && p.book_by);
+    if (book.length) {
+      body.append(h("h3", { class: "sec-h" }, "Book ahead"),
+        h("ul", { class: "chips" }, book.map(p => h("li", null, h("span", { class: "tobook" }, "To book"), `${p.name.split(" (")[0]}, by ${humanDate(p.book_by)}`))));
+    }
+
+    // about the stop, folded
+    const more = h("details", { class: "more" }, h("summary", null, `More about ${s.short}`));
+    if (s.facts && s.facts.length) more.append(h("ul", null, s.facts.slice(0, 3).map(f => h("li", null, f))));
+    const groups = [["Sights", p => ["sight", "walk", "park", "event", "shop"].includes(p.kind)], ["Food and drink", p => ["food", "drink"].includes(p.kind)], ["Where to stay", p => p.kind === "hotel"]];
+    groups.forEach(([label, f]) => {
+      const ps = s.places.filter(f);
+      if (!ps.length) return;
+      more.append(h("h4", null, label), h("ul", { class: "pl" }, ps.map(p => h("li", null, h("button", { type: "button", onclick: () => focusPlace(p.id, true) }, p.name.split(" (")[0])))));
+    });
+    body.append(more);
+
+    // pager
+    const prev = T.days[d.n - 2], next = T.days[d.n];
+    body.append(h("div", { class: "pager" },
+      h("button", { type: "button", onclick: () => go(d.n - 1) }, h("span", null, prev ? `Day ${prev.n}, ${short(prev.date)}` : "Back to"), h("b", null, prev ? stopById[prev.stop].short : "Overview")),
+      h("button", { type: "button", class: "nx", disabled: !next ? true : null, onclick: () => go(d.n + 1) }, h("span", null, next ? `Day ${next.n}, ${short(next.date)}` : ""), h("b", null, next ? stopById[next.stop].short : ""))));
+    p.append(card);
+  }
+
+  /* ================= navigation ================= */
+  function go(n, opts = {}) {
+    n = Math.max(0, Math.min(N, n));
+    if (view !== "map") closeView(true);
+    if (n === cur && !opts.force) { if (exploreMode) setExplore(false); return; }
+    cur = n;
+    if (n === 0) renderOverview(); else renderDay(T.days[n - 1]);
+    $("#panel").scrollTop = 0;
+    if ($("#app").classList.contains("compact")) { $("#app").classList.remove("compact"); if (map) setTimeout(() => map.resize(), 30); }
+    updateRail(); updateBar();
+    if (!opts.noHash) history.replaceState(null, "", n ? `#day-${n}` : "#overview");
+    if (exploreMode) setExplore(false); else applyMap();
+  }
+  window.goDay = n => go(n);
+  function updateBar() {
+    $("#dn-cur").textContent = cur ? `Day ${cur}, ${short(T.days[cur - 1].date)}: ${stopById[T.days[cur - 1].stop].short}` : "Overview";
+    $("#dn-prev").disabled = cur === 0; $("#dn-next").disabled = cur === N;
+  }
+  function initNav() {
+    $("#brand").onclick = () => go(0);
+    $("#dn-prev").onclick = () => go(cur - 1);
+    $("#dn-next").onclick = () => go(cur + 1);
+    $$("[data-view]").forEach(b => b.addEventListener("click", () => b.dataset.view === "map" ? closeView() : openView(b.dataset.view)));
+    $$(".view .back").forEach(b => { b.onclick = () => closeView(); });
+    document.addEventListener("keydown", e => {
+      if (!$("#lightbox").hidden || e.altKey || e.metaKey || e.ctrlKey) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      if (e.key === "Escape" && view !== "map") { closeView(); return; }
+      if (view !== "map") return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+    });
+    // phone: shrink the map while reading a long day
+    const panel = $("#panel"), app = $("#app");
+    panel.addEventListener("scroll", () => {
+      if (!isPhone()) return;
+      const c = app.classList.contains("compact");
+      if (!c && panel.scrollTop > 90 && panel.scrollHeight - panel.clientHeight > 320) { app.classList.add("compact"); if (map) setTimeout(() => map.resize(), 30); }
+      else if (c && panel.scrollTop < 4) { app.classList.remove("compact"); if (map) setTimeout(() => map.resize(), 30); }
+    }, { passive: true });
+    window.addEventListener("hashchange", route);
+    window.addEventListener("popstate", route);
+  }
+  const VIEWS = ["calendar", "photos", "numbers", "budget", "book"];
+  let chartsDone = false;
+  function openView(name) {
+    if (!VIEWS.includes(name)) return;
+    VIEWS.forEach(v => { $(`#view-${v}`).hidden = v !== name; });
+    view = name;
+    $$("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === name));
+    if (name === "numbers" && !chartsDone && window.Charts) { chartsDone = true; requestAnimationFrame(() => Charts.render(T)); }
+    $(`#view-${name}`).scrollTop = 0;
+    if (location.hash !== `#${name}`) history.pushState(null, "", `#${name}`);
+    const h1 = $(`#view-${name} h1`); h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true });
+  }
+  function closeView(silent) {
+    VIEWS.forEach(v => { $(`#view-${v}`).hidden = true; });
+    view = "map";
+    $$("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === "map"));
+    if (!silent) history.replaceState(null, "", cur ? `#day-${cur}` : "#overview");
+    if (map) setTimeout(() => map.resize(), 0);
+  }
+  function route() {
+    const hsh = location.hash.slice(1);
+    if (VIEWS.includes(hsh)) { if (cur < 0) go(startDay(), { noHash: true }); openView(hsh); return; }
+    const m = hsh.match(/^day-(\d+)$/);
+    if (view !== "map") closeView(true);
+    if (m) go(+m[1], { noHash: true });
+    else if (hsh === "overview") go(0, { noHash: true });
+    else if (cur < 0) go(startDay(), { noHash: true });
+  }
+  function startDay() {
+    const now = today(), start = dateObj(T.start), end = dateObj(T.end);
+    return now >= start && now <= end ? Math.round((now - start) / 864e5) + 1 : 0;
+  }
+
+  /* ================= map ================= */
+  let map = null, mapReady = false, exploreMode = false;
+  const legGeo = {};
+  const stopMarkers = {};      // id -> {m, el}
+  let dayMarkers = [];         // numbered + waypoint markers for the current day
+  const exploreMarkers = [];   // all places
+  let carMarker = null, anim = 0;
+  const exploreKinds = { sights: true, food: true, hotels: true, events: true };
+  const kindGroup = k => (["food", "drink"].includes(k) ? "food" : k === "hotel" ? "hotels" : k === "event" ? "events" : "sights");
+
+  const fc = feats => ({ type: "FeatureCollection", features: feats });
+  const line = (coords, props) => ({ type: "Feature", properties: props || {}, geometry: { type: "LineString", coordinates: coords } });
+  function arc(a, b, n = 64) {
+    const out = [];
+    for (let i = 0; i <= n; i++) { const t = i / n; out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + Math.sin(Math.PI * t) * 3.2]); }
+    return out;
+  }
+  const bbox = pts => {
+    let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
+    pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+    return [[x0, y0], [x1, y1]];
+  };
+  const pad = () => isPhone() ? { top: 52, bottom: 40, left: 30, right: 30 } : { top: 70, bottom: 50, left: 60, right: 60 };
+
+  function initMap() {
+    if (!window.maplibregl) { $("#map-fallback").hidden = false; return; }
+    T.routes.features.forEach(f => { legGeo[f.properties.id] = f.geometry.coordinates; });
+    try {
+      map = new maplibregl.Map({
+        container: "map", style: "https://tiles.openfreemap.org/styles/positron",
+        bounds: T.mapBounds, fitBoundsOptions: { padding: 30 },
+        attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false
+      });
+    } catch (e) { $("#map-fallback").hidden = false; return; }
+    map.touchZoomRotate.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+    map.on("load", () => {
+      tintBasemap();
+      const at = $(".maplibregl-ctrl-attrib"); if (at) at.classList.remove("maplibregl-compact-show");
+      map.addSource("legs-all", { type: "geojson", data: T.routes });
+      map.addSource("flight", { type: "geojson", data: fc([line(arc(T.flight.from, T.flight.to))]) });
+      map.addSource("done", { type: "geojson", data: fc([]) });
+      map.addSource("current", { type: "geojson", data: fc([]) });
+      map.addLayer({ id: "flight", type: "line", source: "flight", paint: { "line-color": "#5E6A72", "line-width": 1.8, "line-dasharray": [2, 2.5] } });
+      map.addLayer({ id: "legs-casing", type: "line", source: "legs-all", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 7, "line-opacity": .9 } });
+      map.addLayer({ id: "legs-all", type: "line", source: "legs-all", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#9DB3D1", "line-width": 3.5 } });
+      map.addLayer({ id: "done", type: "line", source: "done", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#5F84B8", "line-width": 4 } });
+      map.addLayer({ id: "current", type: "line", source: "current", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#2F5E9E", "line-width": 6 } });
+      addStopMarkers();
+      const carEl = h("div", { class: "car", html: `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#F2B705" stroke="#17212B" stroke-width="2"/><path d="M15 7l5 13-5-3-5 3z" fill="#17212B"/></svg>` });
+      carMarker = new maplibregl.Marker({ element: carEl, rotationAlignment: "map" }).setLngLat(T.mapStart);
+      mapReady = true;
+      if (exploreMode) setExplore(true); else applyMap(true);
+    });
+  }
+  function tintBasemap() {
+    const set = (id, prop, val) => { if (map.getLayer(id)) try { map.setPaintProperty(id, prop, val); } catch (e) { /* no such paint */ } };
+    set("background", "background-color", "#F3F4F0");
+    set("water", "fill-color", "#CFDCE6");
+    map.getStyle().layers.forEach(l => {
+      if (l.type === "fill" && /park|wood|forest|grass/.test(l.id)) set(l.id, "fill-color", "#DCE6DA");
+      if (l.type === "symbol" && /poi/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    });
+  }
+  function addStopMarkers() {
+    T.stops.forEach(s => {
+      const el = h("button", { class: "pm", type: "button", style: bg(s.photo), "aria-label": `${s.short}: open day ${s.firstDay}`, onclick: e => { e.stopPropagation(); go(s.firstDay); } },
+        h("span", { class: "pm-lab" }, s.short));
+      const m = new maplibregl.Marker({ element: el }).setLngLat([s.lon, s.lat]).addTo(map);
+      stopMarkers[s.id] = { m, el };
+    });
+  }
+  function clearDayMarkers() { dayMarkers.forEach(o => o.m.remove()); dayMarkers = []; }
+  function popupFor(p, extra) {
+    const fd = placeFirstDay[p.id];
+    return h("div", null,
+      p.photo ? h("img", { class: "pp-img", src: img(p.photo, "s"), alt: "" }) : null,
+      h("div", { class: "pp-in" },
+        h("b", null, p.name),
+        h("span", { class: "pk" }, (extra || kindLabel(p.kind)) + (p.cost ? `, ${p.cost}` : "")),
+        h("div", null, firstSentence(p.desc)),
+        fd && fd !== cur ? h("button", { type: "button", class: "pp-go", onclick: () => go(fd) }, `Open day ${fd}`) : null,
+        p.url ? h("a", { href: p.url, target: "_blank", rel: "noopener" }, "Website") : null));
+  }
+  function setDone(n) {
+    const feats = [];
+    T.days.forEach(d => { if (d.n < n && d.drive) d.drive.legs.forEach(id => feats.push(line(legGeo[id]))); });
+    map.getSource("done").setData(fc(feats));
+  }
+  function stopMarkerState(d) {
+    T.stops.forEach(s => {
+      const o = stopMarkers[s.id]; if (!o) return;
+      const el = o.el;
+      el.classList.remove("cur", "small", "past");
+      el.style.display = "";
+      if (!d) return;
+      const here = s.id === d.stop;
+      const prev = T.days[d.n - 2];
+      const from = d.drive && prev && prev.stop === s.id;
+      if (here && !d.drive && !d.fly) { el.style.display = "none"; return; }
+      if (here) el.classList.add("cur");
+      else if (!from) el.classList.add("small");
+      if (s.firstDay < d.n && !here) el.classList.add("past");
+    });
+  }
+  function applyMap(instant) {
+    if (!mapReady || cur < 0) return;
+    cancelAnimationFrame(anim);
+    clearDayMarkers();
+    $("#map-key").classList.toggle("hide", cur === 0);
+    const dur = reduceMotion || instant ? 0 : 1400;
+    if (cur === 0) {
+      stopMarkerState(null);
+      setDone(0); map.getSource("current").setData(fc([])); carMarker.remove();
+      map.fitBounds(T.mapBounds, { padding: isPhone() ? 10 : 40, duration: dur });
+      return;
+    }
+    const d = T.days[cur - 1], s = stopById[d.stop];
+    stopMarkerState(d);
+    setDone(d.n);
+    // numbered places
+    const nums = dayPlaces(d), pts = [];
+    nums.forEach((n, id) => {
+      const p = placeIndex[id];
+      const el = h("button", { type: "button", class: "nm", "aria-label": `${n}: ${p.name}` }, String(n));
+      const popup = new maplibregl.Popup({ offset: 16, maxWidth: "260px" }).setDOMContent(popupFor(p));
+      const m = new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).setPopup(popup).addTo(map);
+      dayMarkers.push({ m, el, id }); pts.push([p.lon, p.lat]);
+    });
+    // drive: route, waypoints, car
+    let routeCoords = null;
+    if (d.drive) {
+      routeCoords = d.drive.legs.flatMap(id => legGeo[id]);
+      map.getSource("current").setData(fc([line(routeCoords)]));
+      (d.drive.stops || []).forEach((x, k) => {
+        if (x.lat == null) return;
+        if (pts.some(([lo, la]) => Math.abs(lo - x.lon) < 0.01 && Math.abs(la - x.lat) < 0.01)) return; // already a numbered stop
+        const el = h("button", { type: "button", class: `nm wp kd-${x.kind || "stop"}`, "aria-label": `On the way: ${x.name}` });
+        const photo = /Pepe|Sally/.test(x.name) ? "newhaven-pizza" : /Yale/.test(x.name) ? "newhaven-yale" : /Abingdon/.test(x.name) ? "abingdon-martha" : null;
+        const popup = new maplibregl.Popup({ offset: 14, maxWidth: "260px" }).setDOMContent(popupFor({ id: `wp-${k}`, name: x.name.split(",")[0], desc: x.desc, kind: x.kind, photo }, `On the way: ${wayLabel(x.kind).toLowerCase()}`));
+        const m = new maplibregl.Marker({ element: el }).setLngLat([x.lon, x.lat]).setPopup(popup).addTo(map);
+        dayMarkers.push({ m, el, id: `wp-${k}` });
+      });
+    } else map.getSource("current").setData(fc([]));
+
+    if (d.drive) {
+      map.fitBounds(bbox(routeCoords.concat(pts)), { padding: pad(), duration: dur, maxZoom: 10 });
+      const run = () => animateCar(routeCoords);
+      if (dur) map.once("moveend", run); else run();
+    } else if (d.fly) {
+      carMarker.remove();
+      map.fitBounds(bbox([T.flight.from, T.flight.to].concat(pts)), { padding: pad(), duration: dur });
+    } else {
+      carMarker.remove();
+      if (pts.length > 1) map.fitBounds(bbox(pts), { padding: pad(), duration: dur, maxZoom: 14 });
+      else map.flyTo({ center: pts[0] || [s.lon, s.lat], zoom: Math.min(s.zoom || 12, 13), duration: dur, essential: true });
+    }
+  }
+  function animateCar(coords) {
+    if (!coords || coords.length < 2) return;
+    carMarker.setLngLat(coords[0]).addTo(map);
+    if (reduceMotion) { carMarker.setLngLat(coords[coords.length - 1]); return; }
+    const cum = [0];
+    for (let i = 1; i < coords.length; i++) cum.push(cum[i - 1] + Math.hypot(coords[i][0] - coords[i - 1][0], coords[i][1] - coords[i - 1][1]));
+    const total = cum[cum.length - 1], ms = 2600, t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const target = e * total; let i = 1; while (i < cum.length - 1 && cum[i] < target) i++;
+      const a = coords[i - 1], b = coords[i], f = (target - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1);
+      carMarker.setLngLat([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+      carMarker.setRotation(Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI);
+      if (t < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+  const popOffset = () => [0, Math.round($("#map").clientHeight * (isPhone() ? 0.3 : 0.18))];
+  function openOnly(o) {
+    dayMarkers.forEach(x => { x.el.classList.toggle("hl", x === o); const pp = x.m.getPopup(); if (pp && pp.isOpen() && x !== o) pp.remove(); });
+    if (!o.m.getPopup().isOpen()) { o.m.getPopup().options.anchor = "bottom"; o.m.togglePopup(); }
+  }
+  function expandMap() { if ($("#app").classList.contains("compact")) { $("#app").classList.remove("compact"); map.resize(); } }
+  function focusPlace(id, zoomIn) {
+    const p = placeIndex[id]; if (!p || !mapReady) return;
+    expandMap();
+    if (exploreMode) setExplore(false);
+    let o = dayMarkers.find(x => x.id === id);
+    if (!o) { // a place outside today's plan: add a temporary marker
+      const el = h("button", { type: "button", class: "nm", "aria-label": p.name }, "•");
+      const m = new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).setPopup(new maplibregl.Popup({ offset: 16, maxWidth: "260px" }).setDOMContent(popupFor(p))).addTo(map);
+      o = { m, el, id }; dayMarkers.push(o);
+    }
+    cancelAnimationFrame(anim);
+    map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), zoomIn ? 14 : 13), offset: popOffset(), duration: reduceMotion ? 0 : 900, essential: true });
+    openOnly(o);
+  }
+  function focusWay(k) {
+    const o = dayMarkers.find(x => x.id === `wp-${k}`); if (!o) return;
+    expandMap();
+    cancelAnimationFrame(anim);
+    map.flyTo({ center: o.m.getLngLat(), zoom: 12, offset: popOffset(), duration: reduceMotion ? 0 : 900, essential: true });
+    openOnly(o);
+  }
+
+  /* explore: every place on the trip */
+  function initMapTools() {
+    $("#map-whole").onclick = () => { if (exploreMode) setExplore(false); if (map) { cancelAnimationFrame(anim); map.fitBounds(T.mapBounds, { padding: 30, duration: reduceMotion ? 0 : 1200 }); } };
+    $("#map-explore").onclick = () => setExplore(!exploreMode);
+    const f = $("#explore-filter");
+    [["sights", "Sights", "var(--route)"], ["food", "Food", "var(--warm)"], ["hotels", "Hotels", "var(--ink)"], ["events", "Events", "var(--yellow)"]].forEach(([k, label, col]) => {
+      f.append(h("button", { type: "button", "aria-pressed": "true", onclick: e => { exploreKinds[k] = !exploreKinds[k]; e.currentTarget.setAttribute("aria-pressed", String(exploreKinds[k])); showExplore(); } },
+        h("i", { style: `background:${col}` }), label));
+    });
+  }
+  function setExplore(on) {
+    exploreMode = on;
+    $("#map-explore").setAttribute("aria-pressed", String(on));
+    $("#map-explore").textContent = on ? "Back to the day" : "All places";
+    $("#explore-filter").hidden = !on;
+    $("#map-key").classList.toggle("hide", on || cur === 0);
+    if (!mapReady) return;
+    if (on) {
+      cancelAnimationFrame(anim); clearDayMarkers(); carMarker.remove();
+      if (!exploreMarkers.length) Object.values(placeIndex).forEach(p => {
+        const el = h("button", { class: `mk ${["food", "drink"].includes(p.kind) ? "food" : p.kind === "hotel" ? "hotel" : p.kind === "event" ? "event" : ""}`, type: "button", "aria-label": p.name });
+        const m = new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).setPopup(new maplibregl.Popup({ offset: 10, maxWidth: "260px" }).setDOMContent(popupFor(p)));
+        exploreMarkers.push({ m, p, on: false });
+      });
+      showExplore();
+      T.stops.forEach(s => { const o = stopMarkers[s.id]; o.el.style.display = ""; o.el.classList.remove("cur", "past"); o.el.classList.add("small"); });
+      const s = cur > 0 ? stopById[T.days[cur - 1].stop] : null;
+      if (s) map.fitBounds(bbox(s.places.map(p => [p.lon, p.lat])), { padding: pad(), duration: reduceMotion ? 0 : 1000, maxZoom: 13 });
+    } else {
+      exploreMarkers.forEach(o => { if (o.on) { o.m.remove(); o.on = false; } });
+      applyMap();
+    }
+  }
+  function showExplore() {
+    exploreMarkers.forEach(o => {
+      const want = exploreKinds[kindGroup(o.p.kind)];
+      if (want && !o.on) { o.m.addTo(map); o.on = true; }
+      if (!want && o.on) { o.m.remove(); o.on = false; }
     });
   }
 
-  function renderChapter(s) {
-    const p = photo(s.photo);
-    const opener = h("section", { class: "chapter", id: `stop-${s.id}`, "aria-labelledby": `h-${s.id}` },
-      p ? h("img", { src: img(s.photo), alt: p.alt || "", loading: "lazy" }) : null,
-      p ? h("span", { class: "chapter-credit" }, `${p.author}, ${p.license}`) : null,
-      h("div", { class: "chapter-text" },
-        h("h3", { id: `h-${s.id}` }, s.name),
-        h("p", { class: "when" }, s.when),
-        h("p", { class: "sum" }, s.summary)));
-    const guide = h("div", { class: "cityguide-wrap" });
-    const g = h("div", { class: "cityguide" });
-    if (s.facts && s.facts.length) g.append(h("ul", { class: "facts" }, s.facts.map(f => h("li", null, f))));
-    const tabs = [];
-    const placesSight = (s.places || []).filter(p => !["food", "drink", "hotel"].includes(p.kind));
-    if (placesSight.length) tabs.push(["Places", () => listPlaces(placesSight)]);
-    if (s.food && s.food.length) tabs.push(["Food", () => listFood(s)]);
-    if (s.hotels && s.hotels.length) tabs.push(["Where to stay", () => listHotels(s)]);
-    const tips = (s.tips || []).concat([]);
-    if (tips.length || (s.warnings || []).length) tabs.push(["Tips", () => h("div", null, (s.warnings || []).map(w => h("span", { class: "warn" }, w)), h("ul", null, tips.map(t => h("li", null, h("span", { class: "ds" }, t)))))]);
-    if (tabs.length) {
-      const bar = h("div", { class: "tabs", role: "tablist", "aria-label": `${s.name} guide` });
-      const panel = h("div", { class: "tab-panel", role: "tabpanel", id: `tp-${s.id}` });
-      tabs.forEach(([label, fn], i) => {
-        const b = h("button", { class: "tab-btn", role: "tab", type: "button", "aria-selected": i === 0 ? "true" : "false", "aria-controls": `tp-${s.id}`, onclick: () => {
-          $$(".tab-btn", bar).forEach(x => x.setAttribute("aria-selected", "false")); b.setAttribute("aria-selected", "true");
-          panel.innerHTML = ""; panel.append(fn());
-        } }, label);
-        bar.append(b);
-      });
-      panel.append(tabs[0][1]());
-      g.append(bar, panel);
-    }
-    guide.append(g);
-    if (s.gallery && s.gallery.length) guide.append(renderGallery(s.gallery, s.name));
-    return { opener, guide };
-  }
-  function placeBtn(p) {
-    return h("button", { type: "button", onclick: () => focusPlace(p.id), "aria-label": `Show ${p.name} on the map` }, p.name);
-  }
-  function listPlaces(list) {
-    return h("ul", null, list.map(p => h("li", null,
-      h("span", { class: "nm" }, placeBtn(p)), h("span", { class: "px" }, p.cost || ""),
-      h("span", { class: "ds" }, p.desc, p.hours_our_dates ? ` ${p.hours_our_dates}.`.replace(/\.\.$/, ".") : ""),
-      p.book === "required" || p.book === "recommended" ? h("span", { class: "ds" }, h("span", { class: "tobook" }, p.book === "required" ? "Book ahead" : "Worth booking"), p.book_by ? ` by ${humanDate(p.book_by)}` : "") : null)));
-  }
-  function listFood(s) {
-    return h("ul", null, s.food.map(f => {
-      const p = placeIndex[f.place] || { name: f.place, id: null };
-      return h("li", null, h("span", { class: "nm" }, p.id ? placeBtn(p) : p.name), h("span", { class: "px" }, f.price || ""),
-        h("span", { class: "ds" }, f.order ? `Order: ${f.order}. ` : "", f.why || ""));
-    }));
-  }
-  function listHotels(s) {
-    return h("ul", null, s.hotels.map(o => h("li", null,
-      h("span", { class: "nm" }, o.url ? h("a", { href: o.url, target: "_blank", rel: "noopener" }, o.name) : o.name),
-      h("span", { class: "px" }, o.est_night ? `${o.est_night}/night` : ""),
-      h("span", { class: "ds" }, [o.area, o.why].filter(Boolean).join(". ")))));
-  }
-
-  function signFor(d) {
-    const tab = `Day ${d.n}`;
-    return h("div", { class: "gsign", role: "img", "aria-label": `Day ${d.n}, ${nice(d.date)}. ${d.sign.big}${d.sign.mi ? ", " + d.sign.mi : ""}` },
-      h("span", { class: "tab", "aria-hidden": "true" }, tab),
-      h("span", { class: "row", "aria-hidden": "true" }, h("span", { class: "big" }, d.sign.big), d.sign.mi ? h("span", { class: "big mi" }, d.sign.mi) : null),
-      h("span", { class: "small", "aria-hidden": "true" }, nice(d.date) + (d.sign.small ? `. ${d.sign.small}` : "")));
-  }
-
-  function shieldSvg(num, kind) {
-    if (kind === "us") return `<svg class="shield" viewBox="0 0 44 44" aria-hidden="true"><path d="M5 4h34c0 4 1 6 1 6 0 16-8 26-18 30C12 36 4 26 4 10c0 0 1-2 1-6z" fill="#fff" stroke="#17212B" stroke-width="2.5"/><text x="22" y="27" text-anchor="middle" font-family="Overpass" font-weight="800" font-size="${num.length > 2 ? 12 : 15}" fill="#17212B">${num}</text></svg>`;
-    return `<svg class="shield" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 8c6 1 12-1 18-5 6 4 12 6 18 5 1 16-5 28-18 33C9 36 3 24 4 8z" fill="#2F5E9E" stroke="#fff" stroke-width="2"/><path d="M4 8c6 1 12-1 18-5 6 4 12 6 18 5l.2 6H3.8z" fill="#C8102E"/><text x="22" y="31" text-anchor="middle" font-family="Overpass" font-weight="800" font-size="${num.length > 2 ? 12 : 15}" fill="#fff">${num}</text></svg>`;
-  }
-
-  function renderDay(d) {
-    const s = stopById[d.stop];
-    const el = h("article", { class: "day", id: `day-${d.n}`, "aria-labelledby": `dt-${d.n}` });
-    el.append(h("div", { class: "day-head" }, signFor(d)));
-    el.append(h("h4", { class: "day-title", id: `dt-${d.n}` }, d.title));
-    if (d.story && d.story.length) el.append(h("div", { class: "day-story" }, d.story.map(p => h("p", null, p))));
-    if (d.drive) {
-      const dr = d.drive;
-      const card = h("div", { class: "drive-card" });
-      const sh = h("span", { html: shieldSvg(dr.road || "", dr.roadKind) });
-      card.append(sh, h("div", { class: "dl" }, h("b", null, `${dr.from} to ${dr.to}`), h("br"),
-        h("span", null, `${Math.round(dr.mi)} miles, about ${fmtMin(dr.lo)} to ${fmtMin(dr.hi)} at the wheel${dr.via ? `, via ${dr.via}` : ""}`)));
-      if (dr.stops && dr.stops.length) card.append(h("ul", { class: "stops" }, dr.stops.map(x => h("li", null, h("b", null, x.name), x.desc ? `: ${x.desc}` : ""))));
-      if (dr.tz) card.append(h("div", { class: "tz" }, dr.tz));
-      el.append(card);
-    }
-    if (d.fly) {
-      el.append(h("div", { class: "drive-card" }, h("span", { html: `<svg class="shield" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#5E6A72"/><path d="M12 25l20-8-3 9-6-1-4 6-2-1 2-6z" fill="#fff"/></svg>` }),
-        h("div", { class: "dl" }, h("b", null, d.fly.title), h("br"), h("span", null, d.fly.detail)),
-        d.fly.tz ? h("div", { class: "tz" }, d.fly.tz) : null));
-    }
-    // weather + sun
-    const sun = Sun.sunTimes(d.date, s.lat, s.lon, s.tz);
-    const meta = h("div", { class: "daymeta" });
-    if (d.wx) meta.append(h("span", null, "Usually ", h("span", { class: "hi" }, `${d.wx.hi}°`), " / ", h("span", { class: "lo" }, `${d.wx.lo}°F`), d.wx.cond ? `, ${d.wx.cond.charAt(0).toLowerCase() + d.wx.cond.slice(1)}` : ""));
-    const bar = h("span", { class: "sunbar", "aria-hidden": "true" }, h("i", { style: `left:${sun.rise / 24 * 100}%;right:${100 - sun.set / 24 * 100}%` }));
-    meta.append(h("span", null, `Sunrise ${Sun.fmt(sun.rise)}, sunset ${Sun.fmt(sun.set)} `, bar, ` ${Math.floor(sun.daylight)}h ${Math.round((sun.daylight % 1) * 60)}m of light`));
-    el.append(meta);
-    (d.warnings || []).forEach(w => el.append(h("span", { class: "warn" }, w)));
-    if (d.photos && d.photos.length) el.append(h("div", { class: "day-photos" }, renderGallery(d.photos, d.title)));
-    if (d.slots && d.slots.length) {
-      const det = h("details", { class: "plan", open: !isNarrow() ? true : null });
-      det.append(h("summary", null, "Hour by hour"));
-      det.append(h("ul", { class: "slots" }, d.slots.map(sl => h("li", { class: /drive|depart|leave/i.test(sl.what) ? "drive-slot" : null },
-        h("span", { class: "t" }, sl.time ? fmtClock(sl.time) : ""),
-        h("span", { class: "w" }, sl.place && placeIndex[sl.place] ? h("button", { type: "button", onclick: () => focusPlace(sl.place) }, sl.what) : sl.what,
-          sl.note ? h("span", { class: "n" }, sl.note) : null)))));
-      el.append(det);
-    }
-    if (d.stay) {
-      el.append(h("p", { class: "stay" }, h("span", null, `Tonight: ${d.stay.name}`), d.stay.tier ? h("span", null, `(${d.stay.tier})`) : null,
-        d.stay.status === "booked" ? h("span", { class: "booked" }, "Booked") : d.stay.status === "home" ? null : h("span", { class: "tobook" }, "To book")));
-    }
-    return el;
-  }
-  function fmtClock(t) {
-    const [hh, mm] = t.split(":").map(Number);
-    const ap = hh >= 12 && hh < 24 ? "pm" : "am";
-    const h12 = ((hh + 11) % 12) + 1;
-    return `${h12}:${String(mm).padStart(2, "0")}${ap}`;
-  }
-
-  /* ---------------- galleries + lightbox ---------------- */
+  /* ================= lightbox ================= */
   let lbList = [], lbIdx = 0, lbReturn = null;
-  function renderGallery(ids, label) {
-    const list = ids.map(photo).filter(Boolean);
-    const g = h("div", { class: "gallery", role: "list", "aria-label": `Photos: ${label}` });
-    list.forEach((p, i) => g.append(h("button", { type: "button", role: "listitem", onclick: e => openLb(list, i, e.currentTarget), "aria-label": `Open photo: ${p.alt || p.title}` },
-      h("img", { src: img(p.id, "s"), alt: p.alt || "", loading: "lazy" }))));
-    return g;
-  }
-  function openLb(list, i, from) {
-    lbList = list; lbIdx = i; lbReturn = from;
-    $("#lightbox").hidden = false; document.body.style.overflow = "hidden";
-    showLb(); $("#lb-close").focus();
+  function openLb(list, i) {
+    lbList = list.filter(credit); lbIdx = Math.max(0, i); lbReturn = document.activeElement;
+    $("#lightbox").hidden = false; showLb(); $("#lb-close").focus();
   }
   function showLb() {
-    const p = lbList[lbIdx];
-    $("#lb-img").src = img(p.id); $("#lb-img").alt = p.alt || "";
-    $("#lb-cap").innerHTML = "";
-    $("#lb-cap").append(`${p.alt || p.title}. Photo: `, p.source ? h("a", { href: p.source, target: "_blank", rel: "noopener", style: "color:#fff" }, p.author) : p.author, `, ${p.license}.`);
+    const id = lbList[lbIdx], c = credit(id);
+    $("#lb-img").src = img(id); $("#lb-img").alt = c.alt || "";
+    $("#lb-cap").textContent = `${c.alt || ""}. Photo: ${c.author}, ${c.license}.`.replace(/\.\./, ".");
+    $("#lb-prev").hidden = $("#lb-next").hidden = lbList.length < 2;
   }
-  function closeLb() { $("#lightbox").hidden = true; document.body.style.overflow = ""; if (lbReturn) lbReturn.focus(); }
+  function closeLb() { $("#lightbox").hidden = true; if (lbReturn) lbReturn.focus(); }
   function initLb() {
     $("#lb-close").onclick = closeLb;
     $("#lb-prev").onclick = () => { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; showLb(); };
     $("#lb-next").onclick = () => { lbIdx = (lbIdx + 1) % lbList.length; showLb(); };
-    $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") closeLb(); });
+    $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox" || e.target.classList.contains("lb-fig")) closeLb(); });
     document.addEventListener("keydown", e => {
       if ($("#lightbox").hidden) return;
       if (e.key === "Escape") closeLb();
       if (e.key === "ArrowLeft") $("#lb-prev").click();
       if (e.key === "ArrowRight") $("#lb-next").click();
-      if (e.key === "Tab") { // keep focus inside
-        const f = [$("#lb-close"), $("#lb-prev"), $("#lb-next")];
+      if (e.key === "Tab") {
+        const f = [$("#lb-close"), $("#lb-prev"), $("#lb-next")].filter(x => !x.hidden);
         const i = f.indexOf(document.activeElement);
         e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
       }
@@ -306,292 +600,52 @@
     });
   }
 
-  /* ---------------- map ---------------- */
-  let map = null, mapReady = false, exploreMode = false;
-  const legGeo = {};   // id -> {coords, cum, total}
-  const markers = [];  // {m, el, place, stop}
-  let carMarker = null, currentStep = -1;
-
-  function prepLegs() {
-    T.routes.features.forEach(f => {
-      const c = f.geometry.coordinates; const cum = [0];
-      for (let i = 1; i < c.length; i++) cum.push(cum[i - 1] + hav(c[i - 1], c[i]));
-      legGeo[f.properties.id] = { coords: c, cum, total: cum[cum.length - 1] };
-    });
-  }
-  function hav(a, b) {
-    const r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
-    const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) ** 2;
-    return 3958.8 * 2 * Math.asin(Math.sqrt(x));
-  }
-  function along(legId, t) {
-    const L = legGeo[legId]; const target = L.total * Math.max(0, Math.min(1, t));
-    let i = 1; while (i < L.cum.length && L.cum[i] < target) i++;
-    if (i >= L.cum.length) return { pt: L.coords[L.coords.length - 1], part: L.coords.slice(), bearing: 0 };
-    const a = L.coords[i - 1], b = L.coords[i], seg = L.cum[i] - L.cum[i - 1] || 1, f = (target - L.cum[i - 1]) / seg;
-    const pt = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-    const bearing = Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI;
-    return { pt, part: L.coords.slice(0, i).concat([pt]), bearing };
-  }
-  function arc(a, b, n = 64) {
-    // simple great-circle-ish arc lifted for drawing the flight
-    const out = [];
-    for (let i = 0; i <= n; i++) {
-      const t = i / n; const x = a[0] + (b[0] - a[0]) * t; const y = a[1] + (b[1] - a[1]) * t + Math.sin(Math.PI * t) * 3.2;
-      out.push([x, y]);
-    }
-    return out;
-  }
-  const fc = feats => ({ type: "FeatureCollection", features: feats });
-  const line = (coords, props) => ({ type: "Feature", properties: props || {}, geometry: { type: "LineString", coordinates: coords } });
-
-  function initMap() {
-    if (!window.maplibregl) { $("#map-fallback").hidden = false; return; }
-    prepLegs();
-    try {
-      map = new maplibregl.Map({
-        container: "map", style: "https://tiles.openfreemap.org/styles/positron",
-        bounds: T.mapBounds, fitBoundsOptions: { padding: 40 },
-        attributionControl: { compact: true }, cooperativeGestures: isNarrow(), dragRotate: false, pitchWithRotate: false
-      });
-    } catch (e) { $("#map-fallback").hidden = false; return; }
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
-    map.on("error", e => { if (!mapReady) console.warn("map", e && e.error); });
-    map.on("load", () => {
-      tintBasemap();
-      map.addSource("legs-all", { type: "geojson", data: T.routes });
-      map.addSource("flight", { type: "geojson", data: fc([line(arc(T.flight.from, T.flight.to), { id: "flight" })]) });
-      map.addSource("done", { type: "geojson", data: fc([]) });
-      map.addSource("current", { type: "geojson", data: fc([]) });
-      map.addLayer({ id: "flight", type: "line", source: "flight", paint: { "line-color": "#5E6A72", "line-width": 1.6, "line-dasharray": [2, 2.5] } });
-      map.addLayer({ id: "legs-casing", type: "line", source: "legs-all", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 6, "line-opacity": .9 } });
-      map.addLayer({ id: "legs-all", type: "line", source: "legs-all", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#9DB3D1", "line-width": 3 } });
-      map.addLayer({ id: "done", type: "line", source: "done", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#2F5E9E", "line-width": 4 } });
-      map.addLayer({ id: "current", type: "line", source: "current", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#2F5E9E", "line-width": 5 } });
-      addStopMarkers(); addPlaceMarkers();
-      const carEl = h("div", { class: "car", html: `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#F2B705" stroke="#17212B" stroke-width="2"/><path d="M15 7l5 13-5-3-5 3z" fill="#17212B"/></svg>` });
-      carMarker = new maplibregl.Marker({ element: carEl, rotationAlignment: "map" }).setLngLat(T.mapStart).addTo(map);
-      mapReady = true;
-      if (currentStep >= 0) applyStep(currentStep, true);
-    });
-  }
-  function tintBasemap() {
-    // nudge positron toward the page palette
-    const set = (id, prop, val) => { if (map.getLayer(id)) try { map.setPaintProperty(id, prop, val); } catch (e) { /* layer lacks prop */ } };
-    set("background", "background-color", "#F3F4F0");
-    set("water", "fill-color", "#CFDCE6");
-    map.getStyle().layers.forEach(l => {
-      if (l.type === "fill" && /park|wood|forest|grass/.test(l.id)) set(l.id, "fill-color", "#DCE6DA");
-      if (l.type === "symbol" && /poi/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
-    });
-  }
-  function addStopMarkers() {
-    T.stops.filter(s => s.onMap !== false).forEach(s => {
-      const el = h("button", { class: "mk stop", type: "button", "aria-label": `${s.name}: go to this stop` , onclick: () => goDay(s.firstDay) });
-      new maplibregl.Marker({ element: el }).setLngLat([s.lon, s.lat]).addTo(map);
-      const lab = h("div", { class: "stop-label" }, s.short || s.name);
-      new maplibregl.Marker({ element: lab, anchor: "left" }).setLngLat([s.lon, s.lat]).addTo(map);
-    });
-  }
-  function addPlaceMarkers() {
-    Object.values(placeIndex).forEach(p => {
-      if (p.lat == null || p.lon == null) return;
-      const kind = p.kind === "drink" ? "food" : p.kind;
-      const el = h("button", { class: `mk ${["food", "hotel", "event"].includes(kind) ? kind : ""}`, type: "button", "aria-label": p.name });
-      const popup = new maplibregl.Popup({ offset: 12, closeButton: true, maxWidth: "260px" }).setDOMContent(popupFor(p));
-      const m = new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).setPopup(popup);
-      markers.push({ m, el, place: p, stop: p.stop, kind, on: false });
-    });
-    T.days.forEach(d => (d.drive && d.drive.stops || []).forEach((x, k) => {
-      if (x.lat == null || x.lon == null) return;
-      const p = { id: `ds-${d.n}-${k}`, name: x.name, kind: "drive", desc: x.desc, lat: x.lat, lon: x.lon };
-      const el = h("button", { class: "mk drive", type: "button", "aria-label": x.name });
-      const popup = new maplibregl.Popup({ offset: 12, maxWidth: "260px" }).setDOMContent(h("div", null, h("b", null, x.name), h("span", { class: "pk" }, `On the way${x.kind ? ": " + x.kind : ""}`), h("div", null, x.desc || "")));
-      const m = new maplibregl.Marker({ element: el }).setLngLat([x.lon, x.lat]).setPopup(popup);
-      markers.push({ m, el, place: p, stop: `drive-${d.n}`, kind: "drive", on: false });
-    }));
-  }
-  function popupFor(p) {
-    return h("div", null, h("b", null, p.name), h("span", { class: "pk" }, kindLabel(p.kind) + (p.cost ? `, ${p.cost}` : "")), h("div", null, p.desc || ""),
-      p.hours_our_dates ? h("div", { class: "pk" }, p.hours_our_dates) : null,
-      p.url ? h("a", { href: p.url, target: "_blank", rel: "noopener" }, "Website") : null);
-  }
-  const kindLabel = k => ({ sight: "Sight", food: "Food", drink: "Drinks", hotel: "Where to stay", event: "Event", walk: "Walk", park: "Park", shop: "Shopping" }[k] || "Place");
-  function showMarkers(pred) {
-    markers.forEach(o => {
-      const want = !!pred(o);
-      if (want && !o.on) { o.m.addTo(map); o.on = true; }
-      if (!want && o.on) { o.m.remove(); o.on = false; }
-    });
-  }
-
-  function doneUpTo(dayN, partial) {
-    // all legs belonging to days before dayN, plus an optional partial line
-    const feats = [];
-    T.days.forEach(d => { if (d.n < dayN && d.drive) d.drive.legs.forEach(id => feats.push(line(legGeo[id].coords))); });
-    if (partial) feats.push(line(partial));
-    return fc(feats);
-  }
-
-  function applyStep(i, instant) {
-    if (!mapReady || exploreMode) return;
-    const st = steps[i]; if (!st) return;
-    const s = stopById[st.stop];
-    const dur = reduceMotion || instant ? 0 : 1600;
-    const pad = isNarrow() ? { top: 50, bottom: 30, left: 30, right: 30 } : { top: 70, bottom: 60, left: 60, right: 60 };
-    if (st.type === "day" && st.d.drive) {
-      const coords = st.d.drive.legs.flatMap(id => legGeo[id].coords);
-      map.fitBounds(bbox(coords), { padding: pad, duration: dur, maxZoom: 9 });
-      map.getSource("done").setData(doneUpTo(st.d.n));
-      updateDrive(i);
-    } else if (st.type === "day" && st.d.fly) {
-      map.fitBounds(bbox([T.flight.from, T.flight.to]), { padding: pad, duration: dur });
-      map.getSource("done").setData(doneUpTo(st.d.n)); map.getSource("current").setData(fc([]));
-      carMarker.setLngLat(T.flight.to);
-    } else {
-      const f = st.type === "day" && st.d.focus ? st.d.focus : { lat: s.lat, lon: s.lon, zoom: s.zoom || 11 };
-      map.flyTo({ center: [f.lon, f.lat], zoom: st.type === "chapter" ? Math.min((f.zoom || 11) - 1.5, 10) : f.zoom, duration: dur, essential: true });
-      map.getSource("done").setData(doneUpTo(st.day + 1 > T.days.length ? 999 : (st.type === "day" ? st.d.n + 1 : st.day)));
-      map.getSource("current").setData(fc([]));
-      carMarker.setLngLat([s.lon, s.lat]);
-    }
-    const dayPlaces = st.type === "day" ? new Set((st.d.slots || []).map(x => x.place).filter(Boolean)) : null;
-    showMarkers(o => (st.type === "day" && st.d.drive && o.stop === `drive-${st.d.n}`) || (o.stop === st.stop && (st.type !== "day" || !st.d.drive || dayPlaces.has(o.place.id))));
-    markers.forEach(o => o.el.classList.toggle("hl", !!(dayPlaces && dayPlaces.has(o.place.id))));
-    updateHud(st);
-  }
-  function updateDrive(i) {
-    const st = steps[i]; if (!mapReady || !st || st.type !== "day" || !st.d.drive || exploreMode) return;
-    const r = st.el.getBoundingClientRect(); const vh = window.innerHeight;
-    const t = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height * 0.8)));
-    const legs = st.d.drive.legs; const tot = legs.reduce((a, id) => a + legGeo[id].total, 0);
-    let rem = t * tot, partial = [], pt = null, bearing = 0;
-    for (const id of legs) {
-      const L = legGeo[id];
-      if (rem >= L.total) { partial = partial.concat(L.coords); rem -= L.total; pt = L.coords[L.coords.length - 1]; continue; }
-      const a = along(id, rem / L.total); partial = partial.concat(a.part); pt = a.pt; bearing = a.bearing; rem = 0; break;
-    }
-    map.getSource("current").setData(fc(partial.length > 1 ? [line(partial)] : []));
-    if (pt) { carMarker.setLngLat(pt); carMarker.setRotation(bearing); }
-    const odo = Math.round(st.d.odoStart + t * st.d.drive.mi);
-    const od = $(".odo", $("#map-hud")); if (od) od.textContent = `${odo.toLocaleString()} mi driven`;
-  }
-  function updateHud(st) {
-    const hud = $("#map-hud"); hud.innerHTML = "";
-    const d = st.type === "day" ? st.d : T.days[st.day - 1];
-    const s = stopById[st.stop];
-    hud.append(h("div", { class: "hud-card" }, h("b", null, `Day ${d.n}: ${short(d.date)}`), h("br"),
-      st.type === "day" && d.drive ? `${d.drive.from} to ${d.drive.to}` : s.name, h("br"),
-      h("span", { class: "odo" }, `${(st.type === "day" ? d.odoStart : d.odoStart).toLocaleString()} mi driven`), `, ${s.tzName}`));
-    const tb = $("#topbar-day"); tb.textContent = `Day ${d.n}, ${short(d.date)}: ${s.short || s.name}`;
-    activeDay = d.n;
-  }
-  function bbox(coords) {
-    let a = [180, 90, -180, -90];
-    coords.forEach(([x, y]) => { a = [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)]; });
-    return [[a[0], a[1]], [a[2], a[3]]];
-  }
-  function focusPlace(id) {
-    const p = placeIndex[id]; if (!p || !mapReady) return;
-    if (isNarrow()) $("#story-map-wrap").scrollIntoView({ block: "nearest" });
-    const o = markers.find(m => m.place.id === id);
-    if (o && !o.on) { o.m.addTo(map); o.on = true; }
-    map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 14), duration: reduceMotion ? 0 : 1000 });
-    markers.forEach(m => m.el.classList.toggle("hl", m.place.id === id));
-    if (o) { map.once("moveend", () => { if (!o.m.getPopup().isOpen()) o.m.togglePopup(); }); }
-  }
-
-  function initMapTools() {
-    const ex = $("#map-explore");
-    let filterBar = null;
-    ex.onclick = () => {
-      exploreMode = !exploreMode; ex.setAttribute("aria-pressed", String(exploreMode));
-      ex.textContent = exploreMode ? "Back to the story" : "Explore the map";
-      if (!mapReady) return;
-      if (exploreMode) {
-        if (isNarrow()) map.cooperativeGestures && map.cooperativeGestures.disable();
-        map.getSource("done").setData(T.routes); map.getSource("current").setData(fc([]));
-        const kinds = ["sight", "food", "hotel", "event", "drive"];
-        const on = new Set(kinds);
-        filterBar = h("div", { class: "explore-filter", role: "group", "aria-label": "Show on map" }, kinds.map(k => {
-          const b = h("button", { class: "chip", type: "button", "aria-pressed": "true", onclick: () => {
-            on.has(k) ? on.delete(k) : on.add(k); b.setAttribute("aria-pressed", String(on.has(k)));
-            showMarkers(o => on.has(normKind(o.kind)));
-          } }, { sight: "Sights", food: "Food", hotel: "Hotels", event: "Events", drive: "Road stops" }[k]);
-          return b;
-        }));
-        $("#story-map-wrap").append(filterBar);
-        showMarkers(o => on.has(normKind(o.kind)));
-        markers.forEach(o => o.el.classList.remove("hl"));
-        map.fitBounds(T.mapBounds, { padding: 40, duration: reduceMotion ? 0 : 1200 });
-      } else {
-        if (filterBar) filterBar.remove();
-        applyStep(currentStep);
-      }
-    };
-    $("#map-whole").onclick = () => { if (mapReady) map.fitBounds(T.mapBounds, { padding: 40, duration: reduceMotion ? 0 : 1200 }); };
-  }
-  const normKind = k => (k === "drink" ? "food" : ["food", "hotel", "event", "drive"].includes(k) ? k : "sight");
-
-  /* ---------------- scroll tracking ---------------- */
-  function initScroll() {
-    const topbar = $("#topbar"), story = $("#story");
-    const onScroll = () => {
-      const y = window.scrollY;
-      topbar.classList.toggle("solid", y > window.innerHeight * 0.6);
-      const sr = story.getBoundingClientRect();
-      const inStory = sr.top < 60 && sr.bottom > 120;
-      topbar.classList.toggle("in-story", inStory);
-      if (!inStory) $("#topbar-day").textContent = "Jump to a day";
-      // active step: the last step whose top passed the trigger line
-      const trigger = isNarrow() ? $("#story-map-wrap").getBoundingClientRect().bottom + 130 : window.innerHeight * 0.45;
-      let idx = -1;
-      for (let i = 0; i < steps.length; i++) { if (steps[i].el.getBoundingClientRect().top < trigger) idx = i; else break; }
-      if (idx < 0) idx = 0;
-      if (idx !== currentStep) {
-        if (currentStep >= 0 && steps[currentStep].type === "day") steps[currentStep].el.classList.remove("active");
-        currentStep = idx;
-        if (steps[idx].type === "day") steps[idx].el.classList.add("active");
-        if (inStory) updateHud(steps[idx]);
-        applyStep(idx);
-      } else { updateDrive(idx); if (inStory && $("#topbar-day").textContent === "Jump to a day") updateHud(steps[idx]); }
-      // nav highlight
-      $$(".topbar-nav a").forEach(a => {
-        const t = $(a.getAttribute("href")); if (!t) return; const r = t.getBoundingClientRect();
-        a.classList.toggle("on", r.top < 120 && r.bottom > 120);
-      });
-    };
-    let raf = 0;
-    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
-    window.addEventListener("resize", onScroll);
-    onScroll();
-  }
-  function goDay(n) {
-    const el = document.getElementById(`day-${n}`);
-    if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-  }
-  window.goDay = goDay;
-  let activeDay = 1;
-  function initDayNav() {
-    const menu = $("#dn-menu"), cur = $("#dn-cur");
-    let last = null;
+  /* ================= calendar view ================= */
+  function initCalendar() {
+    const cal = $("#cal");
+    DOW.forEach(d => cal.append(h("div", { class: "cal-dow", "aria-hidden": "true" }, d)));
+    const first = dateObj(T.days[0].date).getDay();
+    for (let i = 0; i < first; i++) cal.append(h("div", { class: "cal-cell blank", "aria-hidden": "true" }));
+    const tnow = today();
     T.days.forEach(d => {
-      if (d.stop !== last) { menu.append(h("div", { class: "dn-stop" }, stopById[d.stop].name)); last = d.stop; }
-      menu.append(h("button", { type: "button", "data-day": d.n, onclick: () => { closeMenu(); goDay(d.n); } },
-        h("span", { class: "dn-d" }, `Day ${d.n}`), h("span", null, h("b", null, short(d.date)), ` ${d.title}`)));
+      const dt = dateObj(d.date), s = stopById[d.stop];
+      const cls = ["cal-cell"];
+      if (d.drive) cls.push("drive"); if (d.fly) cls.push("fly"); if (isStar(d)) cls.push("special");
+      if (+dt === +tnow) cls.push("today");
+      cal.append(h("button", { class: cls.join(" "), type: "button", style: bg(dayThumb(d)), onclick: () => go(d.n), "aria-label": `${withDow(d.date)}: ${d.title}` },
+        h("span", { class: "d" }, `${dt.getDate()}`, dt.getDate() === 1 || d.n === 1 ? h("small", null, ` ${MON[dt.getMonth()]}`) : null),
+        h("span", { class: "where" }, h("span", { class: "wl" }, d.calWhere || s.short), h("span", { class: "wa" }, d.calAb || s.abbr || s.short), h("small", null, d.calWhat || ""))));
     });
-    const closeMenu = () => { menu.hidden = true; cur.setAttribute("aria-expanded", "false"); };
-    cur.onclick = () => {
-      const open = menu.hidden; menu.hidden = !open; cur.setAttribute("aria-expanded", String(open));
-      if (open) { $$("button", menu).forEach(b => b.classList.toggle("cur", +b.dataset.day === activeDay)); const c = $(`button[data-day="${activeDay}"]`, menu); if (c) { c.scrollIntoView({ block: "center" }); c.focus(); } }
-    };
-    document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target) && !cur.contains(e.target)) closeMenu(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { closeMenu(); cur.focus(); } });
-    $("#dn-prev").onclick = () => goDay(Math.max(1, activeDay - 1));
-    $("#dn-next").onclick = () => goDay(Math.min(T.days.length, activeDay + 1));
+    $("#cal-key").append(
+      h("span", null, h("i", { class: "k-drive" }), "Driving day"),
+      h("span", null, h("i", { class: "k-fly" }), "Flying day"),
+      h("span", null, h("i", { class: "k-star" }), "Disneyland, Christmas or New Year"));
   }
 
-  /* ---------------- budget ---------------- */
+  /* ================= photo wall ================= */
+  function initPhotos() {
+    const wall = $("#photo-wall");
+    T.stops.forEach(s => {
+      const ids = [];
+      const add = id => { if (id && credit(id) && !ids.includes(id)) ids.push(id); };
+      add(s.photo); T.days.filter(d => d.stop === s.id).forEach(d => d.photos.forEach(add)); s.gallery.forEach(add);
+      const nd = T.days.filter(d => d.stop === s.id);
+      wall.append(h("section", { class: "pw-stop" },
+        h("div", { class: "pw-head" }, h("button", { type: "button", onclick: () => go(s.firstDay) }, s.short), h("span", null, `${short(nd[0].date)}${nd.length > 1 ? " to " + short(nd[nd.length - 1].date) : ""}: ${s.tag}`)),
+        h("div", { class: "pw-grid" }, ids.map((id, i) => h("button", { type: "button", onclick: () => openLb(ids, i), "aria-label": `Enlarge: ${credit(id).alt}` },
+          h("img", { src: img(id, i === 0 ? null : "s"), alt: credit(id).alt || "", loading: "lazy" }),
+          h("figcaption", null, credit(id).alt || ""))))));
+    });
+  }
+
+  /* ================= numbers ================= */
+  function initStats() {
+    const st = T.stats;
+    $("#stat-row").append(...[[st.days, "days"], [st.nights, "nights away"], [st.miles.toLocaleString(), "miles of driving"], [st.hours, "hours at the wheel"], [st.states, "states plus DC"], [st.flights, "flights"]]
+      .map(([v, l]) => h("div", null, h("b", null, String(v)), h("span", null, l))));
+  }
+
+  /* ================= budget ================= */
   function initBudget() {
     const B = T.budget, box = $("#budget-ui");
     const state = { hotel: B.hotel.default, cabin: B.cabin.default, car: B.car.default, food: B.food.default, flights: B.flights.default, tickets: B.tickets.default, ll: false };
@@ -608,13 +662,13 @@
       seg("hotel", B.hotel.options, "Hotels in the cities", B.hotel.hint),
       seg("cabin", B.cabin.options, "The Smokies cabin, 3 nights", B.cabin.hint),
       seg("car", B.car.options, "One-way rental car, New Orleans to Boston", B.car.hint),
-      rng("food", B.food, "Food and drinks per day, for two", v => money(v)),
-      rng("flights", B.flights, "Flights (LAX to New Orleans for two, Boston to LAX for one)", v => money(v)),
-      rng("tickets", B.tickets, "Tickets and tours beyond Disneyland", v => money(v)),
+      rng("food", B.food, "Food and drinks per day, for two", money),
+      rng("flights", B.flights, "Flights (LAX to New Orleans for two, Boston to LAX for one)", money),
+      rng("tickets", B.tickets, "Tickets and tours beyond Disneyland", money),
       h("fieldset", null, h("legend", null, "Disneyland extras"), h("label", { style: "display:flex;gap:.5rem;align-items:baseline;cursor:pointer" },
         h("input", { type: "checkbox", onchange: e => { state.ll = e.target.checked; calc(); } }), h("span", null, B.ll.label))));
     const total = h("p", { class: "tot" }), pp = h("p", { class: "pp" }), rows = h("ul", { class: "bud-rows" });
-    box.append(controls, h("div", { class: "bud-total", "aria-live": "polite" }, h("p", { class: "sub", style: "margin:0 0 .3rem;font-weight:700" }, "Estimated total for two"), total, pp, rows));
+    box.append(controls, h("div", { class: "bud-total", "aria-live": "polite" }, h("p", { style: "margin:0 0 .3rem;font-weight:700" }, "Estimated total for two"), total, pp, rows));
     function calc() {
       const lines = [];
       const ht = B.hotel.options.find(o => o.id === state.hotel);
@@ -625,37 +679,38 @@
       lines.push(["Rental car incl. drop fee", B.car.options.find(o => o.id === state.car).cost]);
       lines.push(["Gas, tolls and parking", B.gas.cost]);
       lines.push(["Flights", state.flights]);
-      lines.push(["Disneyland tickets" + (state.ll ? " + Lightning Lane" : ""), B.disney + (state.ll ? B.ll.cost : 0)]);
+      lines.push(["Disneyland tickets" + (state.ll ? " and Lightning Lane" : ""), B.disney + (state.ll ? B.ll.cost : 0)]);
       lines.push(["Tickets and tours", state.tickets]);
       lines.push(["Food and drinks", state.food * B.food.days]);
       const sum = lines.reduce((a, l) => a + l[1], 0), max = Math.max(...lines.map(l => l[1]));
-      total.textContent = money(sum); pp.textContent = `${money(sum / 2)} each, about ${money(sum / T.days.length)} a day`;
+      total.textContent = money(sum); pp.textContent = `${money(sum / 2)} each, about ${money(sum / N)} a day`;
       rows.innerHTML = "";
       lines.forEach(([k, v]) => rows.append(h("li", null, h("span", null, k), h("span", { class: "v" }, money(v)), h("span", { class: "barwrap", "aria-hidden": "true" }, h("i", { style: `width:${v / max * 100}%` })))));
     }
     calc();
   }
 
-  /* ---------------- bookings, packing, notes, credits ---------------- */
+  /* ================= to book ================= */
   function initPrep() {
     const bl = $("#book-list");
     T.bookings.forEach(g => bl.append(h("li", null, h("h3", null, g.when), h("ul", null, g.items.map(it => h("li", null,
       it.done ? h("span", { class: "booked" }, "Booked") : h("span", { class: "tobook" }, "To book"), h("span", null, it.text)))))));
     const pack = $("#pack");
     pack.append(h("h3", null, "Packing list"));
-    const saved = JSON.parse(localStorage.getItem("rt-pack") || "{}");
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("rt-pack") || "{}"); } catch (e) { saved = {}; }
     T.packing.forEach(g => pack.append(h("div", { class: "pack-group" }, h("h4", null, g.group), g.items.map(it => {
       const key = g.group + "|" + it;
-      return h("label", null, h("input", { type: "checkbox", checked: saved[key] ? true : null, onchange: e => { saved[key] = e.target.checked; localStorage.setItem("rt-pack", JSON.stringify(saved)); } }), h("span", null, it));
+      return h("label", null, h("input", { type: "checkbox", checked: saved[key] ? true : null, onchange: e => { saved[key] = e.target.checked; try { localStorage.setItem("rt-pack", JSON.stringify(saved)); } catch (er) { /* storage off */ } } }), h("span", null, it));
     }))));
     $("#drive-notes").append(...T.notes.map(n => h("div", null, h("h3", null, n.title), h("p", null, n.text))));
+    $("#asof").textContent = T.asof;
     const cr = $("#credits");
     Object.entries(T.credits).forEach(([id, c]) => cr.append(h("li", null, `${c.title || c.alt || id}: `, c.source ? h("a", { href: c.source, target: "_blank", rel: "noopener" }, c.author) : c.author, `, ${c.license}`)));
   }
 
-  /* ---------------- boot ---------------- */
-  initTop(); initStrip(); initCalendar(); initStory(); initLb(); initBudget(); initPrep();
-  if (window.Charts) Charts.render(T);
-  initMap(); initMapTools(); initDayNav(); initScroll();
-  if (location.hash && /^#day-\d+$/.test(location.hash)) setTimeout(() => goDay(+location.hash.slice(5)), 300);
+  /* ================= boot ================= */
+  initRail(); initNav(); initLb(); initCalendar(); initPhotos(); initStats(); initBudget(); initPrep();
+  initMap(); initMapTools();
+  route();
 })();
