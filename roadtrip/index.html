@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Our winter road trip: New Orleans to Boston</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Liza and Jeremy's winter road trip, December 18, 2026 to January 9, 2027: Disneyland, then New Orleans to Boston by car.">
+<meta name="theme-color" content="#0D6B4F">
+<meta property="og:title" content="Our winter road trip">
+<meta property="og:description" content="Disneyland, then New Orleans to Boston by car. Dec 18, 2026 to Jan 9, 2027.">
+<meta property="og:image" content="img/hero-road.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230D6B4F'/%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='white' stroke-width='1.6'/%3E%3Cpath d='M9 22 L16 9 L23 22' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip to the day-by-day plan</a>
+
+<header class="topbar" id="topbar">
+  <a class="topbar-home" href="#top" aria-label="Back to the top">
+    <span class="mini-shield" aria-hidden="true">RT</span>
+    <span>Winter road trip</span>
+  </a>
+  <nav class="topbar-nav" aria-label="Sections">
+    <a href="#glance">Route</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#story">Day by day</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#budget">Budget</a>
+    <a href="#prep">Bookings</a>
+  </nav>
+  <div class="topbar-day" id="topbar-daynav">
+    <button type="button" class="dn-btn" id="dn-prev" aria-label="Previous day">&lsaquo;</button>
+    <button type="button" class="dn-cur" id="dn-cur" aria-haspopup="true" aria-expanded="false" aria-controls="dn-menu"><span id="topbar-day">Day by day</span><span aria-hidden="true" class="dn-caret">&#9662;</span></button>
+    <button type="button" class="dn-btn" id="dn-next" aria-label="Next day">&rsaquo;</button>
+  </div>
+  <div class="dn-menu" id="dn-menu" hidden></div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="hero-img">
+      <img src="img/hero-road.jpg" alt="" id="hero-photo" fetchpriority="high">
+    </figure>
+    <div class="hero-text">
+      <p class="hero-kicker">For Liza, from Jeremy</p>
+      <h1 id="hero-title">New Orleans to Boston, the long way round</h1>
+      <p class="hero-dek">Twenty-three days, two days of Disneyland, one rental car and about 1,800 miles of road from the Mississippi levee to a snowy Beacon Hill.</p>
+      <div class="hero-sign" id="countdown" role="status"></div>
+    </div>
+    <p class="hero-credit" id="hero-credit"></p>
+  </section>
+
+  <section class="letter" aria-label="A note">
+    <div class="letter-inner" id="letter"></div>
+  </section>
+
+  <section class="glance" id="glance" aria-labelledby="glance-title">
+    <div class="section-head">
+      <h2 id="glance-title">The route at a glance</h2>
+      <p>Each stop, in order, with the nights we spend there. Tap one to jump to it.</p>
+    </div>
+    <div class="strip" id="strip" role="list"></div>
+    <div class="glance-stats" id="glance-stats"></div>
+  </section>
+
+  <section class="calendar-sec" id="calendar" aria-labelledby="cal-title">
+    <div class="section-head">
+      <h2 id="cal-title">Where we sleep each night</h2>
+      <p>December 18 to January 9. Tap a day to open it.</p>
+    </div>
+    <div class="cal" id="cal"></div>
+    <div class="cal-key" id="cal-key"></div>
+  </section>
+
+  <section class="story" id="story" aria-label="Day by day">
+    <div class="story-map" id="story-map-wrap">
+      <div id="map" class="map" role="region" aria-label="Map of the route"></div>
+      <div class="map-hud" id="map-hud" aria-hidden="true"></div>
+      <div class="map-tools">
+        <button type="button" class="chip" id="map-explore" aria-pressed="false">Explore the map</button>
+        <button type="button" class="chip" id="map-whole">Whole route</button>
+      </div>
+      <div class="map-fallback" id="map-fallback" hidden>The map could not load. The day-by-day plan below still has every place and drive.</div>
+    </div>
+    <div class="story-steps" id="steps"></div>
+  </section>
+
+  <section class="numbers" id="numbers" aria-labelledby="num-title">
+    <div class="section-head">
+      <h2 id="num-title">The trip in numbers</h2>
+      <p>Drive times are from a routing engine without traffic, shown as a range. Weather is the long-term average for late December and early January, not a forecast.</p>
+    </div>
+    <div class="charts">
+      <figure class="chart-card wide" id="chart-miles"></figure>
+      <figure class="chart-card wide" id="chart-temp"></figure>
+      <figure class="chart-card" id="chart-light"></figure>
+      <figure class="chart-card" id="chart-split"></figure>
+    </div>
+  </section>
+
+  <section class="budget" id="budget" aria-labelledby="bud-title">
+    <div class="section-head">
+      <h2 id="bud-title">What it might cost</h2>
+      <p>Estimates for two people, not quotes. Change the choices and the total updates. Liza's flight home is not included.</p>
+    </div>
+    <div class="budget-grid" id="budget-ui"></div>
+  </section>
+
+  <section class="prep" id="prep" aria-labelledby="prep-title">
+    <div class="section-head">
+      <h2 id="prep-title">What to book, and when</h2>
+      <p>Yellow marks anything not booked yet.</p>
+    </div>
+    <div class="prep-grid">
+      <ol class="book-list" id="book-list"></ol>
+      <div class="pack" id="pack"></div>
+    </div>
+    <div class="drive-notes" id="drive-notes"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p class="foot-sign">See you at LAX on December 18.</p>
+    <p>Plan as of <span id="asof"></span>. Hours and event dates were checked in December 2026. Where a guide says hours are unconfirmed, we call ahead nearer the day.</p>
+    <details class="credits">
+      <summary>Photo and map credits</summary>
+      <p>Map data &copy; OpenStreetMap contributors, tiles by OpenFreeMap, rendered with MapLibre. Routes from the OSRM routing engine.</p>
+      <ul id="credits"></ul>
+    </details>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close photo viewer">Close</button>
+  <button type="button" class="lb-prev" id="lb-prev" aria-label="Previous photo">&lsaquo;</button>
+  <figure class="lb-fig"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button type="button" class="lb-next" id="lb-next" aria-label="Next photo">&rsaquo;</button>
+</div>
+
+<div class="tooltip" id="tip" role="tooltip" hidden></div>
+
+<noscript><p class="noscript">This page needs JavaScript for the map and the day-by-day plan.</p></noscript>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="data/trip.js"></script>
+<script src="js/sun.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

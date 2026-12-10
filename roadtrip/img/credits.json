@@ -1,0 +1,554 @@
+{
+  "hero-road": {
+    "title": "Winter highway into snowy mountains at dusk",
+    "author": "Fudo Jahic",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/empty-road-through-snow-covered-mountains-at-dusk-JuJiy1hlnnY",
+    "provider": "unsplash",
+    "alt": "Empty two-lane highway running through a snowy valley toward mountains under a pink dusk sky"
+  },
+  "la-skyline": {
+    "title": "Downtown Los Angeles at sunset",
+    "author": "Jesus Curiel",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/city-skyline-during-night-time-nskeft4t1KA",
+    "provider": "unsplash",
+    "alt": "Downtown Los Angeles skyline silhouetted against an orange and red sunset sky"
+  },
+  "disney-castle-holiday": {
+    "title": "Sleeping Beauty Castle in holiday lights",
+    "author": "Unma Desai",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-lit-up-castle-at-night-with-lights-on-it-c4hl_-gYUqk",
+    "provider": "unsplash",
+    "alt": "Sleeping Beauty Castle at night, covered in icicle lights and a holiday wreath"
+  },
+  "disney-mainstreet": {
+    "title": "Disneyland Main Street station at Christmas",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Disneyland_Railroad_at_Christmas_(27682940743).jpg",
+    "provider": "wikimedia",
+    "alt": "Disneyland's Main Street railroad station outlined in holiday lights at night"
+  },
+  "disney-carsland": {
+    "title": "Flo's V8 Cafe at night, Cars Land",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flos_V8_Cafe_at_night.jpg",
+    "provider": "wikimedia",
+    "alt": "Neon signs of Flo's V8 Cafe glowing at night in Cars Land"
+  },
+  "disney-fireworks": {
+    "title": "Believe in Holiday Magic fireworks",
+    "author": "Hurricanefreak",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Believe_in_Holiday_Magic_Fireworks.jpg",
+    "provider": "wikimedia",
+    "alt": "Holiday fireworks bursting over Sleeping Beauty Castle, with the Partners statue in silhouette"
+  },
+  "nola-frenchquarter": {
+    "title": "LaBranche House balconies, French Quarter",
+    "author": "Aya Salman",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/brown-and-white-concrete-building-under-blue-sky-during-daytime-Ix7OnZAtyIs",
+    "provider": "unsplash",
+    "alt": "Corner building in the French Quarter with wraparound cast-iron balconies and hanging ferns"
+  },
+  "nola-streetcar": {
+    "title": "St. Charles streetcar under live oaks",
+    "author": "Chelsea Audibert",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/train-crossing-beside-tree-h2MyZnizX_I",
+    "provider": "unsplash",
+    "alt": "Green St. Charles Avenue streetcar on the neutral ground under spreading live oaks"
+  },
+  "nola-gardendistrict": {
+    "title": "Garden District mansion",
+    "author": "Daniel Hartwig",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garden_District,_New_Orleans_November_2024_-_Grand_Mansion.jpg",
+    "provider": "wikimedia",
+    "alt": "White Italianate mansion with columned galleries behind a hedge in the Garden District"
+  },
+  "nola-oaks-lights": {
+    "title": "Tunnel of Light, Celebration in the Oaks",
+    "author": "Bart Everson",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tunnel_of_Light_-_Celebration_in_the_Oaks,_New_Orleans.jpg",
+    "provider": "wikimedia",
+    "alt": "Visitors walking through an arched tunnel of green holiday lights in City Park"
+  },
+  "nola-swamp": {
+    "title": "Cypress bayou near Lafayette",
+    "author": "Nicole Herrero",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/body-of-water-surrounded-by-trees-during-daytime-GIVNfPMfcjU",
+    "provider": "unsplash",
+    "alt": "Bald cypress trees draped in Spanish moss standing in still bayou water at sunset"
+  },
+  "nola-frenchmen": {
+    "title": "Outside the Spotted Cat, Frenchmen Street",
+    "author": "Roller Coaster Philosophy",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New_Orleans_early_June_2023_-_Outside_the_Spotted_Cat_at_night.jpg",
+    "provider": "wikimedia",
+    "alt": "Mural-covered Spotted Cat Music Club on Frenchmen Street at night, with string lights and people outside"
+  },
+  "nola-beignets": {
+    "title": "Beignets and coffee",
+    "author": "Julian Rösner",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-plate-of-powdered-sugar-covered-donuts-on-a-table-veY9NN3SLiI",
+    "provider": "unsplash",
+    "alt": "Plate of beignets dusted with powdered sugar next to a cup of coffee"
+  },
+  "nola-preservation-hall": {
+    "title": "Preservation Hall sign",
+    "author": "Mary Hammel",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/brown-and-white-unks-coffee-led-signage-lD5vB84WeF4",
+    "provider": "unsplash",
+    "alt": "Weathered Preservation Hall sign lit up at night on St. Peter Street"
+  },
+  "nola-jacksonsquare": {
+    "title": "St. Louis Cathedral, Jackson Square",
+    "author": "Mick Haupt",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/white-concrete-building-under-white-clouds-and-blue-sky-during-daytime-JBUUn-jgDOw",
+    "provider": "unsplash",
+    "alt": "St. Louis Cathedral's three spires against a dramatic cloudy sky in Jackson Square"
+  },
+  "nola-gumbo": {
+    "title": "Bowl of gumbo",
+    "author": "David Trinks",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-bowl-of-soup-with-a-spoon-in-it-9hDMVqEK6gc",
+    "provider": "unsplash",
+    "alt": "Bowl of sausage gumbo with rice and a spoon"
+  },
+  "bonfire": {
+    "title": "Christmas Eve bonfires on the levee, 1972",
+    "author": "John Messina",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:ONE_OF_THE_CHRISTMAS_EVE_BONFIRES_WHICH_TAKE_PLACE_EVERY_YEAR_IN_THE_COMMUNITIES_ALONG_THE_MISSISSIPPI_RIVER_LEVEE..._-_NARA_-_546013.jpg",
+    "provider": "wikimedia",
+    "alt": "Bonfires burning on the Mississippi River levee on Christmas Eve, with onlookers in silhouette"
+  },
+  "bonfire-structure": {
+    "title": "Bonfire structures on the levee at dusk, 1972",
+    "author": "John Messina",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:ONE_OF_THE_CHRISTMAS_EVE_BONFIRES_WHICH_TAKE_PLACE_EVERY_YEAR_IN_THE_SMALL_COMMUNITIES_ALONG_THE_MISSISSIPPI_RIVER..._-_NARA_-_546021.tif",
+    "provider": "wikimedia",
+    "alt": "Unlit bonfire structures and a few people silhouetted on the levee against a red dusk sky"
+  },
+  "meridian-threefoot": {
+    "title": "Threefoot Building, Meridian",
+    "author": "Unlisted",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Threefoot_Building_2021.jpg",
+    "provider": "wikimedia",
+    "alt": "The Art Deco Threefoot Building tower in downtown Meridian, Mississippi"
+  },
+  "meridian-carousel": {
+    "title": "Dentzel Carousel, Highland Park",
+    "author": "Rebecca Kyzar",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dentzel_Carousel_Menagerie_2.jpg",
+    "provider": "wikimedia",
+    "alt": "Hand-carved horses and animals on the Dentzel Carousel in Meridian's Highland Park"
+  },
+  "bham-vulcan": {
+    "title": "Vulcan statue, Birmingham",
+    "author": "Carol M. Highsmith",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vulcan_statue,_Birmingham,_Alabama_LCCN2010639398.tif",
+    "provider": "wikimedia",
+    "alt": "The cast-iron Vulcan statue raising a spear point atop its pedestal on Red Mountain"
+  },
+  "bham-skyline": {
+    "title": "Birmingham skyline at sunset",
+    "author": "Zachary Farmer",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/landscape-photography-of-cityscape-by-water-TkunxoS98q0",
+    "provider": "unsplash",
+    "alt": "Downtown Birmingham skyline reflected in a still lake under a pink and blue sunset sky"
+  },
+  "bham-civilrights": {
+    "title": "Foot Soldier sculptures, Kelly Ingram Park",
+    "author": "Alacoolwiki",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chiens_Kelly_Ingram_Park_1.jpg",
+    "provider": "wikimedia",
+    "alt": "Sculpture of police dogs lunging from walls along a path in Kelly Ingram Park, Birmingham"
+  },
+  "bham-bbq": {
+    "title": "Barbecue ribs",
+    "author": "nobleseed nobleseed",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/barbecue-ribs-with-pickles-and-sauce-ChFLU5046o8",
+    "provider": "unsplash",
+    "alt": "Rack of barbecue ribs on checkered paper with pickles and sauce"
+  },
+  "nash-broadway": {
+    "title": "Lower Broadway at night",
+    "author": "Nick Agee",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-city-street-filled-with-lots-of-traffic-at-night-Ri3SqoanvCE",
+    "provider": "unsplash",
+    "alt": "Neon signs of honky-tonks along Lower Broadway in Nashville at night, with traffic in the street"
+  },
+  "nash-ryman": {
+    "title": "Ryman Auditorium",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ryman_Auditorium.jpg",
+    "provider": "wikimedia",
+    "alt": "Red brick Ryman Auditorium with its Gothic arched windows in downtown Nashville"
+  },
+  "nash-opryland": {
+    "title": "Delta Atrium, Gaylord Opryland",
+    "author": "Antony-22",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Opryland_Hotel_2022c.jpg",
+    "provider": "wikimedia",
+    "alt": "Indoor river winding through tropical gardens under the glass roof of the Delta Atrium at Gaylord Opryland"
+  },
+  "nash-hotchicken": {
+    "title": "Hot chicken",
+    "author": "Kouji Tsuru",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-basket-filled-with-fried-food-on-top-of-a-table-j5KuGNRBc1A",
+    "provider": "unsplash",
+    "alt": "Dark red, cayenne-coated fried chicken on brown paper"
+  },
+  "nash-hall-of-fame": {
+    "title": "Country Music Hall of Fame and Museum",
+    "author": "Adam Adreveno",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/country-music-hall-of-fame-in-nashville-1XWXIeYeBMY",
+    "provider": "unsplash",
+    "alt": "Rotunda and spire of the Country Music Hall of Fame and Museum in Nashville"
+  },
+  "smokies-cadescove": {
+    "title": "Cades Cove loop road",
+    "author": "Michael Chambers",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-country-road-stretches-towards-rolling-hills-lxkMiUBiMKE",
+    "provider": "unsplash",
+    "alt": "Gravel road through golden fields in Cades Cove with a bare tree and mountains behind"
+  },
+  "smokies-fog": {
+    "title": "Layered ridges, Great Smoky Mountains",
+    "author": "Sean Stratton",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/mountains-under-white-sky-KzYeP16sQ6Q",
+    "provider": "unsplash",
+    "alt": "Layers of blue-green Smoky Mountain ridges fading into haze"
+  },
+  "smokies-cabin": {
+    "title": "Log cabin in snow",
+    "author": "Ahmet Yüksek ✪",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-large-log-cabin-in-a-snowy-forest-setting-xGtYOdKSczQ",
+    "provider": "unsplash",
+    "alt": "Large log cabin surrounded by snow-covered trees"
+  },
+  "smokies-hottub": {
+    "title": "Wood-fired hot tub in the snow",
+    "author": "Barnabas Davoti",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-hot-tub-in-the-middle-of-a-snowy-forest-fDZzM5GUk0A",
+    "provider": "unsplash",
+    "alt": "Wooden hot tub on a deck surrounded by snow-covered evergreen trees"
+  },
+  "smokies-stream": {
+    "title": "Mountain stream, Great Smoky Mountains",
+    "author": "Hannah Cole",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-rocky-stream-flows-through-a-lush-green-forest-cwQQXPpH4pY",
+    "provider": "unsplash",
+    "alt": "Clear stream tumbling over mossy boulders in the Great Smoky Mountains"
+  },
+  "smokies-snow": {
+    "title": "Snow and rime ice in the Smokies",
+    "author": "Jrmichae",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snow_and_Rime_Ice_on_Trees_in_the_Smoky_Mountains.JPG",
+    "provider": "wikimedia",
+    "alt": "Trees and shrubs coated in snow and rime ice with fog over a Smoky Mountains ridge"
+  },
+  "smokies-gatlinburg": {
+    "title": "Gatlinburg at night",
+    "author": "Mauro Bueso",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/aerial-view-of-city-during-night-time-yIemirYLP5Q",
+    "provider": "unsplash",
+    "alt": "Aerial view of Gatlinburg at night with the lit Space Needle tower and streets"
+  },
+  "smokies-waterfall": {
+    "title": "Spruce Flats Falls",
+    "author": "ZachN 0421",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:15_2018_-_Spruce_Flats_Falls.jpg",
+    "provider": "wikimedia",
+    "alt": "Spruce Flats Falls cascading over dark rock in green forest near Tremont"
+  },
+  "abingdon-martha": {
+    "title": "Martha Washington Inn, Abingdon",
+    "author": "RebelAt at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MarthaWashingtonInn.jpg",
+    "provider": "wikimedia",
+    "alt": "Brick facade of the Martha Washington Inn with its green roof and long porch"
+  },
+  "abingdon-barter": {
+    "title": "Barter Theatre at Christmas",
+    "author": "w_lemay",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barter_Theatre,_Main_Street,_Abingdon,_VA.jpg",
+    "provider": "wikimedia",
+    "alt": "Barter Theatre lit at night with a Christmas tree beside it and a marquee for Miracle on 34th Street"
+  },
+  "roanoke-star": {
+    "title": "Mill Mountain Star",
+    "author": "B R",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/star-led-signage-LIKPfu5cShM",
+    "provider": "unsplash",
+    "alt": "The Mill Mountain Star in Roanoke glowing white against the night sky"
+  },
+  "roanoke-city": {
+    "title": "Roanoke from Mill Mountain at dusk",
+    "author": "Joe Ravi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roanoke_City_(Virginia)_from_Mill_Mountain_Star_at_Dusk.jpg",
+    "provider": "wikimedia",
+    "alt": "City lights of Roanoke and a curving highway at dusk, seen from Mill Mountain with the Blue Ridge behind"
+  },
+  "dc-loc": {
+    "title": "Great Hall, Library of Congress",
+    "author": "Ricardo Gomez Angel",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/architectural-photography-of-white-monument-pillars-dWeUYhBW-xw",
+    "provider": "unsplash",
+    "alt": "Marble columns and gilded arches of the Great Hall in the Library of Congress Jefferson Building"
+  },
+  "dc-capitol": {
+    "title": "US Capitol after a snowfall",
+    "author": "Ian Hutchinson",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-view-of-the-capitol-building-from-across-the-street-NwU_7ZW3T6U",
+    "provider": "unsplash",
+    "alt": "The US Capitol dome under a blue sky with snow on the grounds and bare trees"
+  },
+  "dc-lincoln": {
+    "title": "Lincoln Memorial at night",
+    "author": "Chris Hardy",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/brown-concrete-building-under-blue-sky-during-daytime-zTcs3f0pK14",
+    "provider": "unsplash",
+    "alt": "Lincoln Memorial lit at night and reflected in the Reflecting Pool"
+  },
+  "dc-mall": {
+    "title": "Washington Monument",
+    "author": "Mohammad Zzaman",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/the-washington-monument-is-reflected-in-the-water-JashtrcIb5s",
+    "provider": "unsplash",
+    "alt": "Washington Monument in late-day light reflected in still water with bare trees along the shore"
+  },
+  "dc-airspace": {
+    "title": "National Air and Space Museum",
+    "author": "Vinicius Brasil",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-group-of-people-walking-around-a-museum-DHuNx2BQ1BM",
+    "provider": "unsplash",
+    "alt": "Historic airliners hanging in the America by Air gallery of the National Air and Space Museum"
+  },
+  "dc-georgetown": {
+    "title": "Georgetown street",
+    "author": "Ana Lanza",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-street-lined-with-parked-cars-and-trees-BTu0dpzKG-8",
+    "provider": "unsplash",
+    "alt": "Cobblestone Georgetown street with old streetcar tracks, trees and brick rowhouses"
+  },
+  "dc-nmaahc": {
+    "title": "National Museum of African American History and Culture",
+    "author": "Tomasz Zielonka",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-large-building-sitting-on-top-of-a-lush-green-field-qpB_fkfvQG4",
+    "provider": "unsplash",
+    "alt": "The bronze-latticed, tiered building of the National Museum of African American History and Culture"
+  },
+  "princeton-nassau": {
+    "title": "Nassau Hall at dusk",
+    "author": "Rohit Hirway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nassau_Hall_Princeton_Uni.JPG",
+    "provider": "wikimedia",
+    "alt": "Nassau Hall with lit windows at dusk, framed by bare trees along the front walk"
+  },
+  "princeton-chapel": {
+    "title": "Princeton University Chapel nave",
+    "author": "Daderot",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Princeton_University_Chapel_-_Princeton_University_-_Princeton,_NJ_-_DSC00779.jpg",
+    "provider": "wikimedia",
+    "alt": "Gothic nave of the Princeton University Chapel with wooden pews, banners and stained glass"
+  },
+  "princeton-campus-snow": {
+    "title": "Clio Hall in snow",
+    "author": "PoliticsIsExciting",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clio_Hall_Snow.jpg",
+    "provider": "wikimedia",
+    "alt": "Greek Revival Clio Hall at Princeton with snow-covered trees and lawn"
+  },
+  "princeton-artmuseum": {
+    "title": "Princeton University Art Museum",
+    "author": "ajay_suresh",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Princeton_University_Art_Museum_(55144836589).jpg",
+    "provider": "wikimedia",
+    "alt": "The new Princeton University Art Museum building, with ribbed stone-clad walls and bare trees out front"
+  },
+  "princeton-palmer": {
+    "title": "Nassau Inn on Palmer Square",
+    "author": "ajay_suresh",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Nassau_Inn_-_Princeton,_NJ_(55143715727).jpg",
+    "provider": "wikimedia",
+    "alt": "The Colonial-style Nassau Inn facing the green on Palmer Square in Princeton"
+  },
+  "newhaven-pizza": {
+    "title": "New Haven apizza at Modern Apizza",
+    "author": "Will Ma",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-large-pizza-sitting-on-top-of-a-wooden-table-38WKXFysDKc",
+    "provider": "unsplash",
+    "alt": "Thin, charred New Haven-style pizza on a metal tray at Modern Apizza"
+  },
+  "newhaven-yale": {
+    "title": "Sterling Memorial Library, Yale",
+    "author": "Zean Wu",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/brown-concrete-building-under-blue-sky-during-daytime-zNvy6R2YBn8",
+    "provider": "unsplash",
+    "alt": "Gothic stone tower and entrance of Yale's Sterling Memorial Library under a cloudy blue sky"
+  },
+  "boston-acorn": {
+    "title": "Beacon Hill in falling snow",
+    "author": "Andrew Spencer",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/snow-covered-road-between-brown-concrete-buildings-during-daytime--dAE0qny3nM",
+    "provider": "unsplash",
+    "alt": "Narrow cobblestone lane on Beacon Hill in falling snow, with brick row houses and an American flag"
+  },
+  "boston-skyline": {
+    "title": "Boston skyline across the Charles in winter",
+    "author": "andre mosele",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/white-and-black-boats-on-sea-during-daytime-BsypV7zpGNo",
+    "provider": "unsplash",
+    "alt": "Snow-covered rowing docks on the Charles River with the Boston skyline behind at dusk"
+  },
+  "boston-freedomtrail": {
+    "title": "Old State House",
+    "author": "Herry Sutanto",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-brick-building-with-a-clock-tower-with-old-state-house-in-the-background-L0J_ejfmyKs",
+    "provider": "unsplash",
+    "alt": "The Old State House, a brick colonial building with a white steeple, among downtown Boston towers"
+  },
+  "boston-northend": {
+    "title": "North End street",
+    "author": "Zoshua Colah",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-city-street-lined-with-parked-cars-and-tall-buildings-Iv0ZWxTW15s",
+    "provider": "unsplash",
+    "alt": "Brick buildings, restaurant signs and parked cars along a sunny North End street"
+  },
+  "boston-harvard": {
+    "title": "Harvard's Dunster House in winter",
+    "author": "Frank",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/snowy-campus-buildings-with-a-river-in-foreground-vZuuccbr6YU",
+    "provider": "unsplash",
+    "alt": "Harvard's Dunster House and its red-capped tower across the Charles River with snow on the bank"
+  },
+  "boston-mit": {
+    "title": "MIT Great Dome over Killian Court",
+    "author": "Arun Antony",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-view-of-a-building-from-across-the-street-uVqbETXiDqg",
+    "provider": "unsplash",
+    "alt": "MIT's Great Dome and columned facade at the end of Killian Court, framed by bare trees"
+  },
+  "boston-mfa": {
+    "title": "Museum of Fine Arts, Boston",
+    "author": "Herry Sutanto",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-building-with-a-large-entrance-ItZcnFna3rg",
+    "provider": "unsplash",
+    "alt": "Columned granite entrance of the Museum of Fine Arts, Boston, with a blossoming tree in front"
+  },
+  "boston-gardner": {
+    "title": "Isabella Stewart Gardner Museum courtyard",
+    "author": "Jen Shish",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-courtyard-with-a-fountain-surrounded-by-trees-and-flowers-nYmFBxtx_no",
+    "provider": "unsplash",
+    "alt": "Venetian-style courtyard of the Isabella Stewart Gardner Museum filled with ferns and flowers"
+  },
+  "boston-bpl": {
+    "title": "Bates Hall, Boston Public Library",
+    "author": "Daniel Brubaker",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/lighted-green-lamps-on-tables-5M26aj_KnFY",
+    "provider": "unsplash",
+    "alt": "Long reading tables with green lamps under the arched windows of Bates Hall"
+  },
+  "boston-common-skate": {
+    "title": "Skating on the Frog Pond",
+    "author": "Daderot",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boston_Common_Frog_Pond_-_IMG_8279.JPG",
+    "provider": "wikimedia",
+    "alt": "Skaters on the Frog Pond rink on Boston Common with bare trees and brick buildings behind"
+  },
+  "boston-lobsterroll": {
+    "title": "Lobster roll",
+    "author": "Alexander Grey",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/person-holding-bread-with-ham-and-cheese-mYANsB4_8cc",
+    "provider": "unsplash",
+    "alt": "Lobster roll in a paper boat on a red wooden picnic table"
+  },
+  "road-winter-highway": {
+    "title": "Snowy road near Timberville, Virginia",
+    "author": "Samuel Girven",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-snowy-road-leads-into-the-distant-horizon-X7mAm0gC1o8",
+    "provider": "unsplash",
+    "alt": "Rural road through snowy Shenandoah Valley farmland at sunset"
+  },
+  "road-mississippi": {
+    "title": "Country road in Mississippi",
+    "author": "Zimri Edwards",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/road-through-a-forest-with-a-cloudy-sky-IHqRiBu5aO0",
+    "provider": "unsplash",
+    "alt": "Straight two-lane road through tall pine forest under a blue sky with clouds"
+  },
+  "road-blue-ridge": {
+    "title": "Blue Ridge Mountains in winter",
+    "author": "Miguel Ángel Sanz",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/a-view-of-a-mountain-range-with-clouds-in-the-sky--yLz95zi2WY",
+    "provider": "unsplash",
+    "alt": "Layered Blue Ridge ridgelines in late-day light above bare winter forest, under a blue sky with white clouds"
+  }
+}
