@@ -204,7 +204,7 @@
     let sign;
     if (d.drive) {
       sign = h("div", { class: "gsign" }, h("span", { class: "tab" }, `Day ${d.n}, ${withDow(d.date)}`),
-        h("span", { class: "row" }, h("span", { class: "big" }, d.drive.to.replace(/^the /, "")), h("span", { class: "mi" }, `${Math.round(d.drive.mi)} mi`)),
+        h("span", { class: "row" }, h("span", { class: "big" }, d.drive.to.replace(/^the /, "").replace(/^./, c => c.toUpperCase())), h("span", { class: "mi" }, `${Math.round(d.drive.mi)} mi`)),
         h("span", { class: "small" }, `From ${d.drive.from}, ${fmtMin(d.drive.lo)} to ${fmtMin(Math.round(d.drive.hi / 5) * 5)} at the wheel`));
     } else {
       sign = h("div", { class: "gsign" }, h("span", { class: "tab" }, `Day ${d.n}, ${withDow(d.date)}`),
@@ -377,7 +377,7 @@
     pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
     return [[x0, y0], [x1, y1]];
   };
-  const pad = () => isPhone() ? { top: 52, bottom: 40, left: 30, right: 30 } : { top: 70, bottom: 50, left: 60, right: 60 };
+  const pad = () => isPhone() ? { top: 52, bottom: 40, left: 40, right: 70 } : { top: 70, bottom: 50, left: 60, right: 60 };
 
   function initMap() {
     if (!window.maplibregl) { $("#map-fallback").hidden = false; return; }
@@ -464,7 +464,7 @@
       const here = s.id === d.stop;
       const prev = T.days[d.n - 2];
       const from = d.drive && prev && prev.stop === s.id;
-      if (here) { el.classList.add("cur"); o.lab.textContent = d.stay ? d.stay.name : s.short; }
+      if (here) { el.classList.add("cur"); o.lab.textContent = s.base.id ? s.base.name : (d.stay ? d.stay.name : s.short); }
       else if (!from) el.classList.add("small");
       if (s.firstDay < d.n && !here) el.classList.add("past");
     });
@@ -527,7 +527,7 @@
       if (dur) map.once("moveend", run); else run();
     } else if (d.fly) {
       carMarker.remove();
-      map.fitBounds(bbox([T.flight.from, T.flight.to].concat(pts)), { padding: pad(), duration: dur });
+      map.fitBounds(bbox([T.flight.from, T.flight.to].concat(pts)), { padding: Object.assign(pad(), { right: isPhone() ? 100 : 150 }), duration: dur }); // room for the hotel label
     } else {
       carMarker.remove();
       // same frame for every day in a city, widened only when a day goes further out

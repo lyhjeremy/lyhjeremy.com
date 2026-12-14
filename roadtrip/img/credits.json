@@ -550,5 +550,45 @@
     "source": "https://unsplash.com/photos/a-view-of-a-mountain-range-with-clouds-in-the-sky--yLz95zi2WY",
     "provider": "unsplash",
     "alt": "Layered Blue Ridge ridgelines in late-day light above bare winter forest, under a blue sky with white clouds"
+  },
+  "la-santamonica": {
+    "title": "Santa Monica Pier at sunset",
+    "author": "Tommaso Teloni",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/people-walking-on-beach-during-sunset-Ti5BtG1NSpQ",
+    "provider": "unsplash",
+    "alt": "Santa Monica Pier and its Ferris wheel at sunset, with people walking on the beach"
+  },
+  "la-griffith": {
+    "title": "Griffith Observatory at dusk",
+    "author": "Venti Views",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/white-and-blue-dome-building-oaPkwKZrpSw",
+    "provider": "unsplash",
+    "alt": "Griffith Observatory on its hillside with the downtown Los Angeles skyline behind it under a pink sky"
+  },
+  "la-getty": {
+    "title": "Getty Center terrace",
+    "author": "Lydia Koh",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/people-walking-on-gray-concrete-bridge-during-daytime-glXjkviSK0w",
+    "provider": "unsplash",
+    "alt": "Visitors on a white Getty Center terrace looking over west Los Angeles"
+  },
+  "la-urbanlight": {
+    "title": "Urban Light at LACMA",
+    "author": "Darien Attridge",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/urban-light-installation-with-palm-trees-in-background-ex-07yK5dZ0",
+    "provider": "unsplash",
+    "alt": "Rows of restored cast-iron street lamps in Chris Burden's Urban Light, with palm trees behind"
+  },
+  "la-venice": {
+    "title": "Venice Canals",
+    "author": "Leo_Visions",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/selective-focus-photography-of-small-bridge-and-body-of-water-during-daytime-bJtjyP_1hfg",
+    "provider": "unsplash",
+    "alt": "A white footbridge over one of the Venice Canals, lined with houses and palm trees"
   }
 }
