@@ -35,6 +35,7 @@
    "fame-half-life"
   ],
   "workshop": [
+   "pocket",
    "skill-compass",
    "leeway",
    "one-in-a-hundred",
@@ -53,6 +54,11 @@
    "id": "apps",
    "title": "Products and apps",
    "projects": [
+    [
+     "pocket",
+     "Pocket",
+     "Splits trip costs, finds forgotten subscriptions and explains letters, in English and Chinese. An open model reads; code checks every number. Runs on free tiers."
+    ],
     [
      "skill-compass",
      "SkillCompass",
@@ -273,6 +279,13 @@
  ],
  "selected": [
   {
+   "slug": "pocket",
+   "label": "AI product",
+   "headline": "Three money chores, read by a small model and checked by code",
+   "text": "Pocket splits trip costs from a typed sentence or a receipt photo, finds the subscriptions in a year of bank statements, and explains letters and bills, in English and Chinese. Gemma 4 26B reads the messy input; ordinary code checks every amount, date, phone number and link before anyone sees it. It runs on Cloudflare free tiers, with no accounts.",
+   "figcap": "Pocket, captured from the app."
+  },
+  {
    "slug": "skill-compass",
    "label": "Full-stack product",
    "headline": "Skill checks scored like chess ratings",
@@ -398,10 +411,20 @@
   }
  ],
  "site_overrides": {
-  "fourier-pen": "https://fourier-pen.vercel.app/"
+  "fourier-pen": "https://fourier-pen.vercel.app/",
+  "pocket": "https://lyhjeremy.com/pocket/"
  },
  "no_writeup": [],
  "evidence": [
+  {
+   "slug": "pocket",
+   "name": "Pocket (trips, subscriptions, paperwork)",
+   "evalset": "100 trip sentences in English, Cantonese and Mandarin, 20 receipts, 300 bank descriptors, 60 letters with 20 scams, 20 statements with 135 planted subscriptions; written and hashed before the run",
+   "result": "84 of 100 sentences right or flagged; 20 of 20 receipts; 274 of 300 merchant names; 0 of 36 real letters called scams; 0 invented contacts in 41 answers; 134 of 135 subscriptions",
+   "cost": "$0 (free tier; about 8 neurons a sentence)",
+   "latency": "3.6 s median, 11.7 s p95 per sentence (n=100)",
+   "failure": "Covered shares read as even splits; 19 of 60 letters unanswered; the neuron estimate runs low"
+  },
   {
    "slug": "marathon-strategy-rag",
    "name": "Marathon strategy coach (tools, MCP)",
@@ -547,6 +570,27 @@
  ],
  "cases": [
   {
+   "slug": "pocket",
+   "label": "AI product",
+   "headline": "A money helper where the model only proposes and code decides",
+   "media": {
+    "video": "assets/demos/pocket.mp4",
+    "poster": "assets/demos/pocket.jpg"
+   },
+   "figcap": "Five screens from the app: home, a trip, settle-up, subscriptions and a letter check.",
+   "problem": "Families split trip costs in English and Chinese, lose track of subscriptions, and get letters they cannot tell from scams. A language model reads that text well but cannot be trusted with money.",
+   "built": "A Cloudflare Worker that sends text to Gemma 4 26B for a JSON proposal, then checks it in code: names against the trip, amounts against the source, contacts against the letter, deadlines from the letter itself. Subscriptions are found by code in the browser; the model only names unknown merchants. OCR runs on the device.",
+   "result": "84 of 100 trip sentences right or flagged for a check (96 with a split check added after the run, replayed on the same answers); 20 of 20 receipt totals; 274 of 300 merchant names; none of 36 real letters called a scam and no invented contacts in 41 answers. Code alone found 134 of 135 planted subscriptions.",
+   "failure": "Every trip miss was in the split, mostly someone covering another person's share. 19 of 60 letters got no answer (a time limit set too short, then the free allowance ran out), so the scam result rests on 5 letters.",
+   "next": "Recalibrate the daily neuron caps, rerun stage B in full, finish the accessibility pass, and give it to a few families for a month.",
+   "methods": [
+    "Structured output",
+    "Guardrails, red-team",
+    "In-browser model",
+    "CI tests"
+   ]
+  },
+  {
    "slug": "menu-decoder",
    "label": "Guardrails",
    "headline": "An allergen tagger that is only allowed to add warnings",
@@ -688,6 +732,15 @@
   ],
   "rows": [
    {
+    "slug": "pocket",
+    "marks": {
+     "Structured output": true,
+     "Guardrails, red-team": true,
+     "In-browser model": true,
+     "CI tests": true
+    }
+   },
+   {
     "slug": "marathon-strategy-rag",
     "marks": {
      "Agent + tools": true,
@@ -815,6 +868,11 @@
   ]
  },
  "changelog": [
+  {
+   "date": "2026-12-14",
+   "when": "14 Dec 2026",
+   "html": "New: <a href=\"https://lyhjeremy.com/pocket/\">Pocket</a>, a trip splitter, subscription finder and paperwork helper in English and Chinese, where Gemma 4 26B reads and code checks every number. Four testing agents found 87 bugs, all fixed with tests; the <a href=\"https://lyhjeremy.com/pocket/overview/\">write-up</a> has the stage B results and failures."
+  },
   {
    "date": "2026-11-13",
    "when": "13 Nov 2026",
@@ -1148,6 +1206,26 @@
        34,
        "34 s",
        1
+      ]
+     ]
+    }
+   ],
+   "pocket": [
+    {
+     "title": "Trip sentences right or flagged, of 100",
+     "max": 100,
+     "rows": [
+      [
+       "With the split check (replayed)",
+       96,
+       "96",
+       1
+      ],
+      [
+       "As run",
+       84,
+       "84",
+       0
       ]
      ]
     }
