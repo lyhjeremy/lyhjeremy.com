@@ -351,6 +351,24 @@ body { overflow: hidden; }
 .credits ul { columns: 2 260px; padding-left: 1rem; font-size: .74rem; }
 .credits li { break-inside: avoid; margin-bottom: .2rem; }
 
+.bk-link { margin-left: .45rem; font-weight: 700; font-size: .8rem; }
+.stays { font-family: var(--sans); margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.stays h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 .3rem; }
+.stay-city { margin: 1.6rem 0 0; }
+.stay-city h3 { font-size: 1.05rem; margin: 0 0 .6rem; display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; }
+.stay-city h3 small { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.stay-opts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .7rem; }
+.stay-opts li { background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); padding: .8rem .9rem; font-size: .84rem; }
+.stay-opts li.pick { box-shadow: 0 0 0 2px var(--sign); }
+.so-top { display: flex; gap: .5rem; align-items: baseline; }
+.so-top a { font-weight: 700; color: var(--ink); flex: 1; min-width: 0; }
+.so-price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stay-opts .alt { white-space: nowrap; flex: 0 0 auto; display: inline-block; background: var(--panel); color: var(--ink); font-size: .72rem; font-weight: 700; padding: .1rem .45rem; border-radius: 3px; }
+.stay-opts p { margin: .35rem 0 0; line-height: 1.4; }
+.so-meta { color: var(--muted); }
+.so-cancel { font-weight: 600; color: var(--sign-deep); }
+.so-pc span { font-weight: 700; }
+
 /* ---------- phone tabs ---------- */
 .tabs { display: none; }
 

@@ -209,7 +209,7 @@
     } else {
       sign = h("div", { class: "gsign" }, h("span", { class: "tab" }, `Day ${d.n}, ${withDow(d.date)}`),
         h("span", { class: "big" }, s.short),
-        h("span", { class: "small" }, d.fly ? "By air from LAX" : (d.sign && d.sign.small) || s.tag));
+        h("span", { class: "small" }, d.fly ? (d.n === 1 ? "By air" : d.n === N ? "Two flights home" : "By air from Burbank") : (d.sign && d.sign.small) || s.tag));
     }
     head.append(sign, h("h2", null, d.title), d.cap ? h("p", { class: "cap" }, d.cap) : null);
 
@@ -433,7 +433,7 @@
   let basePopup = null;
   function openBase(s) {
     if (basePopup) basePopup.remove();
-    const p = s.base.id ? placeIndex[s.base.id] : { id: "home", name: "Home in LA", kind: "hotel", desc: "Where we sleep for the LA nights, including both Disneyland days." };
+    const p = s.base.id ? placeIndex[s.base.id] : { id: "home", name: "Home in LA", kind: "hotel", desc: "Where we sleep for the five LA nights." };
     basePopup = new maplibregl.Popup({ offset: 30, maxWidth: "260px", anchor: "bottom" }).setLngLat([s.base.lon, s.base.lat]).setDOMContent(popupFor(p, "Where we sleep")).addTo(map);
   }
   function clearDayMarkers() { dayMarkers.forEach(o => o.m.remove()); dayMarkers = []; }
@@ -685,7 +685,7 @@
     $("#cal-key").append(
       h("span", null, h("i", { class: "k-drive" }), "Driving day"),
       h("span", null, h("i", { class: "k-fly" }), "Flying day"),
-      h("span", null, h("i", { class: "k-star" }), "Disneyland, Christmas or New Year"));
+      h("span", null, h("i", { class: "k-star" }), "Christmas or New Year"));
   }
 
   /* ================= photo wall ================= */
@@ -714,7 +714,7 @@
   /* ================= budget ================= */
   function initBudget() {
     const B = T.budget, box = $("#budget-ui");
-    const state = { hotel: B.hotel.default, cabin: B.cabin.default, car: B.car.default, food: B.food.default, flights: B.flights.default, tickets: B.tickets.default, ll: false };
+    const state = { hotel: B.hotel.default, cabin: B.cabin.default, car: B.car.default, food: B.food.default, flights: B.flights.default, tickets: B.tickets.default };
     const seg = (name, opts, legend, hint) => h("fieldset", null, h("legend", null, legend),
       h("div", { class: "seg" }, opts.map(o => h("label", null, h("input", { type: "radio", name, value: o.id, checked: state[name] === o.id ? true : null, onchange: () => { state[name] = o.id; calc(); } }), h("span", null, o.label)))),
       hint ? h("p", { class: "hint" }, hint) : null);
@@ -726,26 +726,20 @@
     const money = v => "$" + Math.round(v).toLocaleString();
     const controls = h("div", { class: "bud-controls" },
       seg("hotel", B.hotel.options, "Hotels in the cities", B.hotel.hint),
-      seg("cabin", B.cabin.options, "The Smokies cabin, 3 nights", B.cabin.hint),
+      seg("cabin", B.cabin.options, "The Smokies cabin, 2 nights", B.cabin.hint),
       seg("car", B.car.options, "One-way rental car, Nashville to Boston", B.car.hint),
       rng("food", B.food, "Food and drinks per day, for two", money),
-      rng("flights", B.flights, "Flights (LAX to Nashville for two, Boston to LAX for one)", money),
-      rng("tickets", B.tickets, "Tickets and tours beyond Disneyland", money),
-      h("fieldset", null, h("legend", null, "Disneyland extras"), h("label", { style: "display:flex;gap:.5rem;align-items:baseline;cursor:pointer" },
-        h("input", { type: "checkbox", onchange: e => { state.ll = e.target.checked; calc(); } }), h("span", null, B.ll.label))));
+      rng("flights", B.flights, "Flights", money),
+      rng("tickets", B.tickets, "Tickets and tours", money));
     const total = h("p", { class: "tot" }), pp = h("p", { class: "pp" }), rows = h("ul", { class: "bud-rows" });
     box.append(controls, h("div", { class: "bud-total", "aria-live": "polite" }, h("p", { style: "margin:0 0 .3rem;font-weight:700" }, "Estimated total for two"), total, pp, rows));
     function calc() {
       const lines = [];
-      const ht = B.hotel.options.find(o => o.id === state.hotel);
-      let lodging = 0; B.nights.forEach(n => { lodging += n.cabin ? 0 : (n.range[0] + (n.range[1] - n.range[0]) * ht.f); });
-      const cab = B.cabin.options.find(o => o.id === state.cabin);
-      lodging += cab.night * 3 + cab.fees;
-      lines.push(["Hotels and the cabin", lodging]);
+      lines.push(["Hotels, with tax", B.hotel.options.find(o => o.id === state.hotel).cost]);
+      lines.push(["The cabin", B.cabin.options.find(o => o.id === state.cabin).cost]);
       lines.push(["Rental car incl. drop fee", B.car.options.find(o => o.id === state.car).cost]);
-      lines.push(["Gas, tolls and parking", B.gas.cost]);
+      lines.push([B.gas.label, B.gas.cost]);
       lines.push(["Flights", state.flights]);
-      lines.push(["Disneyland tickets" + (state.ll ? " and Lightning Lane" : ""), B.disney + (state.ll ? B.ll.cost : 0)]);
       lines.push(["Tickets and tours", state.tickets]);
       lines.push(["Food and drinks", state.food * B.food.days]);
       const sum = lines.reduce((a, l) => a + l[1], 0), max = Math.max(...lines.map(l => l[1]));
@@ -760,7 +754,27 @@
   function initPrep() {
     const bl = $("#book-list");
     T.bookings.forEach(g => bl.append(h("li", null, h("h3", null, g.when), h("ul", null, g.items.map(it => h("li", null,
-      it.done ? h("span", { class: "booked" }, "Booked") : h("span", { class: "tobook" }, "To book"), h("span", null, it.text)))))));
+      it.done ? h("span", { class: "booked" }, "Booked") : h("span", { class: "tobook" }, "To book"),
+      h("span", null, it.text, it.url ? h("a", { href: it.url, target: "_blank", rel: "noopener", class: "bk-link" }, "Open") : null)))))));
+    const sb = $("#stays");
+    if (sb && T.stays) {
+      sb.append(h("h2", null, "Where we stay, with backups"),
+        h("p", { class: "view-sub" }, `The first in each list is the plan; the others are backups in order, if it's gone or the price jumps. Prices for both of us before tax, checked ${T.checked}.`));
+      T.stays.forEach(s => {
+        const nn = `${s.nights} night${s.nights > 1 ? "s" : ""}`;
+        sb.append(h("section", { class: "stay-city" },
+          h("h3", null, `${s.city}, ${short(s.ci)} to ${short(s.co)}`, h("small", null, `${nn} on ${s.platform}`)),
+          h("ol", { class: "stay-opts" }, s.options.map(o => h("li", { class: o.pick ? "pick" : "" },
+            h("div", { class: "so-top" },
+              o.pick ? h("span", { class: "booked" }, "Our pick") : h("span", { class: "alt" }, "Backup"),
+              h("a", { href: o.url, target: "_blank", rel: "noopener" }, o.name),
+              h("b", { class: "so-price" }, `$${o.total.toLocaleString()}`)),
+            h("p", { class: "so-meta" }, `${o.where}. Rated ${o.rating}.`),
+            h("p", { class: "so-cancel" }, o.cancel + "."),
+            h("p", { class: "so-pc" }, h("span", null, "Good: "), o.pros),
+            h("p", { class: "so-pc" }, h("span", null, "Less good: "), o.cons))))));
+      });
+    }
     const pack = $("#pack");
     pack.append(h("h3", null, "Packing list"));
     let saved = {};

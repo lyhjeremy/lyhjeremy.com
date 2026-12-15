@@ -662,5 +662,29 @@
     "source": "https://commons.wikimedia.org/wiki/File:Nashville,_TN_at_night40.jpg",
     "provider": "wikimedia",
     "alt": "The lit steel trusses of the John Seigenthaler Pedestrian Bridge with the Nashville skyline at night"
+  },
+  "corbin-sanders": {
+    "title": "The Kentucky Fried Chicken sign at the Sanders Cafe",
+    "author": "Antony-22",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Original_Kentucky_Fried_Chicken_2025a.jpg",
+    "provider": "wikimedia",
+    "alt": "Tall Kentucky Fried Chicken sign and old gas pumps outside the Harland Sanders Cafe in Corbin at dusk"
+  },
+  "corbin-falls": {
+    "title": "Cumberland Falls in winter",
+    "author": "Don Sniegowski",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Winter_At_Cumberland_Falls_(192471531).jpeg",
+    "provider": "wikimedia",
+    "alt": "Cumberland Falls in winter, with ice along the rocks and snow on the wooded gorge"
+  },
+  "la-grove": {
+    "title": "Christmas tree at The Grove",
+    "author": "Prayitno",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Christmas_Tree_at_the_Grove_(4159122936).jpg",
+    "provider": "wikimedia",
+    "alt": "The giant Christmas tree at The Grove in Los Angeles, covered in red and gold ornaments"
   }
 }

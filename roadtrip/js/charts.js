@@ -53,7 +53,7 @@
   function miles(T) {
     const fig = document.getElementById("chart-miles"); if (!fig) return;
     const days = T.days;
-    head(fig, "Miles driven each day", `${T.stats.miles.toLocaleString()} miles in total. The longest days are New Year's Day and the run into Boston. Tap a bar to open that day.`);
+    head(fig, "Miles driven each day", `${T.stats.miles.toLocaleString()} miles in total. The longest days are Dec 29, from the cabin to Roanoke, and the run into Boston. Tap a bar to open that day.`);
     const W = cw(fig), narrow = W < 600, H = narrow ? 220 : 260, m = { t: 22, r: 8, b: 28, l: 34 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const max = Math.ceil(Math.max(...days.map(d => d.drive ? d.drive.mi : 0)) / 50) * 50;
