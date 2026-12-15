@@ -759,16 +759,16 @@
     const sb = $("#stays");
     if (sb && T.stays) {
       sb.append(h("h2", null, "Where we stay, with backups"),
-        h("p", { class: "view-sub" }, `The first in each list is the plan; the others are backups in order, if it's gone or the price jumps. Prices for both of us before tax, checked ${T.checked}.`));
+        h("p", { class: "view-sub" }, `The first in each list is the plan or the booking; the others are backups in order, if it's gone or the price jumps. Prices for both of us before tax, checked ${T.checked}, except what's booked.`));
       T.stays.forEach(s => {
         const nn = `${s.nights} night${s.nights > 1 ? "s" : ""}`;
         sb.append(h("section", { class: "stay-city" },
           h("h3", null, `${s.city}, ${short(s.ci)} to ${short(s.co)}`, h("small", null, `${nn} on ${s.platform}`)),
           h("ol", { class: "stay-opts" }, s.options.map(o => h("li", { class: o.pick ? "pick" : "" },
             h("div", { class: "so-top" },
-              o.pick ? h("span", { class: "booked" }, "Our pick") : h("span", { class: "alt" }, "Backup"),
+              o.booked ? h("span", { class: "booked" }, "Booked") : o.pick ? h("span", { class: "booked" }, "Our pick") : h("span", { class: "alt" }, "Backup"),
               h("a", { href: o.url, target: "_blank", rel: "noopener" }, o.name),
-              h("b", { class: "so-price" }, `$${o.total.toLocaleString()}`)),
+              h("b", { class: "so-price" }, o.booked ? `$${o.paid.toLocaleString()} with tax` : `$${o.total.toLocaleString()}`)),
             h("p", { class: "so-meta" }, `${o.where}. Rated ${o.rating}.`),
             h("p", { class: "so-cancel" }, o.cancel + "."),
             h("p", { class: "so-pc" }, h("span", null, "Good: "), o.pros),
