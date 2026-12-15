@@ -590,5 +590,77 @@
     "source": "https://unsplash.com/photos/selective-focus-photography-of-small-bridge-and-body-of-water-during-daytime-bJtjyP_1hfg",
     "provider": "unsplash",
     "alt": "A white footbridge over one of the Venice Canals, lined with houses and palm trees"
+  },
+  "mammoth-cave": {
+    "title": "Mammoth Cave",
+    "author": "NPS Photo",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Shower_Bath_Springs_near_Frozen_Niagara_in_Mammoth_Cave,_NPS_Photo_(56229ed1-e46c-4288-835d-44ec4b573cc2).JPG",
+    "provider": "wikimedia",
+    "alt": "A thin waterfall dropping into a lit cavern in Mammoth Cave, with a walkway and railings below"
+  },
+  "chatt-rockcity": {
+    "title": "Rock City, Lookout Mountain",
+    "author": "Rolla Ru",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/green-trees-on-mountain-under-blue-sky-during-daytime-W9BFBaPynlk",
+    "provider": "unsplash",
+    "alt": "Sandstone cliffs and a stone walkway at Rock City, looking out over the valley below Lookout Mountain"
+  },
+  "chatt-aquarium": {
+    "title": "Tennessee Aquarium",
+    "author": "Tory Doughty",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/high-rise-building-during-daytime-mLEe-ZIXBF8",
+    "provider": "unsplash",
+    "alt": "The glass peaks of the Tennessee Aquarium against a blue sky with white clouds"
+  },
+  "chatt-walnut": {
+    "title": "Walnut Street Bridge",
+    "author": "Sarah Swainson",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/green-metal-bridge-over-river-under-blue-sky-and-white-clouds-during-daytime-XTyRxx6aTaw",
+    "provider": "unsplash",
+    "alt": "The blue steel trusses of the Walnut Street Bridge crossing the Tennessee River in Chattanooga"
+  },
+  "chatt-incline": {
+    "title": "Lookout Mountain Incline Railway",
+    "author": "Dclemens1971",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lookout_Mountain_Incline_Railway_near_top.jpg",
+    "provider": "wikimedia",
+    "alt": "A red and yellow Incline Railway car climbing the steep track up Lookout Mountain, with Chattanooga below"
+  },
+  "chatt-rubyfalls": {
+    "title": "Ruby Falls",
+    "author": "Mutaz Albar",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubyfalls_(134809721).jpeg",
+    "provider": "wikimedia",
+    "alt": "Ruby Falls, an underground waterfall lit in blue and red inside Lookout Mountain"
+  },
+  "nash-parthenon": {
+    "title": "The Parthenon in snow",
+    "author": "Joshua Woods",
+    "license": "Unsplash License",
+    "source": "https://unsplash.com/photos/brown-concrete-building-under-white-sky-during-daytime-RKGHKyBCu04",
+    "provider": "unsplash",
+    "alt": "Nashville's full-size replica of the Parthenon in Centennial Park, with snow on the ground"
+  },
+  "nash-unionstation": {
+    "title": "Union Station Hotel lobby",
+    "author": "Cheryl A. Austin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Union_Station_Hotel_(Nashville)_01.jpg",
+    "provider": "wikimedia",
+    "alt": "The barrel-vaulted, stained-glass lobby of Nashville's 1900 Union Station, now a hotel"
+  },
+  "nash-pedbridge": {
+    "title": "Pedestrian bridge at night",
+    "author": "dconvertini",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nashville,_TN_at_night40.jpg",
+    "provider": "wikimedia",
+    "alt": "The lit steel trusses of the John Seigenthaler Pedestrian Bridge with the Nashville skyline at night"
   }
 }

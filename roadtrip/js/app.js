@@ -174,7 +174,7 @@
       h("div", { class: "ov-hero" },
         hc ? h("img", { src: img(T.hero.photo), alt: hc.alt || "" }) : null,
         count ? h("span", { class: "count" }, count) : null,
-        h("div", { class: "in" }, h("h1", null, "New Orleans to Boston, the long way round"),
+        h("div", { class: "in" }, h("h1", null, "Nashville to Boston, the long way round"),
           h("p", null, `December 18 to January 9: LA first, then ${T.stats.miles.toLocaleString()} miles by car`))),
       h("div", { class: "ov-stats" },
         [[T.stats.days, "days"], [T.stats.miles.toLocaleString(), "miles"], [T.stops.length, "stops"], [`${T.stats.states}+DC`, "states"]]
@@ -208,7 +208,7 @@
         h("span", { class: "small" }, `From ${d.drive.from}, ${fmtMin(d.drive.lo)} to ${fmtMin(Math.round(d.drive.hi / 5) * 5)} at the wheel`));
     } else {
       sign = h("div", { class: "gsign" }, h("span", { class: "tab" }, `Day ${d.n}, ${withDow(d.date)}`),
-        h("span", { class: "big" }, d.fly ? "New Orleans" : s.short),
+        h("span", { class: "big" }, s.short),
         h("span", { class: "small" }, d.fly ? "By air from LAX" : (d.sign && d.sign.small) || s.tag));
     }
     head.append(sign, h("h2", null, d.title), d.cap ? h("p", { class: "cap" }, d.cap) : null);
@@ -727,9 +727,9 @@
     const controls = h("div", { class: "bud-controls" },
       seg("hotel", B.hotel.options, "Hotels in the cities", B.hotel.hint),
       seg("cabin", B.cabin.options, "The Smokies cabin, 3 nights", B.cabin.hint),
-      seg("car", B.car.options, "One-way rental car, New Orleans to Boston", B.car.hint),
+      seg("car", B.car.options, "One-way rental car, Nashville to Boston", B.car.hint),
       rng("food", B.food, "Food and drinks per day, for two", money),
-      rng("flights", B.flights, "Flights (LAX to New Orleans for two, Boston to LAX for one)", money),
+      rng("flights", B.flights, "Flights (LAX to Nashville for two, Boston to LAX for one)", money),
       rng("tickets", B.tickets, "Tickets and tours beyond Disneyland", money),
       h("fieldset", null, h("legend", null, "Disneyland extras"), h("label", { style: "display:flex;gap:.5rem;align-items:baseline;cursor:pointer" },
         h("input", { type: "checkbox", onchange: e => { state.ll = e.target.checked; calc(); } }), h("span", null, B.ll.label))));
