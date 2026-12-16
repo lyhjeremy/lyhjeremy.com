@@ -754,7 +754,7 @@
   function initPrep() {
     const bl = $("#book-list");
     T.bookings.forEach(g => bl.append(h("li", null, h("h3", null, g.when), h("ul", null, g.items.map(it => h("li", null,
-      it.done ? h("span", { class: "booked" }, "Booked") : h("span", { class: "tobook" }, "To book"),
+      it.done ? h("span", { class: "booked" }, g.todo ? "Done" : "Booked") : h("span", { class: "tobook" }, g.todo ? "To do" : "To book"),
       h("span", null, it.text, it.url ? h("a", { href: it.url, target: "_blank", rel: "noopener", class: "bk-link" }, "Open") : null)))))));
     const sb = $("#stays");
     if (sb && T.stays) {
