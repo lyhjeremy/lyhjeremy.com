@@ -1,6 +1,7 @@
 /* Small SVG charts for the "trip in numbers" section. No libraries. */
 (function () {
   "use strict";
+  const toC = f => { const c = Math.round((f - 32) * 5 / 9); return c < 0 ? "\u2212" + (-c) : String(c); };
   const NS = "http://www.w3.org/2000/svg";
   const s = (tag, attrs, ...kids) => {
     const el = document.createElementNS(NS, tag);
@@ -98,38 +99,43 @@
   function temps(T) {
     const fig = document.getElementById("chart-temp"); if (!fig) return;
     const days = T.days.filter(d => d.wx);
-    head(fig, "Typical high and low where we sleep each night", "Long-term averages in °F. It gets colder almost every day after Christmas. Boston is the coldest stop.");
+    head(fig, "Typical high and low where we sleep each night", "Long-term averages, in °F on the left and °C on the right; the dashed line is freezing (32°F, 0°C). It gets colder almost every day after Christmas. Boston is the coldest stop.");
     const lg = document.createElement("div"); lg.className = "legend";
     lg.innerHTML = `<span><i style="background:#C2661A"></i>Typical high</span><span><i style="background:#2F5E9E"></i>Typical low</span>`;
     fig.append(lg);
-    const W = cw(fig), narrow = W < 600, H = narrow ? 240 : 280, m = { t: 14, r: 8, b: 28, l: 34 };
+    const W = cw(fig), narrow = W < 600, H = narrow ? 240 : 280, m = { t: 30, r: 34, b: 28, l: 34 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
-    const lo = 15, hi = 75;
+    const lo = 8, hi = 75;
     const step = iw / days.length, bw = step;
     const x = i => m.l + i * step, cx = i => x(i) + step / 2, y = v => m.t + ih - (v - lo) / (hi - lo) * ih;
     const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Typical high and low temperature per night of the trip" });
     const grid = s("g", { class: "grid" }), ax = s("g", { class: "ax" });
     for (let v = 20; v <= 70; v += 10) {
       grid.append(s("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }));
-      ax.append(s("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, `${v}°`));
+      ax.append(s("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, `${v}°${v === 70 ? "F" : ""}`));
     }
+    for (let c = -10; c <= 20; c += 5) ax.append(s("text", { x: W - m.r + 6, y: y(c * 9 / 5 + 32) + 4, "text-anchor": "start" }, `${toC(c * 9 / 5 + 32)}°${c === 20 ? "C" : ""}`));
     grid.append(s("line", { x1: m.l, x2: W - m.r, y1: y(32), y2: y(32), "stroke-dasharray": "4 4", stroke: "#9AA7B0" }));
-    ax.append(s("text", { x: m.l + 4, y: y(32) + 13, "text-anchor": "start" }, "freezing (32°)"));
     svg.append(grid, ax);
     const g = s("g");
     let prevStop = null;
+    const la = i => (narrow && i === 0 ? "start" : "middle"), lx = i => (narrow && i === 0 ? x(0) + 1 : cx(i));
     days.forEach((d, i) => {
       g.append(s("line", { x1: cx(i), x2: cx(i), y1: y(d.wx.lo), y2: y(d.wx.hi), stroke: "#B9C2C8", "stroke-width": 2 }));
       g.append(s("circle", { cx: cx(i), cy: y(d.wx.hi), r: 5.5, fill: "#C2661A", stroke: "#fff", "stroke-width": 2 }));
       g.append(s("circle", { cx: cx(i), cy: y(d.wx.lo), r: 5.5, fill: "#2F5E9E", stroke: "#fff", "stroke-width": 2 }));
       if (d.stop !== prevStop && (!narrow || ["la", "smokies", "boston"].includes(d.stop))) {
-        g.append(s("text", { class: "vlabel", x: cx(i), y: y(d.wx.hi) - 11, "text-anchor": "middle" }, `${d.wx.hi}°`));
-        g.append(s("text", { class: "vlabel", x: cx(i), y: y(d.wx.lo) + 19, "text-anchor": "middle" }, `${d.wx.lo}°`));
+        if (!(narrow && d.stop === "boston")) {
+          g.append(s("text", { class: "vlabel", x: lx(i), y: y(d.wx.hi) - 11, "text-anchor": la(i) }, `${d.wx.hi}°F`));
+          g.append(s("text", { class: "vlabel c", x: lx(i), y: y(d.wx.hi) - 24, "text-anchor": la(i) }, `${toC(d.wx.hi)}°C`));
+        }
+        g.append(s("text", { class: "vlabel", x: lx(i), y: y(d.wx.lo) + 19, "text-anchor": la(i) }, `${d.wx.lo}°F`));
+        g.append(s("text", { class: "vlabel c", x: lx(i), y: y(d.wx.lo) + 32, "text-anchor": la(i) }, `${toC(d.wx.lo)}°C`));
       }
       prevStop = d.stop;
       const dd = d8(d.date);
       const hit = s("rect", { x: x(i), y: m.t, width: bw, height: ih, fill: "transparent" });
-      hitEvents(hit, `<b>${dd.m} ${dd.d}: ${d.wxWhere}</b>High ${d.wx.hi}°F, low ${d.wx.lo}°F${d.wx.cond ? "<br>" + d.wx.cond : ""}`, () => window.goDay(d.n));
+      hitEvents(hit, `<b>${dd.m} ${dd.d}: ${d.wxWhere}</b>High ${d.wx.hi}°F (${toC(d.wx.hi)}°C), low ${d.wx.lo}°F (${toC(d.wx.lo)}°C)${d.wx.cond ? "<br>" + d.wx.cond : ""}`, () => window.goDay(d.n));
       g.append(hit);
     });
     svg.append(g);
@@ -138,7 +144,7 @@
     fig.append(svg);
     const seen = new Set();
     tableView(fig, [{ label: "Where" }, { label: "Nights" }, { label: "High", n: 1 }, { label: "Low", n: 1 }, { label: "Usually" }],
-      days.filter(d => !seen.has(d.stop) && seen.add(d.stop)).map(d => [d.wxWhere, T.stops.find(s => s.id === d.stop).when, `${d.wx.hi}°`, `${d.wx.lo}°`, d.wx.cond || ""]));
+      days.filter(d => !seen.has(d.stop) && seen.add(d.stop)).map(d => [d.wxWhere, T.stops.find(s => s.id === d.stop).when, `${d.wx.hi}°F (${toC(d.wx.hi)}°C)`, `${d.wx.lo}°F (${toC(d.wx.lo)}°C)`, d.wx.cond || ""]));
   }
 
   /* 3. daylight */

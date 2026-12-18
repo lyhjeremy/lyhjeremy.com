@@ -433,6 +433,7 @@ body { overflow: hidden; }
 .bar { cursor: pointer; }
 .bar:hover, .bar.hl { filter: brightness(.85); }
 .vlabel { font-size: 11px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.vlabel.c { font-size: 10px; fill: var(--ink-3, #6B7780); }
 .tooltip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: #fff; font-family: var(--sans); font-size: .8rem; line-height: 1.35; padding: .45rem .6rem; border-radius: 5px; max-width: 240px; }
 .tooltip b { display: block; }
 .book-list { list-style: none; margin: 0; padding: 0; counter-reset: b; }

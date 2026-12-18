@@ -1,6 +1,7 @@
 /* Winter road trip, map-first. Reads window.TRIP (data/trip.js). */
 (function () {
   "use strict";
+  const toC = f => { const c = Math.round((f - 32) * 5 / 9); return c < 0 ? "\u2212" + (-c) : String(c); };
   const T = window.TRIP;
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -216,7 +217,7 @@
     // chips: weather, sunset, tonight
     const sun = Sun.sunTimes(d.date, s.lat, s.lon, s.tz);
     const chips = h("ul", { class: "chips" },
-      h("li", null, `${d.wx.hi}° / ${d.wx.lo}°F`),
+      h("li", null, `${d.wx.hi}° / ${d.wx.lo}°F (${toC(d.wx.hi)}° / ${toC(d.wx.lo)}°C)`),
       h("li", null, `Sunset ${Sun.fmt(sun.set)}`));
     if (d.stay) chips.append(h("li", null, `Tonight: ${d.stay.name}`, d.stay.status === "tobook" ? h("span", { class: "tobook" }, "To book") : null, d.stay.status === "booked" ? h("span", { class: "booked" }, "Booked") : null));
     else chips.append(h("li", null, "Flights home tonight"));
