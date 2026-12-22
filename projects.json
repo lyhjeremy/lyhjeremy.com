@@ -62,7 +62,7 @@
     ],
     [
      "validated",
-     "Validated (in progress)",
+     "Validated",
      "What visitor parking will cost in Los Angeles and when to leave. A model reads sentences and web pages; code calculates every price. Not launched yet."
     ],
     [
@@ -418,7 +418,8 @@
  ],
  "site_overrides": {
   "fourier-pen": "https://fourier-pen.vercel.app/",
-  "pocket": "https://lyhjeremy.com/pocket/"
+  "pocket": "https://lyhjeremy.com/pocket/",
+    "validated": "https://lyhjeremy.com/validated/"
  },
  "no_writeup": [],
  "evidence": [
@@ -877,7 +878,7 @@
   {
    "date": "2026-12-22",
    "when": "22 Dec 2026",
-   "html": "In progress: <a href=\"https://lyhjeremy.github.io/validated/overview/\">Validated</a>, a Los Angeles parking app where a model reads sentences and web pages and code calculates every price. It covers 12 places; a 100-place research trial found publishable answers for 39."
+   "html": "New: <a href=\"https://lyhjeremy.com/validated/\">Validated</a> (beta), a Los Angeles parking app where a model reads sentences and web pages and code calculates every price (<a href=\"https://lyhjeremy.com/validated/overview/\">write-up</a>). It covers 12 places; a 100-place research trial found publishable answers for 39."
   },
   {
    "date": "2026-12-14",
@@ -1446,7 +1447,5 @@
    ]
   }
  },
- "in_progress": [
-  "validated"
- ]
+ "in_progress": []
 }
