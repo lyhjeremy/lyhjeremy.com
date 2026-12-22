@@ -17,17 +17,23 @@ FAMILY = {slug: fam for fam, slugs in data["families"].items() for slug in slugs
 # lives at <site>/overview/ in every case.
 SITE_OVERRIDES = data.get("site_overrides", {})
 NO_WRITEUP = set(data.get("no_writeup", []))
+# Listed while still being built: the write-up stands in for a live site.
+IN_PROGRESS = set(data.get("in_progress", []))
 missing = [s for s in NAMES if s not in FAMILY]
 noimg = [s for s in NAMES if not (ROOT / CARD / f"{s}.jpg").exists()]
 assert not noimg, f"no card image for {noimg}"
 assert not missing, f"no family for {missing}"
 
 def site(slug):
+    if slug in IN_PROGRESS:
+        return f"{PAGES}{slug}/overview/"
     return SITE_OVERRIDES.get(slug, f"{PAGES}{slug}/")
 
 def links(slug, code=True):
-    out = [f'<a href="{site(slug)}">Site</a>']
-    if slug not in NO_WRITEUP:
+    out = [] if slug in IN_PROGRESS else [f'<a href="{site(slug)}">Site</a>']
+    if slug in IN_PROGRESS:
+        out.append(f'<a href="{site(slug)}">Write-up</a>')
+    elif slug not in NO_WRITEUP:
         out.append(f'<a href="{site(slug)}overview/">Write-up</a>')
     if code:
         out.append(f'<a href="{GH}{slug}">Code</a>')
@@ -239,7 +245,7 @@ course_json = json.dumps({"terms": course["terms"], "vb": VB}, separators=(",", 
 # Head metadata: link-preview card (og.png, made by _ai-projects-tooling/og-cards/make_cards.py)
 # and Person structured data.
 DESC = (f"Jeremy Lee, AI engineer in Los Angeles, open to relocation. LLM apps on Claude and MCP, each with a frozen eval set, "
-        f"a baseline, and measured cost and latency. {n} projects with live sites. UCLA Anderson MSBA.")
+        f"a baseline, and measured cost and latency. {n} projects. UCLA Anderson MSBA.")
 PERSON = json.dumps({
     "@context": "https://schema.org", "@type": "Person", "name": "Jeremy Lee", "url": SITE.rstrip("/"),
     "jobTitle": "AI Engineer",
@@ -514,14 +520,14 @@ hub = (head("Jeremy Lee: AI engineer", DESC, SITE)
 (ROOT / "index.html").write_text(hub)
 
 # ---- projects/: the full catalogue and the evidence
-PDESC = (f"All {n} of Jeremy Lee's projects, each with a live site and a write-up, with the case studies, "
+PDESC = (f"All {n} of Jeremy Lee's projects and their write-ups, with the case studies, "
          f"eval table, fine-tuning results and methods behind them.")
 proj = (head(f"All {n} projects: Jeremy Lee", PDESC, f"{SITE}projects/", "../")
   + topbar('<a href="../">Summary</a>\n      <a class="opt-s" href="#index">List</a>\n      <a href="#work">Case studies</a>\n      <a class="opt" href="#evals">Evals</a>\n      <a class="opt" href="#series">Fine-tuning</a>\n      <a class="opt" href="#methods">Methods</a>')
   + '\n<main id="main">\n' + f'''<section class="phead">
   <div class="container">
     <h1>All {n} projects and their evals</h1>
-    <p class="lead">Each has a live site and a write-up. The evidence follows the list.</p>
+    <p class="lead">Each has a write-up, and all but those still being built have a live site. The evidence follows the list.</p>
     <p class="actions"><a class="btn primary" href="mailto:lyhjeremy@gmail.com">Email me</a><span class="alt"><a href="../">Back to the summary</a><a href="{RESUME}">Resume (PDF)</a></span></p>
     {family_bar()}
   </div>

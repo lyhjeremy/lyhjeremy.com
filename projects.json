@@ -46,7 +46,8 @@
    "leave-time-optimizer",
    "downtime-cli",
    "fuel-lockstep",
-   "connection-odds"
+   "connection-odds",
+   "validated"
   ]
  },
  "groups": [
@@ -58,6 +59,11 @@
      "pocket",
      "Pocket",
      "Splits trip costs, finds forgotten subscriptions and explains letters, in English and Chinese. An open model reads; code checks every number. Runs on free tiers."
+    ],
+    [
+     "validated",
+     "Validated (in progress)",
+     "What visitor parking will cost in Los Angeles and when to leave. A model reads sentences and web pages; code calculates every price. Not launched yet."
     ],
     [
      "skill-compass",
@@ -869,6 +875,11 @@
  },
  "changelog": [
   {
+   "date": "2026-12-22",
+   "when": "22 Dec 2026",
+   "html": "In progress: <a href=\"https://lyhjeremy.github.io/validated/overview/\">Validated</a>, a Los Angeles parking app where a model reads sentences and web pages and code calculates every price. It covers 12 places; a 100-place research trial found publishable answers for 39."
+  },
+  {
    "date": "2026-12-14",
    "when": "14 Dec 2026",
    "html": "New: <a href=\"https://lyhjeremy.com/pocket/\">Pocket</a>, a trip splitter, subscription finder and paperwork helper in English and Chinese, where Gemma 4 26B reads and code checks every number. Four testing agents found 87 bugs, all fixed with tests; the <a href=\"https://lyhjeremy.com/pocket/overview/\">write-up</a> has the stage B results and failures."
@@ -1434,5 +1445,8 @@
     }
    ]
   }
- }
+ },
+ "in_progress": [
+  "validated"
+ ]
 }
