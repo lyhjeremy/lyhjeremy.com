@@ -63,7 +63,7 @@
     [
      "validated",
      "Validated",
-     "What visitor parking will cost in Los Angeles and when to leave. A model reads sentences and web pages; code calculates every price. Not launched yet."
+     "Say where you are going and it shows where to park, what it costs and when to leave, in Los Angeles. A model reads the sentence; code calculates every price. Beta, 12 places."
     ],
     [
      "skill-compass",
@@ -419,7 +419,7 @@
  "site_overrides": {
   "fourier-pen": "https://fourier-pen.vercel.app/",
   "pocket": "https://lyhjeremy.com/pocket/",
-    "validated": "https://lyhjeremy.com/validated/"
+  "validated": "https://lyhjeremy.com/validated/"
  },
  "no_writeup": [],
  "evidence": [
@@ -431,6 +431,15 @@
    "cost": "$0 (free tier; about 8 neurons a sentence)",
    "latency": "3.6 s median, 11.7 s p95 per sentence (n=100)",
    "failure": "Covered shares read as even splits; 19 of 60 letters unanswered; the neuron estimate runs low"
+  },
+  {
+   "slug": "validated",
+   "name": "Validated (LA parking)",
+   "evalset": "50 sentences in English, Chinese and Spanish, with typos, parked-car reports and two injection attempts; hashed before the run",
+   "result": "40 fully right, against 34 for Llama 3.1 8B; 46 with no serious error for both",
+   "cost": "$0 (free tier)",
+   "latency": "2.0 s median, 3.4 s p95 (n=50)",
+   "failure": "Parked-car sentences read as searches; one injection switched on the free-only filter"
   },
   {
    "slug": "marathon-strategy-rag",
@@ -598,6 +607,27 @@
    ]
   },
   {
+   "slug": "validated",
+   "label": "AI product",
+   "headline": "The model reads the sentence, code prices the parking",
+   "media": {
+    "video": "assets/demos/validated.mp4",
+    "poster": "assets/demos/validated.jpg"
+   },
+   "figcap": "Searching by sentence, picking a garage and saving the parking spot, captured from the live app.",
+   "problem": "Los Angeles garage prices turn on who validates a ticket, for how long, and what happens a minute past it. A language model can read that, but a guessed price is worse than none.",
+   "built": "A map-first phone app. Llama 3.3 70B on a Cloudflare Worker turns a typed or spoken request into fields and Whisper handles speech. Tested code calculates every price from rules that each carry a source and a date. It saves where you parked and can notify you when to walk back.",
+   "result": "On 50 new sentences frozen before the run, 40 read fully right against 34 for Llama 3.1 8B, though both made no serious error on 46. Prices are checked for 12 places; a 100-place research trial found a publishable answer for 39.",
+   "failure": "All four serious errors read a sentence about a parked car as a search. The smaller model was as safe at a third of the time, and nothing has been tried on a real phone.",
+   "next": "Fix the parked-car reading and test on new sentences, try it on real phones, then work through the county list.",
+   "methods": [
+    "Structured output",
+    "Guardrails, red-team",
+    "CI tests",
+    "Cloudflare Workers AI"
+   ]
+  },
+  {
    "slug": "menu-decoder",
    "label": "Guardrails",
    "headline": "An allergen tagger that is only allowed to add warnings",
@@ -748,6 +778,14 @@
     }
    },
    {
+    "slug": "validated",
+    "marks": {
+     "Structured output": true,
+     "Guardrails, red-team": true,
+     "CI tests": true
+    }
+   },
+   {
     "slug": "marathon-strategy-rag",
     "marks": {
      "Agent + tools": true,
@@ -878,7 +916,7 @@
   {
    "date": "2026-12-22",
    "when": "22 Dec 2026",
-   "html": "New: <a href=\"https://lyhjeremy.com/validated/\">Validated</a> (beta), a Los Angeles parking app where a model reads sentences and web pages and code calculates every price (<a href=\"https://lyhjeremy.com/validated/overview/\">write-up</a>). It covers 12 places; a 100-place research trial found publishable answers for 39."
+   "html": "New: <a href=\"https://lyhjeremy.com/validated/\">Validated</a> (beta), a Los Angeles parking app where a model reads sentences and web pages and code calculates every price (<a href=\"https://lyhjeremy.com/validated/overview/\">write-up</a>). It covers 12 places; a 100-place research trial found publishable answers for 39. On 50 sentences frozen before the run it read 40 fully right, against 34 for a smaller model."
   },
   {
    "date": "2026-12-14",
@@ -1241,6 +1279,44 @@
       ]
      ]
     }
+   ],
+   "validated": [
+    {
+     "title": "Sentences read fully right, of 50",
+     "max": 50,
+     "rows": [
+      [
+       "Llama 3.3 70B (used)",
+       40,
+       "40",
+       1
+      ],
+      [
+       "Llama 3.1 8B",
+       34,
+       "34",
+       0
+      ]
+     ]
+    },
+    {
+     "title": "Sentences with no serious error, of 50",
+     "max": 50,
+     "rows": [
+      [
+       "Llama 3.3 70B (used)",
+       46,
+       "46",
+       1
+      ],
+      [
+       "Llama 3.1 8B",
+       46,
+       "46",
+       0
+      ]
+     ]
+    }
    ]
   },
   "series": [
@@ -1363,6 +1439,12 @@
      "Menu Decoder, local",
      2.8,
      "2.8 s median, local"
+    ],
+    [
+     "validated",
+     "Validated",
+     2.0,
+     "2.0 s median"
     ]
    ]
   },

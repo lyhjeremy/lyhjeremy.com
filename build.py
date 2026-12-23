@@ -125,7 +125,7 @@ def scatter():
         x, y = px(lat), py(cost)
         dx, dy, an = P.get(name, (10, 4, "start"))
         pts.append((x, y, slug, name, f"{NAMES[slug]}: {tip}", dx, dy, an))
-    LANE_DY = {"Receipt Auditor, local": -9, "Sommelier retrieval": 9}
+    LANE_DY = {"Receipt Auditor, local": -9, "Sommelier retrieval": 9, "Validated": -9, "Menu Decoder, local": 9}
     for slug, name, lat, tip in CL["free"]:
         x = px(lat)
         dx, dy, an = P.get(name, (10, 4, "start"))
@@ -406,7 +406,7 @@ JS_PEN = f'''(function(){{
   function size(){{var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;var V=C.vb,k=cv.width/V[2];ctx.setTransform(k,0,0,k,-V[0]*k,-V[1]*k);}}
   function line(pts,col,w){{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.stroke();}}
   function frame(now){{
-    var p=Math.min((now-t0)/DUR,1),n=Math.floor(p*STEPS),px=C.vb[2]/cv.width;
+    var p=Math.max(0,Math.min((now-t0)/DUR,1)),n=Math.floor(p*STEPS),px=C.vb[2]/cv.width;
     while(trail.length<=n){{var q=at(trail.length/STEPS,T.length);trail.push(q[q.length-1]);}}
     ctx.clearRect(C.vb[0],C.vb[1],C.vb[2],C.vb[3]);
     if(p<1){{
