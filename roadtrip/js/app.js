@@ -45,7 +45,7 @@
     return out;
   };
   const kindLabel = k => ({ sight: "Sight", food: "Food", drink: "Drinks", hotel: "Where to stay", event: "Event", walk: "Walk", park: "Park", shop: "Shopping" }[k] || "Place");
-  const wayLabel = k => ({ lunch: "Lunch", view: "Stop", gas: "Gas" }[k] || "Stop");
+  const wayLabel = k => ({ lunch: "Lunch", view: "Stop", gas: "Gas", photo: "Photo" }[k] || "Stop");
 
   const N = T.days.length;
   let cur = -1;           // 0 = overview, 1..N = day
