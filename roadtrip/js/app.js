@@ -769,7 +769,7 @@
             h("div", { class: "so-top" },
               o.booked ? h("span", { class: "booked" }, "Booked") : o.pick ? h("span", { class: "booked" }, "Our pick") : h("span", { class: "alt" }, "Backup"),
               h("a", { href: o.url, target: "_blank", rel: "noopener" }, o.name),
-              h("b", { class: "so-price" }, o.booked ? `$${o.paid.toLocaleString()} with tax` : `$${o.total.toLocaleString()}`)),
+              h("b", { class: "so-price" }, o.booked ? o.paidText : `$${o.total.toLocaleString()}`)),
             h("p", { class: "so-meta" }, `${o.where}. Rated ${o.rating}.`),
             h("p", { class: "so-cancel" }, o.cancel + "."),
             h("p", { class: "so-pc" }, h("span", null, "Good: "), o.pros),
