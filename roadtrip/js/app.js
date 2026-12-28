@@ -253,6 +253,17 @@
     });
     body.append(ol);
 
+    // photo stops and car notes
+    if (d.guide) {
+      const g = d.guide;
+      const ph = h("details", { class: "more guide", open: true }, h("summary", null, "Photo stops"));
+      ph.append(h("ul", { class: "shots" }, g.photos.map(x => h("li", null,
+        h("button", { type: "button", onclick: () => focusPlace(x.place) }, placeIndex[x.place].name.split(",")[0]), h("span", { class: "st" }, x.time), h("p", null, x.text)))));
+      const car = h("details", { class: "more guide", open: true }, h("summary", null, "Our car"));
+      car.append(h("ul", null, g.car.map(x => h("li", null, x))), h("p", null, h("a", { href: g.link.href, target: "_blank", rel: "noopener" }, g.link.label)));
+      body.append(h("p", { class: "pdf" }, h("a", { href: g.pdf.href, target: "_blank", rel: "noopener" }, g.pdf.label), h("span", null, g.pdf.note)), ph, car);
+    }
+
     // book ahead
     const book = [...nums.keys()].map(id => placeIndex[id]).filter(p => p.book && p.book !== "none" && p.book_by);
     if (book.length) {
