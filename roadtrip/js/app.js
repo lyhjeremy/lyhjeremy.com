@@ -243,7 +243,7 @@
       const isDrive = /^Drive\b|^Morning flight/.test(sl.what);
       const li = h("li", { class: `${pl ? "go" : ""} ${isDrive ? "drv" : ""}`, title: sl.what + (sl.note ? `. ${sl.note}` : "") },
         h("span", { class: "t" }, t12(sl.time)),
-        h("span", { class: "w" }, firstClause(sl.what)),
+        h("span", { class: "w" }, firstClause(sl.what), sl.go ? h("small", { class: "how" }, h("b", null, sl.go.match(/^\w+/)[0]), sl.go.replace(/^\w+/, "")) : null),
         n ? h("span", { class: "num", "aria-hidden": "true" }, String(n)) : atBase ? h("span", { class: "num home", "aria-hidden": "true", title: "Our hotel" }, "H") : h("span"));
       if (pl) {
         li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", `${t12(sl.time)}: ${firstClause(sl.what)}. Show on the map.`);

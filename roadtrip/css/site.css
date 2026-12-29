@@ -173,6 +173,8 @@ body { overflow: hidden; }
 .plan li.go { cursor: pointer; }
 .plan li.go:hover .w { color: var(--sign); }
 .plan li.go:focus-visible { outline: 3px solid var(--yellow); }
+.plan .how { display: block; margin-top: .18rem; font-size: .78rem; line-height: 1.4; color: var(--muted); }
+.plan .how b { color: var(--sign); font-weight: 700; }
 .plan li.drv .w { color: var(--route); font-weight: 600; }
 .num.home { background: var(--ink); }
 .num { width: 22px; height: 22px; border-radius: 50%; background: var(--sign); color: #fff; font-size: .7rem; font-weight: 800; display: grid; place-items: center; }
