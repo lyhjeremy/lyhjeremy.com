@@ -70,3 +70,10 @@ input{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--line);b
 .qs{font-size:.82em;font-weight:600;color:var(--sub);padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .qs span{font-size:1em!important}
 td{white-space:nowrap}td:first-child{white-space:normal}table.txt td{white-space:normal}
+
+/* tablets and laptops: wider column, larger type, card not stretched down a tall window */
+@media (min-width:700px) and (min-height:600px){#app{max-width:700px}html,body{font-size:19px}.card{max-height:820px;padding:22px 28px}.deck b{font-size:19px}.fig svg{max-height:380px}header h1{font-size:17px}}
+/* phones held sideways: thinner bars so the card keeps its height */
+@media (max-height:500px){#app{max-width:760px}header{min-height:38px;padding-top:0;padding-bottom:0}.ib{height:38px}nav{padding-bottom:4px}nav button{height:40px}#stage{padding:4px 10px}.card{padding:8px 14px}.foot{min-height:16px;padding-top:2px}.kicker{margin-bottom:4px}}
+@media (hover:hover){button:hover{filter:brightness(.94)}:root.dark button:hover{filter:brightness(1.2)}}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}

@@ -85,9 +85,11 @@ function render(){
   fit(card);
 }
 /* shrink type until the card fits; scroll only as a last resort */
-function fit(card){const b=card.querySelector('.body');let s=19;card.style.fontSize=s+'px';
+function fit(card){const b=card.querySelector('.body');let s=innerWidth>=700&&innerHeight>=600?23:19;card.style.fontSize=s+'px';
   const qs=b.querySelector('.qs');if(qs&&b.scrollHeight>b.clientHeight+1)qs.remove();
-  while(b.scrollHeight>b.clientHeight+1&&s>15){s-=.5;card.style.fontSize=s+'px'}
+  const over=()=>b.scrollHeight>b.clientHeight+1,svgs=[...b.querySelectorAll('.fig svg')];
+  const shrink=min=>{if(!svgs.length)return;min/=svgs.length>1?1.6:1;let h=Math.max(...svgs.map(v=>v.getBoundingClientRect().height));while(over()&&h>min){h-=10;svgs.forEach(v=>v.style.maxHeight=h+'px')}};
+  shrink(220);while(over()&&s>15){s-=.5;card.style.fontSize=s+'px'}shrink(150);
   if(b.scrollHeight>b.clientHeight+1){card.classList.add('scrolls');const w=b.querySelector('.wrap');if(w)w.style.margin='0'}
   card.dataset.size=s}
 function step(n){stopAudio();stopTimer();const j=S.i+n;if(j<0||j>S.q.length)return;S.i=j;S.flip=false;keep();render()}
@@ -97,7 +99,7 @@ let moved=false;
 function swipe(n){let x,y;n.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;moved=false},{passive:true});
   n.addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientX-x)>12||Math.abs(e.touches[0].clientY-y)>12)moved=true},{passive:true});
   n.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1);setTimeout(()=>moved=false,50)},{passive:true})}
-addEventListener('keydown',e=>{if(!S)return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key===' '){e.preventDefault();S.flip=!S.flip;render()}});
+addEventListener('keydown',e=>{const sh=document.querySelector('.sheet');if(sh){if(e.key==='Escape')sh.querySelector('button').click();return}if(!S||!app.querySelector('#stage'))return;if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key===' '){e.preventDefault();S.flip=!S.flip;render()}});
 addEventListener('resize',()=>S&&app.querySelector('#stage')&&render());
 function sheet(c){stopAudio();const s=el(`<div class="sheet"><header><h1>Full answer</h1><button class="ib on">Close</button></header><div class="scroll"><h2>${c.q}</h2>${c.full}</div></div>`);
   s.querySelector('button').onclick=()=>s.remove();app.append(s)}
@@ -110,7 +112,7 @@ function stopTimer(){if(!T)return;clearInterval(T);T=null;const b=app.querySelec
 
 /* listening mode */
 let A=0,wake=null;
-const plain=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<\/(li|p|div|tr|b|h3)>/g,'. $&');return d.textContent.replace(/\$([\d,.]+)\s?([kMBT])\b/g,(m,n,u)=>n+' '+{k:'thousand',M:'million',B:'billion',T:'trillion'}[u]+' dollars').replace(/\.\s*\./g,'.')};
+const plain=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<\/(li|p|div|tr|b|h3)>/g,'. $&').replace(/×/g,' times ').replace(/≈/g,' about ').replace(/−/g,' minus ').replace(/÷/g,' divided by ');return d.textContent.replace(/\$([\d,.]+)\s?([kMBT])\b/g,(m,n,u)=>n+' '+{k:'thousand',M:'million',B:'billion',T:'trillion'}[u]+' dollars').replace(/\.\s*\./g,'.')};
 function say(t,run){return new Promise(res=>{if(run!==A)return res();const parts=t.match(/[^.!?;]+[.!?;]*(?=\s|$)|\S[\s\S]*?(?=\s|$)/g)||[t];let i=0;
   const next=()=>{if(run!==A||i>=parts.length)return res();const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='en-US';u.rate=1;u.onend=next;u.onerror=()=>res();window._u=u;speechSynthesis.speak(u)};next()})}
 const pause=(ms,run)=>new Promise(r=>run===A?setTimeout(r,ms):r());
@@ -122,7 +124,7 @@ async function audio(auto){
   speechSynthesis.speak(new SpeechSynthesisUtterance(''));
   while(run===A&&S&&S.i<S.q.length){const c=S.q[S.i];if(S.flip){S.flip=false;render()}
     await say(plain(`<p>${c.q}</p><p>${c.sub||''}</p>`),run);await pause(auto?6000:4000,run);if(run!==A)return;
-    S.flip=true;render();await say(plain((c.a||[]).map(x=>`<li>${x}</li>`).join('')+(c.tip?`<p>Tip. ${c.tip}</p>`:'')),run);
+    S.flip=true;render();await say(plain((c.figtop||'')+(c.a||[]).map(x=>`<li>${x}</li>`).join('')+(c.figb||'')+(c.tip?`<p>Tip. ${c.tip}</p>`:'')),run);
     if(!auto)break;await pause(2500,run);if(run!==A)return;S.i++;S.flip=false;keep();render()}
   if(run===A)stopAudio();
 }
